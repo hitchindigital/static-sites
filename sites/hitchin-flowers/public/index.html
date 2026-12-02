@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hitchin Flowers · Coming soon</title>
+<meta name="description" content="Hitchin Flowers – a new florist in Hitchin, Hertfordshire. Fresh, seasonal flowers for every occasion. Coming soon.">
+<link rel="canonical" href="https://flowers.hitchin.digital/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hitchin Flowers · Coming soon">
+<meta property="og:description" content="Fresh, seasonal flowers for every occasion – blooming soon in Hitchin.">
+<meta property="og:url" content="https://flowers.hitchin.digital/">
+<meta property="og:image" content="https://flowers.hitchin.digital/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e8336d">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/img/hero.webp" type="image/webp">
+<style>
+  :root{
+    --pink:#e8336d; --marigold:#f7b32b; --plum:#3b1e54; --leaf:#2f7d4f; --cream:#fff6ec; --blush:#ffe1ea;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:"DM Sans",system-ui,sans-serif;color:var(--plum);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%;height:auto}
+
+  .hero{display:grid;grid-template-columns:1.05fr 1fr;min-height:100vh;min-height:100svh}
+  .panel{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,5vw,72px);overflow:hidden;
+    background:
+      radial-gradient(circle at 105% -5%, var(--marigold) 0 140px, transparent 141px),
+      radial-gradient(circle at -8% 108%, var(--pink) 0 170px, transparent 171px),
+      radial-gradient(circle at 92% 96%, var(--blush) 0 90px, transparent 91px),
+      var(--cream);}
+  .brand{display:flex;align-items:center;gap:12px;font-family:Fraunces,serif;font-weight:700;font-size:1.25rem;letter-spacing:.01em;position:relative}
+  .brand svg{width:40px;height:40px}
+  .copy{position:relative;max-width:34rem;padding:6vh 0}
+  .tag{display:inline-block;background:var(--plum);color:var(--cream);font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;padding:.5em 1.1em;border-radius:999px;margin:0 0 1.4rem}
+  h1{font-family:Fraunces,serif;font-weight:700;font-size:clamp(2.6rem,6vw,4.9rem);line-height:1.02;letter-spacing:-.02em;margin:0 0 1.2rem}
+  h1 em{font-style:italic;font-weight:500;color:var(--pink)}
+  .lede{font-size:clamp(1.05rem,1.5vw,1.25rem);margin:0 0 2rem;max-width:30rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;padding:0;margin:0}
+  .chips li{background:#fff;border:2px solid var(--plum);border-radius:999px;padding:.35em 1em;font-weight:500;font-size:.95rem}
+  .chips li:nth-child(1){background:var(--blush)}
+  .chips li:nth-child(2){background:#fff0c9}
+  .chips li:nth-child(3){background:#dff2e6}
+  .where{position:relative;font-weight:500;margin:0}
+  .where span{color:var(--leaf);font-weight:700}
+
+  .photo{position:relative;margin:0;background:var(--pink)}
+  .photo picture,.photo img{width:100%;height:100%}
+  .photo img{object-fit:cover}
+
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,24px);padding:clamp(28px,5vw,64px);background:var(--plum)}
+  .strip figure{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:1;background:var(--pink)}
+  .strip img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .strip figure:hover img{transform:scale(1.04)}
+
+  footer{background:var(--plum);color:#e9dff2;padding:0 clamp(28px,5vw,64px) 32px;font-size:.82rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem}
+  footer a{color:#fff;text-decoration-color:var(--marigold);text-underline-offset:3px}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;min-height:0}
+    .photo{order:-1;height:46vh}
+    .copy{padding:4vh 0}
+    .panel{background:radial-gradient(circle at 108% -4%, var(--marigold) 0 90px, transparent 91px),radial-gradient(circle at -10% 112%, var(--pink) 0 80px, transparent 81px),var(--cream)}
+    .where{padding-left:56px}
+    .strip{grid-template-columns:repeat(3,1fr)}
+    .strip figure{border-radius:14px}
+  }
+  @media (prefers-reduced-motion:reduce){.strip img{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="panel">
+      <div class="brand" aria-label="Hitchin Flowers">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><g transform="translate(20 20)"><g fill="#e8336d"><ellipse rx="6" ry="11" cy="-9"/><ellipse rx="6" ry="11" cy="-9" transform="rotate(72)"/><ellipse rx="6" ry="11" cy="-9" transform="rotate(144)"/><ellipse rx="6" ry="11" cy="-9" transform="rotate(216)"/><ellipse rx="6" ry="11" cy="-9" transform="rotate(288)"/></g><circle r="5.5" fill="#f7b32b"/></g></svg>
+        Hitchin Flowers
+      </div>
+      <div class="copy">
+        <p class="tag">Coming soon</p>
+        <h1>Something lovely is <em>blooming</em> in Hitchin</h1>
+        <p class="lede">A new independent florist bringing fresh, seasonal flowers to town. We're putting the finishing touches together, and our doors open soon.</p>
+        <ul class="chips" aria-label="What we'll offer">
+          <li>Bouquets</li><li>Seasonal blooms</li><li>Flowers for every occasion</li>
+        </ul>
+      </div>
+      <p class="where">Hitchin, Hertfordshire · <span>Opening soon</span></p>
+    </div>
+    <figure class="photo">
+      <picture>
+        <source srcset="/img/hero.webp" type="image/webp">
+        <img src="/img/hero.jpg" width="1100" height="1466" alt="A wall of bright mixed flowers – blue hydrangeas, purple roses, pansies and yellow blooms">
+      </picture>
+    </figure>
+  </section>
+
+  <section class="strip" aria-label="Flowers">
+    <figure><picture><source srcset="/img/dahlias.webp" type="image/webp"><img src="/img/dahlias.jpg" width="700" height="700" loading="lazy" alt="Orange and pink dahlias laid out on a grey background"></picture></figure>
+    <figure><picture><source srcset="/img/gerbera.webp" type="image/webp"><img src="/img/gerbera.jpg" width="700" height="700" loading="lazy" alt="Close-up of a red gerbera among roses and daisies"></picture></figure>
+    <figure><picture><source srcset="/img/tulips.webp" type="image/webp"><img src="/img/tulips.jpg" width="700" height="700" loading="lazy" alt="A bouquet of tulips, daffodils and purple blooms"></picture></figure>
+  </section>
+</main>
+<footer>
+  <p>© <span id="y">2026</span> Hitchin Flowers · Website by <a href="https://hitchin.digital" rel="noopener">Hitchin Digital</a></p>
+  <p>Photos: Paulina Ponce, Rachael Cox, Hugo Kruip &amp; Lorena Preda on <a href="https://unsplash.com" rel="noopener">Unsplash</a></p>
+</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
