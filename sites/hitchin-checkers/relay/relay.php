@@ -4,11 +4,12 @@
  *
  * ICUK only accepts API calls from allow-listed IPs; this server's IP is on that list.
  * The relay holds no credentials: the checker sends them with each call and they are
- * passed straight on. Only three ICUK endpoints can be reached:
+ * passed straight on. Only these ICUK endpoints can be reached:
  *   POST ?p=token                      -> /oauth/token
  *   GET  ?p=address&pc=SG51JE          -> /broadband/address/{postcode}
  *   GET  ?p=availability&pc=SG51JE     -> /broadband/availability/{postcode}
  *   POST ?p=availability  (JSON body)  -> /broadband/availability
+ *   GET  ?p=products                   -> /broadband/products (the reseller's own products and costs)
  */
 
 header('Content-Type: application/json');
@@ -39,6 +40,9 @@ if ($p === 'token' && $method === 'POST' && strncmp($auth, 'Basic ', 6) === 0) {
     $body = null;
 } elseif ($p === 'availability' && $method === 'GET' && $validPc && strncmp($auth, 'Bearer ', 7) === 0) {
     $url = ICUK . '/broadband/availability/' . $pc;
+    $body = null;
+} elseif ($p === 'products' && $method === 'GET' && strncmp($auth, 'Bearer ', 7) === 0) {
+    $url = ICUK . '/broadband/products';
     $body = null;
 } elseif ($p === 'availability' && $method === 'POST' && strncmp($auth, 'Bearer ', 7) === 0) {
     $raw = file_get_contents('php://input', false, null, 0, 8192);

@@ -44,14 +44,10 @@ export default {
         const body = await request.json().catch(() => ({}));
         return json(await availability(body, env, ctx), 200, cors);
       }
-      if (url.pathname === '/api/broadband/_fields' && request.method === 'GET') { // TEMPORARY: field survey, remove after
-        const pc = normalisePostcode(url.searchParams.get('postcode') || '');
-        const data = await icuk(env, 'p=availability&pc=' + encodeURIComponent(pc.replace(' ', '')));
-        const keys = {}, money = {};
-        const walk = (o, path) => { if (!o || typeof o !== 'object') return; for (const [k, v] of Object.entries(o)) { const kp = path + '.' + (Array.isArray(o) ? '[]' : k); if (!Array.isArray(o)) keys[kp] = (keys[kp] || 0) + 1; if (/price|cost|charge|fee|rental|amount|tariff|monthly|install|connection|setup/i.test(k)) (money[kp] = money[kp] || new Set()).add(JSON.stringify(v).slice(0, 80)); walk(v, Array.isArray(o) ? path + '[]' : kp); } };
-        walk(data, '');
-        const sample = (data.products || []).slice(0, 2);
-        return json({ keys, money: Object.fromEntries(Object.entries(money).map(([k, v]) => [k, [...v].slice(0, 8)])), sample }, 200, cors);
+      if (url.pathname === '/api/broadband/_products' && request.method === 'GET') { // TEMPORARY: price survey, remove after
+        const k = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(url.searchParams.get('k') || '')));
+        if ([...k].map(b => b.toString(16).padStart(2, '0')).join('') !== 'e0cde3a2ae8489285deb7cd4a6d049de7b7225c0ce8c9ea5803b1500e9e2f168') return json({ error: 'not found' }, 404, cors);
+        return json(await icuk(env, 'p=products'), 200, cors);
       }
       if (url.pathname.startsWith('/api/')) return json({ error: 'not found' }, 404, cors);
       return env.ASSETS.fetch(request);
@@ -170,9 +166,9 @@ async function priceBook(env, ctx) {
   if (!(rate > 0.3 && rate < 2)) throw new Error('bad rate');
   const out = {};
   for (const [tld, p] of Object.entries(list.pricing || {})) {
-    const first = customerPrice(p.registration, rate, env);
-    const renew = customerPrice(p.renewal, rate, env);
-    if (first && renew) out[tld] = { first, renew };
+    // Promotional first-year prices are ignored: customers see one standard yearly price
+    const year = customerPrice(p.renewal || p.registration, rate, env);
+    if (year) out[tld] = { year };
   }
   return out;
 }

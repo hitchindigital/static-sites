@@ -1,4 +1,4 @@
-/*! Hitchin Group checkers v2.1 — domain search (Porkbun) and broadband availability (ICUK).
+/*! Hitchin Group checkers v2.2 — domain search (Porkbun) and broadband availability (ICUK).
  *
  * Usage (e.g. in a Carrd embed):
  *   <div data-hitchin-check="domains"   data-color="#F37969" data-cta="#register"></div>
@@ -51,6 +51,10 @@
     '.hgc-tag{font-size:.8rem;padding:.15rem .6rem;border-radius:1rem;white-space:nowrap;border:1px solid rgba(0,0,0,.12);opacity:.8}' +
     '.hgc-tag.ok{border-color:' + GREEN + ';color:' + GREEN + ';opacity:1;font-weight:500}' +
     '.hgc-tag.ok::before{content:"";display:inline-block;width:.45rem;height:.45rem;border-radius:50%;background:' + GREEN + ';margin-right:.4rem;vertical-align:.08em}' +
+    '.hgc-price{text-align:right;line-height:1.25;white-space:nowrap}' +
+    '.hgc-price b{font-weight:600;font-size:1.05rem}' +
+    '.hgc-price small{display:block;font-size:.75rem;opacity:.75}' +
+    '@media (max-width:480px){.hgc-item{flex-wrap:wrap}.hgc-name{flex-basis:100%}.hgc-price{margin-left:auto}}' +
     '.hgc-link{font-size:.9rem;font-weight:500;color:inherit;text-decoration:underline;white-space:nowrap;padding:0 .25rem}' +
     '.hgc-link:hover{color:var(--c)}' +
     // Selectable broadband options
@@ -175,12 +179,12 @@
   var DEMO_DOMAINS = function (q) {
     var label = q.split('.')[0] || 'example';
     return Promise.resolve({ results: [
-      { domain: label + '.co.uk', available: true },
-      { domain: label + '.uk', available: true },
+      { domain: label + '.co.uk', available: true, price: { year: 10 } },
+      { domain: label + '.uk', available: true, price: { year: 10 } },
       { domain: label + '.com', available: false },
-      { domain: label + '.org.uk', available: true },
+      { domain: label + '.org.uk', available: true, price: { year: 10 } },
       { domain: label + '.net', available: false },
-      { domain: label + '.org', available: true }
+      { domain: label + '.org', available: true, price: { year: 14 } }
     ] });
   };
 
@@ -212,11 +216,21 @@
           li.appendChild(el('span', 'hgc-name', r.domain));
           if (r.available) {
             li.appendChild(el('span', 'hgc-tag ok', r.premium ? 'Available (premium)' : 'Available'));
+            var pr = el('span', 'hgc-price'), note = '';
+            if (r.price) {
+              pr.appendChild(el('b', null, '£' + r.price.year));
+              pr.appendChild(document.createTextNode(' a year'));
+              pr.appendChild(el('small', null, 'inc. VAT'));
+              note = ' (£' + r.price.year + ' a year inc. VAT)';
+            } else if (r.premium) {
+              pr.appendChild(el('small', null, 'Price on request'));
+            }
+            if (pr.firstChild) li.appendChild(pr);
             var reg = el('a', 'hgc-btn sm', 'Register');
             reg.href = opts.cta || '#';
             reg.addEventListener('click', function (ev) {
               ev.preventDefault();
-              goCta(opts.cta, 'Please register ' + r.domain + ' for me.');
+              goCta(opts.cta, 'Please register ' + r.domain + ' for me' + note + '.');
             });
             li.appendChild(reg);
           } else if (r.unsupported) {
