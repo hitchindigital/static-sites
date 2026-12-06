@@ -250,7 +250,7 @@ async function allowed(limiter, request) {
 }
 
 function cacheKey(kind, id) {
-  return new Request('https://check.hitchin.digital/__cache/v2/' + kind + '/' + encodeURIComponent(id));
+  return new Request('https://check.hitchin.digital/__cache/v3/' + kind + '/' + encodeURIComponent(id));
 }
 
 function cacheable(obj, seconds) {
