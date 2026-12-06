@@ -1,4 +1,4 @@
-/*! Hitchin Group snowfall v1.7 - no dependencies, no tracking, no cookies.
+/*! Hitchin Group snowfall v1.8 - no dependencies, no tracking, no cookies.
  *
  * Usage (one line, anywhere in the page, ideally just before </body>):
  *   <script src="/snow.js" defer><\/script>   (or paste this whole file inside a script tag)
@@ -297,7 +297,7 @@
         hat = document.createElement('div');
         hat.className = 'hitchin-hat';
         hat.innerHTML = HAT_SVG;
-        hat.style.cssText = 'position:absolute;pointer-events:none;z-index:2;' +
+        hat.style.cssText = 'position:absolute;margin:0;padding:0;max-width:none;pointer-events:none;z-index:2;' +
           'opacity:0;transform:translateY(-8px);' +
           'transition:opacity .4s ease,transform .5s cubic-bezier(.3,1.6,.5,1);';
         host.appendChild(hat);
