@@ -1,4 +1,4 @@
-/*! Hitchin Group snowfall v1.0 - no dependencies, no tracking, no cookies.
+/*! Hitchin Group snowfall v1.1 - no dependencies, no tracking, no cookies.
  *
  * Usage (one line, anywhere in the page, ideally just before </body>):
  *   <script src="/snow.js" defer><\/script>   (or paste this whole file inside a script tag)
@@ -45,31 +45,78 @@
   var flakes = [], W = 0, H = 0, dpr = 1;
   var raf = 0, last = 0, t = 0, running = false;
 
-  // Pre-render one soft flake with a faint shadow, so snow shows on white pages too
-  function makeSprite() {
-    var R = 16, P = 8, c = document.createElement('canvas');
-    c.width = c.height = (R + P) * 2;
+  // Pre-rendered sprites: a soft round dot for distant flakes, and a few
+  // six-armed crystal shapes for the nearer, bigger ones. A faint shadow
+  // keeps them visible on white pages too.
+  var SPR = 64, crystals = [];
+
+  function makeDot() {
+    var c = document.createElement('canvas'); c.width = c.height = SPR;
     var x = c.getContext('2d');
     x.shadowColor = 'rgba(0, 25, 50, 0.45)';
     x.shadowBlur = 8;
     x.fillStyle = cfg.color;
-    x.beginPath();
-    x.arc(R + P, R + P, R, 0, Math.PI * 2);
-    x.fill();
+    x.beginPath(); x.arc(SPR / 2, SPR / 2, SPR * 0.3, 0, Math.PI * 2); x.fill();
+    return c;
+  }
+
+  // variant: 0 = classic branched, 1 = feathery, 2 = star with tips
+  function makeCrystal(variant) {
+    var c = document.createElement('canvas'); c.width = c.height = SPR;
+    var x = c.getContext('2d'), m = SPR / 2, L = SPR * 0.4;
+    x.translate(m, m);
+    x.shadowColor = 'rgba(0, 25, 50, 0.5)';
+    x.shadowBlur = 4;
+    x.strokeStyle = cfg.color;
+    x.fillStyle = cfg.color;
+    x.lineCap = 'round';
+    x.lineJoin = 'round';
+    x.lineWidth = SPR * 0.045;
+    for (var i = 0; i < 6; i++) {
+      x.save();
+      x.rotate(i * Math.PI / 3);
+      x.beginPath();
+      x.moveTo(0, 0); x.lineTo(0, -L);                       // main arm
+      var branches = variant === 1 ? [0.3, 0.5, 0.7] : variant === 2 ? [0.6] : [0.42, 0.7];
+      for (var j = 0; j < branches.length; j++) {
+        var y = -L * branches[j], bl = L * (variant === 2 ? 0.28 : 0.34 - j * 0.07);
+        x.moveTo(0, y); x.lineTo(-bl * 0.75, y - bl * 0.7);
+        x.moveTo(0, y); x.lineTo(bl * 0.75, y - bl * 0.7);
+      }
+      x.stroke();
+      if (variant === 2) {                                    // little diamond tip
+        x.beginPath();
+        x.moveTo(0, -L - SPR * 0.04); x.lineTo(SPR * 0.035, -L + SPR * 0.03);
+        x.lineTo(0, -L + SPR * 0.08); x.lineTo(-SPR * 0.035, -L + SPR * 0.03);
+        x.closePath(); x.fill();
+      }
+      x.restore();
+    }
+    x.beginPath();                                            // hexagonal centre
+    for (var k = 0; k < 6; k++) {
+      var a = k * Math.PI / 3 + Math.PI / 6, rr = SPR * 0.075;
+      k ? x.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : x.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
+    }
+    x.closePath(); x.fill();
     return c;
   }
 
   function newFlake(anywhere) {
-    var r = 1 + Math.pow(Math.random(), 2) * 3.5;  // mostly small, some big
+    var r = 1.2 + Math.pow(Math.random(), 2.2) * 7.5;   // mostly small, some big
+    var crystal = r > 2.8;
     return {
       x: Math.random() * W,
-      y: anywhere ? Math.random() * H : -10,
+      y: anywhere ? Math.random() * H : -20,
       r: r,
-      vy: 18 + r * 14 + Math.random() * 10,         // bigger = nearer = faster
+      img: crystal ? crystals[(Math.random() * crystals.length) | 0] : sprite,
+      size: crystal ? r * 4 : r * 3.3,              // drawn size in px
+      vy: 16 + r * 9 + Math.random() * 10,          // bigger = nearer = faster
       amp: 8 + Math.random() * 22,
       freq: 0.4 + Math.random() * 1.1,
       ph: Math.random() * Math.PI * 2,
-      o: 0.45 + Math.random() * 0.5
+      rot: Math.random() * Math.PI,
+      spin: crystal ? (Math.random() - 0.5) * 1.2 : 0,
+      o: crystal ? 0.75 + Math.random() * 0.25 : 0.45 + Math.random() * 0.5
     };
   }
 
@@ -92,17 +139,24 @@
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    var k = sprite.width / 32;                         // sprite size per unit radius
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i];
       f.y += f.vy * dt;
-      f.x += wind * dt * (f.r / 2.5);
+      f.x += wind * dt * (f.r / 3.5);
       f.ph += f.freq * dt;
-      if (f.y > H + 10) { flakes[i] = newFlake(false); continue; }
+      f.rot += f.spin * dt;
+      if (f.y > H + 20) { flakes[i] = newFlake(false); continue; }
       if (f.x < -40) f.x += W + 80; else if (f.x > W + 40) f.x -= W + 80;
-      var s = f.r * 2 * k;
+      var s = f.size, px = f.x + Math.sin(f.ph) * f.amp;
       ctx.globalAlpha = f.o;
-      ctx.drawImage(sprite, f.x + Math.sin(f.ph) * f.amp - s / 2, f.y - s / 2, s, s);
+      if (f.spin) {
+        ctx.setTransform(dpr, 0, 0, dpr, px * dpr, f.y * dpr);
+        ctx.rotate(f.rot);
+        ctx.drawImage(f.img, -s / 2, -s / 2, s, s);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      } else {
+        ctx.drawImage(f.img, px - s / 2, f.y - s / 2, s, s);
+      }
     }
     raf = requestAnimationFrame(frame);
   }
@@ -115,7 +169,8 @@
       canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;' +
         'pointer-events:none;z-index:2147483646;';
       ctx = canvas.getContext('2d');
-      sprite = makeSprite();
+      sprite = makeDot();
+      crystals = [makeCrystal(0), makeCrystal(1), makeCrystal(2)];
       window.addEventListener('resize', function () { if (running) resize(); });
     }
     document.body.appendChild(canvas);
