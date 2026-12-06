@@ -44,11 +44,6 @@ export default {
         const body = await request.json().catch(() => ({}));
         return json(await availability(body, env, ctx), 200, cors);
       }
-      if (url.pathname === '/api/broadband/_products' && request.method === 'GET') { // TEMPORARY: price survey, remove after
-        const k = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(url.searchParams.get('k') || '')));
-        if ([...k].map(b => b.toString(16).padStart(2, '0')).join('') !== 'e0cde3a2ae8489285deb7cd4a6d049de7b7225c0ce8c9ea5803b1500e9e2f168') return json({ error: 'not found' }, 404, cors);
-        return json(await icuk(env, 'p=products'), 200, cors);
-      }
       if (url.pathname.startsWith('/api/')) return json({ error: 'not found' }, 404, cors);
       return env.ASSETS.fetch(request);
     } catch (err) {
