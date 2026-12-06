@@ -17,6 +17,8 @@ const ALLOWED_ORIGIN = /^https:\/\/(www\.)?(hitchin\.(online|domains|host|cloud|
 const ICUK_RELAY = 'https://icuk-relay.hitchin.digital/relay.php';
 const PORKBUN_HOST = 'https://api.porkbun.com/api/json/v3';
 const DOMAIN_CACHE_SECONDS = 600;     // 10 minutes
+const PRICE_CACHE_SECONDS = 43200;    // 12 hours, for Porkbun's price list and the USD->GBP rate
+const FX_URL = 'https://api.frankfurter.dev/v1/latest?base=USD&symbols=GBP';
 const BROADBAND_CACHE_SECONDS = 3600; // 1 hour
 
 export default {
@@ -41,6 +43,15 @@ export default {
         if (!(await allowed(env.BROADBAND_LIMIT, request))) return json({ error: 'busy' }, 429, cors);
         const body = await request.json().catch(() => ({}));
         return json(await availability(body, env, ctx), 200, cors);
+      }
+      if (url.pathname === '/api/broadband/_fields' && request.method === 'GET') { // TEMPORARY: field survey, remove after
+        const pc = normalisePostcode(url.searchParams.get('postcode') || '');
+        const data = await icuk(env, 'p=availability&pc=' + encodeURIComponent(pc.replace(' ', '')));
+        const keys = {}, money = {};
+        const walk = (o, path) => { if (!o || typeof o !== 'object') return; for (const [k, v] of Object.entries(o)) { const kp = path + '.' + (Array.isArray(o) ? '[]' : k); if (!Array.isArray(o)) keys[kp] = (keys[kp] || 0) + 1; if (/price|cost|charge|fee|rental|amount|tariff|monthly|install|connection|setup/i.test(k)) (money[kp] = money[kp] || new Set()).add(JSON.stringify(v).slice(0, 80)); walk(v, Array.isArray(o) ? path + '[]' : kp); } };
+        walk(data, '');
+        const sample = (data.products || []).slice(0, 2);
+        return json({ keys, money: Object.fromEntries(Object.entries(money).map(([k, v]) => [k, [...v].slice(0, 8)])), sample }, 200, cors);
       }
       if (url.pathname.startsWith('/api/')) return json({ error: 'not found' }, 404, cors);
       return env.ASSETS.fetch(request);
@@ -100,7 +111,7 @@ async function domainCheck(q, env, ctx) {
       throw publicError(502, 'unavailable');
     }
     for (const [d, r] of Object.entries(data.domains || {})) {
-      // Porkbun's prices are its own retail prices in USD, so they are not passed on.
+      // Porkbun's own USD prices are never passed on; customer prices are worked out below.
       const out = { available: r.avail === 'yes', premium: r.premium === 'yes' };
       results[d] = out;
       ctx.waitUntil(cache.put(cacheKey('domain', d), cacheable(out, DOMAIN_CACHE_SECONDS)));
@@ -112,10 +123,58 @@ async function domainCheck(q, env, ctx) {
     }
   }
 
+  const prices = await priceBook(env, ctx).catch(err => { console.log('pricing unavailable:', err.message); return null; });
   return {
     query: q,
-    results: names.map(d => ({ domain: d, ...(results[d] || { unknown: true }) }))
+    results: names.map(d => {
+      const r = { domain: d, ...(results[d] || { unknown: true }) };
+      if (r.available && !r.premium && prices) {
+        const p = prices[d.slice(d.indexOf('.') + 1)];
+        if (p) r.price = p;
+      }
+      return r;
+    })
   };
+}
+
+/*
+ * Customer price, in whole pounds including VAT:
+ *   Porkbun USD price + markup -> GBP at today's rate -> + VAT -> round up to the pound, minimum £10.
+ * Markup, VAT and minimum come from wrangler vars so they can change without code edits.
+ */
+function customerPrice(usd, rate, env) {
+  const markup = Number(env.PRICE_MARKUP || 1.3), vat = Number(env.PRICE_VAT || 1.2), min = Number(env.PRICE_MIN_GBP || 10);
+  const n = Number(usd);
+  if (!(n > 0) || !(rate > 0)) return null;
+  return Math.max(min, Math.ceil(n * markup * rate * vat - 1e-9));
+}
+
+async function cachedJson(kind, url, init, ctx) {
+  const key = cacheKey(kind, 'all');
+  const hit = await caches.default.match(key);
+  if (hit) return hit.json();
+  const resp = await fetch(url, init);
+  if (!resp.ok) throw new Error(kind + ' ' + resp.status);
+  const data = await resp.json();
+  ctx.waitUntil(caches.default.put(key, cacheable(data, PRICE_CACHE_SECONDS)));
+  return data;
+}
+
+async function priceBook(env, ctx) {
+  const [list, fx] = await Promise.all([
+    cachedJson('pricelist', PORKBUN_HOST + '/pricing/get', { method: 'POST' }, ctx)
+      .then(d => { if (d.status !== 'SUCCESS') throw new Error('price list'); return d; }),
+    cachedJson('fx', FX_URL, {}, ctx)
+  ]);
+  const rate = fx && fx.rates && Number(fx.rates.GBP);
+  if (!(rate > 0.3 && rate < 2)) throw new Error('bad rate');
+  const out = {};
+  for (const [tld, p] of Object.entries(list.pricing || {})) {
+    const first = customerPrice(p.registration, rate, env);
+    const renew = customerPrice(p.renewal, rate, env);
+    if (first && renew) out[tld] = { first, renew };
+  }
+  return out;
 }
 
 /* ---------------------------------------------------------------- broadband */
