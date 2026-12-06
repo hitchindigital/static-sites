@@ -1,4 +1,4 @@
-/*! Hitchin Group checkers v1.1 — domain search (Porkbun) and broadband availability (ICUK).
+/*! Hitchin Group checkers v1.2 — domain search (Porkbun) and broadband availability (ICUK).
  *
  * Usage (e.g. in a Carrd embed):
  *   <div data-hitchin-check="domains"   data-color="#F37969" data-cta="#subscribe"></div>
@@ -16,11 +16,12 @@
   var API = script ? new URL(script.src).origin : 'https://check.hitchin.digital';
 
   var CSS = '' +
-    '.hgc{--c:#4A4847;font:inherit;color:inherit;text-align:left;max-width:100%}' +
+    '.hgc{--c:#4A4847;font:inherit;color:inherit;text-align:left;max-width:100%;line-height:1.5}' +
     '.hgc *{box-sizing:border-box}.hgc [hidden]{display:none!important}' +
     '.hgc-row{display:flex;gap:.5rem;flex-wrap:wrap}' +
     '.hgc-in,.hgc-sel{flex:1 1 12rem;min-width:0;height:3rem;padding:0 1rem;border:1px solid rgba(0,0,0,.18);border-radius:.5rem;background:#fff;font:inherit;color:#4A4847;font-size:1rem}' +
     '.hgc-in:focus,.hgc-sel:focus{outline:2px solid var(--c);outline-offset:1px}' +
+    '.hgc-sel{-webkit-appearance:none;appearance:none;padding-right:2.75rem;cursor:pointer;text-overflow:ellipsis;background:#fff url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Cpath d=%27M3 6l5 5 5-5%27 fill=%27none%27 stroke=%27%234A4847%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") no-repeat right 1rem center/1rem}' +
     '.hgc-btn{height:3rem;padding:0 1.5rem;border:0;border-radius:.5rem;background:var(--c);color:#fff;font:inherit;font-size:1rem;font-weight:500;cursor:pointer;white-space:nowrap}' +
     '.hgc-btn[disabled]{opacity:.6;cursor:default}' +
     '.hgc-msg{margin:.75rem 0 0;font-size:.9rem;opacity:.85}' +
@@ -32,8 +33,8 @@
     '.hgc-link{font-size:.9rem;font-weight:500;color:inherit;text-decoration:underline;white-space:nowrap}' +
     '.hgc-link:hover{color:var(--c)}' +
     '.hgc-opt{display:block;padding:1rem;border:1px solid rgba(0,0,0,.1);border-left:4px solid var(--c);border-radius:.5rem;background:rgba(255,255,255,.6)}' +
-    '.hgc-opt b{display:block;font-weight:600}' +
-    '.hgc-opt span{display:block;font-size:.9rem;opacity:.85}' +
+    '.hgc-opt b{display:block;font-weight:600;line-height:1.4;margin-bottom:.25rem}' +
+    '.hgc-opt span{display:block;font-size:.9rem;line-height:1.5;opacity:.85}' +
     '.hgc-cta{margin-top:1rem}' +
     '.hgc-cta .hgc-btn{display:inline-flex;align-items:center;text-decoration:none}' +
     '.hgc-small{font-size:.75rem;opacity:.7;margin-top:.75rem}';
