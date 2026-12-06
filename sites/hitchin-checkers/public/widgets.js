@@ -1,4 +1,4 @@
-/*! Hitchin Group checkers v2.2 — domain search (Porkbun) and broadband availability (ICUK).
+/*! Hitchin Group checkers v2.3 — domain search (Porkbun) and broadband availability (ICUK).
  *
  * Usage (e.g. in a Carrd embed):
  *   <div data-hitchin-check="domains"   data-color="#F37969" data-cta="#register"></div>
@@ -46,8 +46,9 @@
     '.hgc-btn.sm{height:auto;min-height:2.25rem;padding:.35rem 1rem;font-size:.9rem}' +
     '.hgc-msg{margin:.75rem 0 0;font-size:.9rem;opacity:.85}' +
     '.hgc-list{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.5rem}' +
-    '.hgc-item{display:flex;align-items:center;gap:.75rem;padding:.6rem .75rem .6rem 1rem;border:1px solid rgba(0,0,0,.1);border-radius:var(--b-r,.5rem);background:rgba(255,255,255,.6)}' +
-    '.hgc-name{flex:1;font-weight:500;word-break:break-all}' +
+    '.hgc-item{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;padding:.6rem .75rem .6rem 1rem;border:1px solid rgba(0,0,0,.1);border-radius:var(--b-r,.5rem);background:rgba(255,255,255,.6)}' +
+    '.hgc-name{flex:1 0 auto;max-width:100%;font-weight:500;overflow-wrap:anywhere}' +
+    '.hgc-name+.hgc-tag{margin-left:auto}' +
     '.hgc-tag{font-size:.8rem;padding:.15rem .6rem;border-radius:1rem;white-space:nowrap;border:1px solid rgba(0,0,0,.12);opacity:.8}' +
     '.hgc-tag.ok{border-color:' + GREEN + ';color:' + GREEN + ';opacity:1;font-weight:500}' +
     '.hgc-tag.ok::before{content:"";display:inline-block;width:.45rem;height:.45rem;border-radius:50%;background:' + GREEN + ';margin-right:.4rem;vertical-align:.08em}' +
