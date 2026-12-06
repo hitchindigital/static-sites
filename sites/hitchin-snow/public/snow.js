@@ -1,4 +1,4 @@
-/*! Hitchin Group snowfall v1.1 - no dependencies, no tracking, no cookies.
+/*! Hitchin Group snowfall v1.2 - no dependencies, no tracking, no cookies.
  *
  * Usage (one line, anywhere in the page, ideally just before </body>):
  *   <script src="/snow.js" defer><\/script>   (or paste this whole file inside a script tag)
@@ -44,6 +44,9 @@
   var canvas, ctx, sprite, btn;
   var flakes = [], W = 0, H = 0, dpr = 1;
   var raf = 0, last = 0, t = 0, running = false;
+
+  // Settled snow: a height (px) per narrow column along the bottom edge
+  var COL = 4, ground = [], cap = [], maxPile = 24;
 
   // Pre-rendered sprites: a soft round dot for distant flakes, and a few
   // six-armed crystal shapes for the nearer, bigger ones. A faint shadow
@@ -102,14 +105,14 @@
   }
 
   function newFlake(anywhere) {
-    var r = 1.2 + Math.pow(Math.random(), 2.2) * 7.5;   // mostly small, some big
-    var crystal = r > 2.8;
+    var r = 1.2 + Math.pow(Math.random(), 2.2) * 5.3;   // mostly small, some big
+    var crystal = r > 2.5;
     return {
       x: Math.random() * W,
       y: anywhere ? Math.random() * H : -20,
       r: r,
       img: crystal ? crystals[(Math.random() * crystals.length) | 0] : sprite,
-      size: crystal ? r * 4 : r * 3.3,              // drawn size in px
+      size: crystal ? r * 3.7 : r * 3.3,              // drawn size in px
       vy: 16 + r * 9 + Math.random() * 10,          // bigger = nearer = faster
       amp: 8 + Math.random() * 22,
       freq: 0.4 + Math.random() * 1.1,
@@ -129,6 +132,55 @@
     var target = Math.round(Math.min(Math.max(W * H / 8500, 32), 285) * cfg.density);
     while (flakes.length < target) flakes.push(newFlake(true));
     flakes.length = target;
+
+    maxPile = Math.round(Math.min(Math.max(H * 0.035, 14), 30));
+    var n = Math.ceil(W / COL) + 2, old = ground;
+    ground = []; cap = [];
+    for (var i = 0; i < n; i++) {
+      ground[i] = old.length ? old[Math.min(old.length - 1, Math.floor(i * old.length / n))] : 0;
+      // uneven ceiling, so the snow settles in gentle drifts
+      cap[i] = maxPile * (0.72 + 0.18 * Math.sin(i * 0.045 + 1) + 0.1 * Math.sin(i * 0.13));
+    }
+  }
+
+  function settle(px, r) {
+    var c = Math.round(px / COL), amt = r * 3.2;
+    for (var j = -4; j <= 4; j++) {
+      var k = c + j;
+      if (k < 0 || k >= ground.length) continue;
+      ground[k] = Math.min(cap[k], ground[k] + amt * (1 - Math.abs(j) / 5) / 4);
+    }
+  }
+
+  function drawGround() {
+    var n = ground.length, i;
+    for (i = 0; i < n - 1; i++) {                 // let steep bits slump
+      var d = ground[i] - ground[i + 1];
+      if (d > 1.5) { ground[i] -= d * 0.2; ground[i + 1] += d * 0.2; }
+      else if (d < -1.5) { ground[i] -= d * 0.2; ground[i + 1] += d * 0.2; }
+    }
+    var any = false;
+    for (i = 0; i < n; i++) if (ground[i] > 0.5) { any = true; break; }
+    if (!any) return;
+    ctx.globalAlpha = 0.95;
+    ctx.save();
+    ctx.shadowColor = 'rgba(0, 25, 50, 0.35)';
+    ctx.shadowBlur = 6;
+    ctx.shadowOffsetY = -1;
+    ctx.fillStyle = cfg.color;
+    ctx.beginPath();
+    ctx.moveTo(0, H + 10);
+    ctx.lineTo(0, H - ground[0]);
+    for (i = 1; i < n - 1; i++) {
+      var x0 = i * COL, y0 = H - ground[i];
+      var xm = (i + 0.5) * COL, ym = H - (ground[i] + ground[i + 1]) / 2;
+      ctx.quadraticCurveTo(x0, y0, xm, ym);
+    }
+    ctx.lineTo(W, H - ground[n - 1]);
+    ctx.lineTo(W, H + 10);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
   }
 
   function frame(ts) {
@@ -145,9 +197,13 @@
       f.x += wind * dt * (f.r / 3.5);
       f.ph += f.freq * dt;
       f.rot += f.spin * dt;
-      if (f.y > H + 20) { flakes[i] = newFlake(false); continue; }
       if (f.x < -40) f.x += W + 80; else if (f.x > W + 40) f.x -= W + 80;
       var s = f.size, px = f.x + Math.sin(f.ph) * f.amp;
+      var gc = Math.round(px / COL), gh = (gc >= 0 && gc < ground.length) ? ground[gc] : 0;
+      if (f.y + s * 0.25 >= H - gh) {
+        if (px >= 0 && px <= W) settle(px, f.r);
+        flakes[i] = newFlake(false); continue;
+      }
       ctx.globalAlpha = f.o;
       if (f.spin) {
         ctx.setTransform(dpr, 0, 0, dpr, px * dpr, f.y * dpr);
@@ -158,6 +214,7 @@
         ctx.drawImage(f.img, px - s / 2, f.y - s / 2, s, s);
       }
     }
+    drawGround();
     raf = requestAnimationFrame(frame);
   }
 
