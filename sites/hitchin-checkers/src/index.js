@@ -8,11 +8,13 @@
  * Credentials never reach the browser. Set them as Worker secrets in the Cloudflare
  * dashboard (Workers & Pages > hitchin-checkers > Settings > Variables and Secrets):
  *   PORKBUN_API_KEY, PORKBUN_SECRET_KEY  (a Porkbun key with read permission only)
- *   ICUK_API_USER, ICUK_API_PASS         (an ICUK API user limited to broadband availability)
+ *   ICUK_API_USER, ICUK_API_PASS         (an ICUK API user limited to broadband availability;
+ *                                        ICUK must allow stat01's IP, 108.61.196.145/32)
  */
 
 const ALLOWED_ORIGIN = /^https:\/\/(www\.)?(hitchin\.(online|domains|host|cloud|digital|it|group)|check\.hitchin\.digital|hitchin-checkers\.[a-z0-9-]+\.workers\.dev)$/;
-const ICUK_HOST = 'https://api.interdns.co.uk';
+// ICUK only accepts allow-listed IPs, so calls go via a pass-through relay on stat01 (fixed IP)
+const ICUK_RELAY = 'https://icuk-relay.hitchin.digital/relay.php';
 const PORKBUN_HOST = 'https://api.porkbun.com/api/json/v3';
 const DOMAIN_CACHE_SECONDS = 600;     // 10 minutes
 const BROADBAND_CACHE_SECONDS = 3600; // 1 hour
@@ -125,38 +127,27 @@ async function icukAuth(env) {
   if (!env.ICUK_API_USER || !env.ICUK_API_PASS) throw publicError(503, 'not configured');
   if (icukToken && icukToken.expires > Date.now() + 30000) return icukToken.value;
   const user = String(env.ICUK_API_USER).trim(), pass = String(env.ICUK_API_PASS).trim();
-  const tries = [
-    // Basic auth, as ICUK's own libraries do
-    { headers: { 'Authorization': 'Basic ' + btoa(user + ':' + pass) }, body: 'grant_type=client_credentials' },
-    // Same credentials sent in the form body instead
-    { headers: {}, body: 'grant_type=client_credentials&client_id=' + encodeURIComponent(user) + '&client_secret=' + encodeURIComponent(pass) }
-  ];
-  let data = {}, last = '';
-  for (const t of tries) {
-    const resp = await fetch(ICUK_HOST + '/oauth/token', {
-      method: 'POST',
-      headers: { 'ApiPlatform': 'LIVE', 'Accept': 'application/json', 'Content-Type': 'application/x-www-form-urlencoded', ...t.headers },
-      body: t.body
-    });
-    const raw = await resp.text();
-    try { data = JSON.parse(raw); } catch (e) { data = {}; }
-    if (resp.ok && data.access_token) break;
-    last = 'token ' + resp.status + ' ' + raw.slice(0, 200) + ' (user len ' + user.length + ', pass len ' + pass.length + ')';
-  }
-  if (!data.access_token) { const e = publicError(502, 'unavailable'); e.debug = last; throw e; }
+  const resp = await fetch(ICUK_RELAY + '?p=token', {
+    method: 'POST',
+    headers: { 'X-Icuk-Auth': 'Basic ' + btoa(user + ':' + pass), 'Accept': 'application/json' }
+  });
+  const raw = await resp.text();
+  let data = {}; try { data = JSON.parse(raw); } catch (e) {}
+  if (!resp.ok || !data.access_token) { const e = publicError(502, 'unavailable'); e.debug = 'token ' + resp.status + ' ' + raw.slice(0, 200); throw e; }
   icukToken = { value: data.access_token, expires: Date.now() + (Number(data.expires_in) || 600) * 1000 };
   return icukToken.value;
 }
 
-async function icuk(env, path, init = {}) {
+async function icuk(env, query, init = {}) {
   const token = await icukAuth(env);
-  const resp = await fetch(ICUK_HOST + path, {
+  const resp = await fetch(ICUK_RELAY + '?' + query, {
     ...init,
-    headers: { 'ApiPlatform': 'LIVE', 'Accept': 'application/json', 'Authorization': 'Bearer ' + token, ...(init.headers || {}) }
+    headers: { 'Accept': 'application/json', 'X-Icuk-Auth': 'Bearer ' + token, ...(init.headers || {}) }
   });
   const raw = await resp.text();
   let data = null; try { data = JSON.parse(raw); } catch (e) {}
-  if (!resp.ok || !data) { const e = publicError(502, 'unavailable'); e.debug = path + ' ' + resp.status + ' ' + raw.slice(0, 300); throw e; }
+  if (resp.status === 401) icukToken = null;
+  if (!resp.ok || !data) { const e = publicError(502, 'unavailable'); e.debug = query + ' ' + resp.status + ' ' + raw.slice(0, 300); throw e; }
   return data;
 }
 
@@ -173,7 +164,7 @@ async function addresses(postcode, env, ctx) {
   const hit = await caches.default.match(key);
   if (hit) return hit.json();
 
-  const data = await icuk(env, '/broadband/address/' + encodeURIComponent(pc.replace(' ', '')));
+  const data = await icuk(env, 'p=address&pc=' + encodeURIComponent(pc.replace(' ', '')));
   const list = (data.addresses || []).map(a => ({
     label: [a.premises_name, [a.thoroughfare_number, a.thoroughfare_name].filter(Boolean).join(' '), a.locality, a.post_town]
       .filter(Boolean).join(', '),
@@ -222,7 +213,7 @@ async function availability(body, env, ctx) {
     key = cacheKey('avail', String(id));
     const hit = await caches.default.match(key);
     if (hit) return hit.json();
-    data = await icuk(env, '/broadband/availability', {
+    data = await icuk(env, 'p=availability', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(a)
@@ -233,7 +224,7 @@ async function availability(body, env, ctx) {
     key = cacheKey('availpc', pc);
     const hit = await caches.default.match(key);
     if (hit) return hit.json();
-    data = await icuk(env, '/broadband/availability/' + encodeURIComponent(pc.replace(' ', '')));
+    data = await icuk(env, 'p=availability&pc=' + encodeURIComponent(pc.replace(' ', '')));
   }
   const out = { options: summarise(data.products) };
   ctx.waitUntil(caches.default.put(key, cacheable(out, BROADBAND_CACHE_SECONDS)));
