@@ -1,4 +1,4 @@
-/*! Hitchin Group checkers v2.0 — domain search (Porkbun) and broadband availability (ICUK).
+/*! Hitchin Group checkers v2.1 — domain search (Porkbun) and broadband availability (ICUK).
  *
  * Usage (e.g. in a Carrd embed):
  *   <div data-hitchin-check="domains"   data-color="#F37969" data-cta="#register"></div>
@@ -41,6 +41,7 @@
       'font-weight:var(--b-fw,500);text-transform:var(--b-tt,none);cursor:pointer;white-space:nowrap;text-decoration:none;' +
       'transition:filter .2s ease,opacity .2s ease}' +
     '.hgc-btn:hover{filter:brightness(1.06)}' +
+    '.hgc-row>.hgc-btn{height:var(--in-h,var(--b-h,3rem))}' +
     '.hgc-btn[disabled],.hgc-btn.off{opacity:.45;cursor:default;filter:none}' +
     '.hgc-btn.sm{height:auto;min-height:2.25rem;padding:.35rem 1rem;font-size:.9rem}' +
     '.hgc-msg{margin:.75rem 0 0;font-size:.9rem;opacity:.85}' +
