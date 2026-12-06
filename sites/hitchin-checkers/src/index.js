@@ -22,7 +22,6 @@ const BROADBAND_CACHE_SECONDS = 3600; // 1 hour
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    relayDebug = url.searchParams.get('debug') === 'icuk-7f3a'; // TEMP
     const origin = request.headers.get('Origin') || '';
     const cors = corsHeaders(origin);
 
@@ -47,9 +46,8 @@ export default {
       return env.ASSETS.fetch(request);
     } catch (err) {
       const status = err.status || 502;
-      const out = { error: err.publicMessage || 'unavailable' };
-      if (url.searchParams.get('debug') === 'icuk-7f3a' && err.debug) out.debug = err.debug; // TEMP
-      return json(out, status, cors);
+      if (err.debug) console.log('checker error:', err.debug); // visible in Workers logs only
+      return json({ error: err.publicMessage || 'unavailable' }, status, cors);
     }
   }
 };
@@ -122,7 +120,6 @@ async function domainCheck(q, env, ctx) {
 
 /* ---------------------------------------------------------------- broadband */
 
-let relayDebug = false; // TEMP
 let icukToken = null; // { value, expires } — reused while this Worker instance lives
 
 async function icukAuth(env) {
@@ -144,7 +141,7 @@ async function icuk(env, query, init = {}) {
   const token = await icukAuth(env);
   const resp = await fetch(ICUK_RELAY + '?' + query, {
     ...init,
-    headers: { 'Accept': 'application/json', 'X-Icuk-Auth': 'Bearer ' + token, ...(relayDebug ? { 'X-Relay-Debug': 'icuk-7f3a' } : {}), ...(init.headers || {}) }
+    headers: { 'Accept': 'application/json', 'X-Icuk-Auth': 'Bearer ' + token, ...(init.headers || {}) }
   });
   const raw = await resp.text();
   let data = null; try { data = JSON.parse(raw); } catch (e) {}
@@ -181,23 +178,26 @@ async function addresses(postcode, env, ctx) {
 
 // Group ICUK's per-carrier rows into the handful of options a customer cares about
 const TECH = [
-  { key: 'fttp',  name: 'Full fibre',            note: 'Fibre all the way to the building', match: t => /FTTP/i.test(t) },
-  { key: 'gfast', name: 'Ultrafast (G.fast)',    note: 'Fibre to the cabinet, boosted',    match: t => /G\.?FAST|SOGFAST/i.test(t) },
+  { key: 'fttpod', name: 'Full fibre on demand', note: 'Can be built to order, usually with a one-off installation charge', match: t => /FTTPOD|ON\s*DEMAND/i.test(t) },
+  { key: 'fttp',  name: 'Full fibre',            note: 'Fibre all the way to the building',    match: t => /FTTP/i.test(t) },
+  { key: 'gfast', name: 'Ultrafast (G.fast)',    note: 'Fibre to the cabinet, boosted',       match: t => /G\.?FAST|SOGFAST/i.test(t) },
   { key: 'sogea', name: 'Superfast fibre',       note: 'Fibre to the cabinet (SOGEA / FTTC)', match: t => /SOGEA|FTTC/i.test(t) },
-  { key: 'adsl',  name: 'Standard broadband',    note: 'Copper (ADSL)',                    match: t => /ADSL|LLU|ANNEX/i.test(t) }
+  { key: 'adsl',  name: 'Standard broadband',    note: 'Copper (ADSL)',                       match: t => /ADSL|LLU|ANNEX/i.test(t) }
 ];
+// Shown in this order: what a customer can simply order first, built-to-order last
+const ORDER = ['fttp', 'gfast', 'sogea', 'adsl', 'fttpod'];
 
 function speed(v) {
   if (v == null || v === '') return null;
-  const nums = String(v).match(/[\d.]+/g);
-  return nums ? Math.max(...nums.map(Number)) : null;
+  const nums = (String(v).match(/[\d.]+/g) || []).map(Number).filter(n => n > 0 && n <= 10000); // ICUK uses 2147483647 as a dummy
+  return nums.length ? Math.max(...nums) : null;
 }
 
 function summarise(products) {
   const best = {};
   for (const p of products || []) {
     if (!p || !p.availability) continue;
-    const tech = TECH.find(t => t.match(String(p.technology || '')));
+    const tech = TECH.find(t => t.match(String(p.technology || '') + ' ' + String(p.name || '')));
     if (!tech) continue;
     const down = speed(p.speed_range ?? p.likely_down_speed);
     const up = speed(p.speed_range_up ?? p.likely_up_speed);
@@ -206,7 +206,7 @@ function summarise(products) {
     if (up != null && (cur.up == null || up > cur.up)) cur.up = up;
     best[tech.key] = cur;
   }
-  return TECH.map(t => best[t.key]).filter(Boolean);
+  return ORDER.map(k => best[k]).filter(Boolean);
 }
 
 async function availability(body, env, ctx) {
@@ -231,7 +231,6 @@ async function availability(body, env, ctx) {
     data = await icuk(env, 'p=availability&pc=' + encodeURIComponent(pc.replace(' ', '')));
   }
   const out = { options: summarise(data.products) };
-  if (body && body.debug === 'icuk-7f3a') return { ...out, raw: data }; // TEMP
   ctx.waitUntil(caches.default.put(key, cacheable(out, BROADBAND_CACHE_SECONDS)));
   return out;
 }
@@ -246,7 +245,7 @@ async function allowed(limiter, request) {
 }
 
 function cacheKey(kind, id) {
-  return new Request('https://check.hitchin.digital/__cache/' + kind + '/' + encodeURIComponent(id));
+  return new Request('https://check.hitchin.digital/__cache/v2/' + kind + '/' + encodeURIComponent(id));
 }
 
 function cacheable(obj, seconds) {

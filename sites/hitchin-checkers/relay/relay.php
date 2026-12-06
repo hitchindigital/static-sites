@@ -61,9 +61,7 @@ curl_setopt_array($ch, [
     CURLOPT_CONNECTTIMEOUT => 5,
     CURLOPT_TIMEOUT => 20,
     CURLOPT_FOLLOWLOCATION => false,
-    CURLOPT_HEADERFUNCTION => function ($c, $h) { global $rh; $rh[] = trim($h); return strlen($h); },
 ]);
-$rh = [];
 if ($body !== null) {
     curl_setopt($ch, CURLOPT_POST, true);
     curl_setopt($ch, CURLOPT_POSTFIELDS, $body);
@@ -73,7 +71,4 @@ $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 curl_close($ch);
 
 if ($resp === false) out(502, ['error' => 'upstream unreachable']);
-if (($_SERVER['HTTP_X_RELAY_DEBUG'] ?? '') === 'icuk-7f3a' && $code >= 400) { // TEMP
-    out($code, ['debug_headers' => array_values(array_filter($rh)), 'sent' => $body, 'body' => $resp]);
-}
 out($code ?: 502, $resp);
