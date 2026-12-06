@@ -1,4 +1,4 @@
-/*! Hitchin Group snowfall v1.3 - no dependencies, no tracking, no cookies.
+/*! Hitchin Group snowfall v1.4 - no dependencies, no tracking, no cookies.
  *
  * Usage (one line, anywhere in the page, ideally just before </body>):
  *   <script src="/snow.js" defer><\/script>   (or paste this whole file inside a script tag)
@@ -9,6 +9,7 @@
  *   data-density="1"       1 = normal, 0.5 = lighter, 1.5 = heavier
  *   data-color="#ffffff"   flake colour
  *   data-toggle="left"     snow on/off button: left, right or false
+ *   data-hat="auto"        Santa hat on the H of the top "Hitchin" logo: auto or false
  */
 (function () {
   'use strict';
@@ -22,7 +23,8 @@
     end: d.end || '01-06',
     density: Math.min(Math.max(parseFloat(d.density) || 1, 0.1), 3),
     color: d.color || '#ffffff',
-    toggle: d.toggle || 'left'
+    toggle: d.toggle || 'left',
+    hat: d.hat || 'auto'
   };
 
   // ---- Only snow in season, so the tag can stay installed all year ----
@@ -221,6 +223,101 @@
     updateButton();
   }
 
+
+  // ---- Santa hat on the H of the main "Hitchin ..." logo ----
+  var HAT_SVG = '<svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" ' +
+    'style="display:block;width:100%;height:100%;overflow:visible" aria-hidden="true">' +
+    '<path d="M14 78 C22 46 44 16 78 10 C96 7 110 18 112 34 C112 42 106 48 100 46 ' +
+    'C100 38 96 32 88 32 C84 46 86 62 94 80 Z" fill="#D42A3C"/>' +
+    '<path d="M78 10 C96 7 110 18 112 34 C112 42 106 48 100 46 C100 38 96 32 88 32 ' +
+    'C84 46 86 62 94 80 L78 80 C72 58 74 36 88 22 Z" fill="#A81E2E" opacity=".55"/>' +
+    '<rect x="6" y="70" width="98" height="22" rx="11" fill="#fff" stroke="#DADADA" stroke-width="2"/>' +
+    '<circle cx="104" cy="48" r="11" fill="#fff" stroke="#DADADA" stroke-width="2"/></svg>';
+
+  // Find the H in the logo image: the boldest band of dark pixels, then its
+  // first glyph from the left. Returns fractions of the image size.
+  function findH(img) {
+    var w = img.naturalWidth, h = img.naturalHeight;
+    if (!w || !h) return null;
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    var x = c.getContext('2d'); x.drawImage(img, 0, 0);
+    var px;
+    try { px = x.getImageData(0, 0, w, h).data; } catch (e) { return null; }
+    function dark(i, j) {
+      var k = (j * w + i) * 4;
+      return px[k + 3] > 128 && (px[k] * 0.3 + px[k + 1] * 0.59 + px[k + 2] * 0.11) < 120;
+    }
+    var rows = [], i, j;
+    for (j = 0; j < h; j++) { var n = 0; for (i = 0; i < w; i += 2) if (dark(i, j)) n++; rows.push(n); }
+    var bands = [], start = -1, sum = 0;                  // bands of text lines
+    for (j = 0; j <= h; j++) {
+      if (j < h && rows[j] > 0) { if (start < 0) { start = j; sum = 0; } sum += rows[j]; }
+      else if (start >= 0) { if (j - start > h * 0.04) bands.push({ a: start, b: j - 1, sum: sum }); start = -1; }
+    }
+    if (!bands.length) return null;
+    // Use the heaviest line ("Hitchin"), unless another line sits right above
+    // it (the Group logo's "The"): then the hat goes on that top line instead.
+    var best = bands[0];
+    for (j = 1; j < bands.length; j++) if (bands[j].sum > best.sum) best = bands[j];
+    var perched = false;
+    if (best !== bands[0]) { best = bands[0]; perched = true; }
+    var x0 = -1, x1 = -1, top = h;
+    for (i = 0; i < w; i++) {
+      var hit = false;
+      for (j = best.a; j <= best.b; j++) if (dark(i, j)) { hit = true; if (j < top) top = j; }
+      if (hit && x0 < 0) x0 = i;
+      if (!hit && x0 >= 0) { x1 = i - 1; break; }
+    }
+    if (x0 < 0 || x1 - x0 < 4) return null;
+    var bottom = top;                                     // bottom of the H
+    for (j = best.b; j >= top; j--) { var any = false; for (i = x0; i <= x1; i++) if (dark(i, j)) { any = true; break; } if (any) { bottom = j; break; } }
+    return { x0: x0 / w, x1: (x1 + 1) / w, top: top / h, bottom: (bottom + 1) / h, perched: perched };
+  }
+
+  function addHat() {
+    if (cfg.hat === 'false') return;
+    var imgs = document.querySelectorAll('.image-component img, img'), img = null;
+    for (var k = 0; k < imgs.length; k++) {
+      if (/hitchin/i.test(imgs[k].alt || '') && !imgs[k].closest('.gallery-component')) { img = imgs[k]; break; }
+    }
+    if (!img) return;
+    function place() {
+      var g = findH(img);
+      if (!g) return;
+      var host = img.closest('.image-component') || img.parentNode;
+      if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+      host.style.overflow = 'visible';
+      var hat = host.querySelector('.hitchin-hat');
+      if (!hat) {
+        hat = document.createElement('div');
+        hat.className = 'hitchin-hat';
+        hat.innerHTML = HAT_SVG;
+        hat.style.cssText = 'position:absolute;pointer-events:none;z-index:2;' +
+          'transform:rotate(-12deg);transform-origin:30% 85%;';
+        host.appendChild(hat);
+      }
+      function pos() {
+        var ir = img.getBoundingClientRect(), hr = host.getBoundingClientRect();
+        if (!ir.width) return;
+        var hw = (g.x1 - g.x0) * ir.width, hh = (g.bottom - g.top) * ir.height;
+        var bw = hw * (g.perched ? 1.5 : 1.3);             // hat width
+        var bh = bw * 100 / 120;
+        var left = ir.left - hr.left + g.x0 * ir.width + hw / 2 - bw * 0.42;
+        // brim sits over the top of the H; on a thin top line it rests just above the letter
+        var brimY = ir.top - hr.top + g.top * ir.height + (g.perched ? -bw * 0.02 : hh * 0.16);
+        hat.style.transform = 'rotate(' + (g.perched ? -4 : -12) + 'deg)';
+        hat.style.width = bw + 'px';
+        hat.style.height = bh + 'px';
+        hat.style.left = left + 'px';
+        hat.style.top = (brimY - bh * 0.84) + 'px';
+      }
+      pos();
+      window.addEventListener('resize', pos);
+      if (window.ResizeObserver) new ResizeObserver(pos).observe(img);
+    }
+    if (img.complete && img.naturalWidth) place(); else img.addEventListener('load', place);
+  }
+
   // Stop drawing while the tab is hidden (saves battery)
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) stop(); else if (enabled) start();
@@ -228,6 +325,7 @@
 
   function init() {
     addButton();
+    try { addHat(); } catch (e) {}
     if (enabled && !document.hidden) start();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
