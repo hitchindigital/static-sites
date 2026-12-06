@@ -1,4 +1,4 @@
-/*! Hitchin Group checkers v1.0 — domain search (Porkbun) and broadband availability (ICUK).
+/*! Hitchin Group checkers v1.1 — domain search (Porkbun) and broadband availability (ICUK).
  *
  * Usage (e.g. in a Carrd embed):
  *   <div data-hitchin-check="domains"   data-color="#F37969" data-cta="#subscribe"></div>
@@ -26,7 +26,7 @@
     '.hgc-msg{margin:.75rem 0 0;font-size:.9rem;opacity:.85}' +
     '.hgc-list{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.5rem}' +
     '.hgc-item{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;border:1px solid rgba(0,0,0,.1);border-radius:.5rem;background:rgba(255,255,255,.6)}' +
-    '.hgc-name{flex:1;font-weight:500;word-break:break-all}' +
+    '.hgc-name{flex:1;font-weight:500;word-break:break-all}.hgc input,.hgc select,.hgc button{font-family:inherit;letter-spacing:inherit}' +
     '.hgc-tag{font-size:.8rem;padding:.2rem .6rem;border-radius:1rem;background:rgba(0,0,0,.07);white-space:nowrap}' +
     '.hgc-tag.ok{background:var(--c);color:#fff}' +
     '.hgc-link{font-size:.9rem;font-weight:500;color:inherit;text-decoration:underline;white-space:nowrap}' +
@@ -268,6 +268,19 @@
 
   /* ---------------------------------------------------------------- init */
 
+  // Pick up the font and colour of the nearest body text, so the widget
+  // looks native on page builders (like Carrd) that style text per element.
+  function matchText(n) {
+    var scope = n.closest('section') || document.body;
+    var ref = scope.querySelector('.text-component.style-2, p.text-component, p');
+    if (!ref || n.contains(ref)) return;
+    var cs = getComputedStyle(ref);
+    n.style.fontFamily = cs.fontFamily;
+    n.style.color = cs.color;
+    n.style.letterSpacing = cs.letterSpacing;
+    n.style.fontWeight = cs.fontWeight;
+  }
+
   function init() {
     addStyles();
     var nodes = document.querySelectorAll('[data-hitchin-check]');
@@ -277,6 +290,7 @@
       n.setAttribute('data-hgc-ready', '1');
       n.classList.add('hgc');
       if (n.dataset.color) n.style.setProperty('--c', n.dataset.color);
+      matchText(n);
       var opts = { cta: n.dataset.cta || '', demo: n.hasAttribute('data-demo') };
       if (n.dataset.hitchinCheck === 'domains') domains(n, opts);
       else if (n.dataset.hitchinCheck === 'broadband') broadband(n, opts);
