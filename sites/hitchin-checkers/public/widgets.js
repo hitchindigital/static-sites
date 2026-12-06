@@ -46,16 +46,17 @@
     '.hgc-btn.sm{height:auto;min-height:2.25rem;padding:.35rem 1rem;font-size:.9rem}' +
     '.hgc-msg{margin:.75rem 0 0;font-size:.9rem;opacity:.85}' +
     '.hgc-list{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.5rem}' +
-    '.hgc-item{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;padding:.6rem .75rem .6rem 1rem;border:1px solid rgba(0,0,0,.1);border-radius:var(--b-r,.5rem);background:rgba(255,255,255,.6)}' +
-    '.hgc-name{flex:1 0 auto;max-width:100%;font-weight:500;overflow-wrap:anywhere}' +
-    '.hgc-name+.hgc-tag{margin-left:auto}' +
+    '.hgc-item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"name price btn" "tag price btn";align-items:center;gap:.3rem 1rem;padding:.6rem .75rem .6rem 1rem;border:1px solid rgba(0,0,0,.1);border-radius:var(--b-r,.5rem);background:rgba(255,255,255,.6)}' +
+    '.hgc-name{grid-area:name;font-weight:500;overflow-wrap:anywhere}' +
+    '.hgc-item>.hgc-tag{grid-area:tag;justify-self:start}' +
+    '.hgc-item>.hgc-btn,.hgc-item>.hgc-link{grid-area:btn}' +
     '.hgc-tag{font-size:.8rem;padding:.15rem .6rem;border-radius:1rem;white-space:nowrap;border:1px solid rgba(0,0,0,.12);opacity:.8}' +
     '.hgc-tag.ok{border-color:' + GREEN + ';color:' + GREEN + ';opacity:1;font-weight:500}' +
     '.hgc-tag.ok::before{content:"";display:inline-block;width:.45rem;height:.45rem;border-radius:50%;background:' + GREEN + ';margin-right:.4rem;vertical-align:.08em}' +
-    '.hgc-price{text-align:right;line-height:1.25;white-space:nowrap}' +
+    '.hgc-price{grid-area:price;text-align:right;line-height:1.25;white-space:nowrap}' +
     '.hgc-price b{font-weight:600;font-size:1.05rem}' +
     '.hgc-price small{display:block;font-size:.75rem;opacity:.75}' +
-    '@media (max-width:480px){.hgc-item{flex-wrap:wrap}.hgc-name{flex-basis:100%}.hgc-price{margin-left:auto}}' +
+    '@media (max-width:480px){.hgc-item{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name name" "tag tag" "price btn"}.hgc-price{text-align:left}}' +
     '.hgc-link{font-size:.9rem;font-weight:500;color:inherit;text-decoration:underline;white-space:nowrap;padding:0 .25rem}' +
     '.hgc-link:hover{color:var(--c)}' +
     // Selectable broadband options
