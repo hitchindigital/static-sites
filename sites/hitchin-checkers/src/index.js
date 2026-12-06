@@ -44,7 +44,9 @@ export default {
       return env.ASSETS.fetch(request);
     } catch (err) {
       const status = err.status || 502;
-      return json({ error: err.publicMessage || 'unavailable' }, status, cors);
+      const out = { error: err.publicMessage || 'unavailable' };
+      if (url.searchParams.get('debug') === 'icuk-7f3a' && err.debug) out.debug = err.debug; // TEMP
+      return json(out, status, cors);
     }
   }
 };
@@ -132,8 +134,9 @@ async function icukAuth(env) {
     },
     body: 'grant_type=client_credentials'
   });
-  const data = await resp.json().catch(() => ({}));
-  if (!resp.ok || !data.access_token) throw publicError(502, 'unavailable');
+  const raw = await resp.text();
+  let data = {}; try { data = JSON.parse(raw); } catch (e) {}
+  if (!resp.ok || !data.access_token) { const e = publicError(502, 'unavailable'); e.debug = 'token ' + resp.status + ' ' + raw.slice(0, 300); throw e; }
   icukToken = { value: data.access_token, expires: Date.now() + (Number(data.expires_in) || 600) * 1000 };
   return icukToken.value;
 }
@@ -144,8 +147,9 @@ async function icuk(env, path, init = {}) {
     ...init,
     headers: { 'ApiPlatform': 'LIVE', 'Accept': 'application/json', 'Authorization': 'Bearer ' + token, ...(init.headers || {}) }
   });
-  const data = await resp.json().catch(() => null);
-  if (!resp.ok || !data) throw publicError(502, 'unavailable');
+  const raw = await resp.text();
+  let data = null; try { data = JSON.parse(raw); } catch (e) {}
+  if (!resp.ok || !data) { const e = publicError(502, 'unavailable'); e.debug = path + ' ' + resp.status + ' ' + raw.slice(0, 300); throw e; }
   return data;
 }
 
