@@ -1,4 +1,4 @@
-/*! Hitchin Group snowfall v1.6 - no dependencies, no tracking, no cookies.
+/*! Hitchin Group snowfall v1.7 - no dependencies, no tracking, no cookies.
  *
  * Usage (one line, anywhere in the page, ideally just before </body>):
  *   <script src="/snow.js" defer><\/script>   (or paste this whole file inside a script tag)
@@ -303,9 +303,12 @@
         host.appendChild(hat);
       }
       function pos() {
-        var ir = img.getBoundingClientRect(), hr = host.getBoundingClientRect();
+        var ir = img.getBoundingClientRect();
         if (!ir.width) { hat.style.display = 'none'; return; }
         hat.style.display = '';
+        // measure from the hat's real containing block, wherever that ends up
+        var cb = hat.offsetParent || host, cr = cb.getBoundingClientRect();
+        var hr = { left: cr.left + cb.clientLeft, top: cr.top + cb.clientTop };
         var hw = (g.x1 - g.x0) * ir.width, hh = (g.bottom - g.top) * ir.height;
         var bw = hw * (g.n ? 1.3 : 1.42);                  // hat width
         var bh = bw * 100 / 120;
