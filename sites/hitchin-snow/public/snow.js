@@ -1,4 +1,4 @@
-/*! Hitchin Group snowfall v1.5 - no dependencies, no tracking, no cookies.
+/*! Hitchin Group snowfall v1.6 - no dependencies, no tracking, no cookies.
  *
  * Usage (one line, anywhere in the page, ideally just before </body>):
  *   <script src="/snow.js" defer><\/script>   (or paste this whole file inside a script tag)
@@ -287,29 +287,32 @@
     function place() {
       var g = findH(img);
       if (!g) return;
-      var host = img.closest('.image-component') || img.parentNode;
+      // The hat lives beside the logo, not inside it: Carrd's load-in "wipe"
+      // masks the logo's own box, which would clip the top of the hat.
+      var comp = img.closest('.image-component') || img.parentNode;
+      var host = comp.parentNode;
       if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
-      host.style.overflow = 'visible';
       var hat = host.querySelector('.hitchin-hat');
       if (!hat) {
         hat = document.createElement('div');
         hat.className = 'hitchin-hat';
         hat.innerHTML = HAT_SVG;
         hat.style.cssText = 'position:absolute;pointer-events:none;z-index:2;' +
-          '';
+          'opacity:0;transform:translateY(-8px);' +
+          'transition:opacity .4s ease,transform .5s cubic-bezier(.3,1.6,.5,1);';
         host.appendChild(hat);
       }
       function pos() {
         var ir = img.getBoundingClientRect(), hr = host.getBoundingClientRect();
-        if (!ir.width) return;
+        if (!ir.width) { hat.style.display = 'none'; return; }
+        hat.style.display = '';
         var hw = (g.x1 - g.x0) * ir.width, hh = (g.bottom - g.top) * ir.height;
-        var bw = hw * (g.n ? 1.3 : 1.42);                                // hat width
+        var bw = hw * (g.n ? 1.3 : 1.42);                  // hat width
         var bh = bw * 100 / 120;
         // brim (5%-87% of the hat's width) covers the letter with a little to spare
-        var left = ir.left - hr.left + g.x0 * ir.width - hw * 0.07 - bw * 0.05;
+        var left = ir.left - hr.left + g.x0 * ir.width - hw * (g.n ? -0.04 : 0.07) - bw * 0.05;
         // over the top of the H; on the n it rests on the arch so the letter still reads
-        var brimY = ir.top - hr.top + g.top * ir.height + (g.n ? -bh * 0.06 : hh * 0.17);
-        hat.style.transform = 'none';
+        var brimY = ir.top - hr.top + g.top * ir.height + (g.n ? -bh * 0.11 : hh * 0.17);
         hat.style.width = bw + 'px';
         hat.style.height = bh + 'px';
         hat.style.left = left + 'px';
@@ -318,6 +321,17 @@
       pos();
       window.addEventListener('resize', pos);
       if (window.ResizeObserver) new ResizeObserver(pos).observe(img);
+      // Pop the hat on once the logo has finished its own load-in animation
+      var tries = 0;
+      (function reveal() {
+        var cs = getComputedStyle(comp), busy = false;
+        if ((cs.maskImage && cs.maskImage !== 'none') || (cs.webkitMaskImage && cs.webkitMaskImage !== 'none') ||
+            parseFloat(cs.opacity) < 1 || /is-loading/.test(document.body.className)) busy = true;
+        if (busy && tries++ < 40) return setTimeout(reveal, 100);
+        pos();
+        hat.style.opacity = '1';
+        hat.style.transform = 'none';
+      })();
     }
     if (img.complete && img.naturalWidth) place(); else img.addEventListener('load', place);
   }
