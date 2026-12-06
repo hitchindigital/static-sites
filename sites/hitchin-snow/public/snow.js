@@ -1,4 +1,4 @@
-/*! Hitchin Group snowfall v1.4 - no dependencies, no tracking, no cookies.
+/*! Hitchin Group snowfall v1.5 - no dependencies, no tracking, no cookies.
  *
  * Usage (one line, anywhere in the page, ideally just before </body>):
  *   <script src="/snow.js" defer><\/script>   (or paste this whole file inside a script tag)
@@ -255,23 +255,26 @@
       else if (start >= 0) { if (j - start > h * 0.04) bands.push({ a: start, b: j - 1, sum: sum }); start = -1; }
     }
     if (!bands.length) return null;
-    // Use the heaviest line ("Hitchin"), unless another line sits right above
-    // it (the Group logo's "The"): then the hat goes on that top line instead.
+    // The heaviest line is "Hitchin". The hat goes on its first letter (the H),
+    // unless another line sits above it (the Group logo's "The"): then it goes
+    // on the last letter (the n), where there's clear space above.
     var best = bands[0];
     for (j = 1; j < bands.length; j++) if (bands[j].sum > best.sum) best = bands[j];
-    var perched = false;
-    if (best !== bands[0]) { best = bands[0]; perched = true; }
-    var x0 = -1, x1 = -1, top = h;
-    for (i = 0; i < w; i++) {
-      var hit = false;
-      for (j = best.a; j <= best.b; j++) if (dark(i, j)) { hit = true; if (j < top) top = j; }
+    var fromRight = best !== bands[0];
+    function colHit(i) { for (var jj = best.a; jj <= best.b; jj++) if (dark(i, jj)) return true; return false; }
+    var x0 = -1, x1 = -1, top = h, step = fromRight ? -1 : 1, i0 = fromRight ? w - 1 : 0;
+    for (i = i0; i >= 0 && i < w; i += step) {
+      var hit = colHit(i);
       if (hit && x0 < 0) x0 = i;
-      if (!hit && x0 >= 0) { x1 = i - 1; break; }
+      if (!hit && x0 >= 0) { x1 = i - step; break; }
     }
-    if (x0 < 0 || x1 - x0 < 4) return null;
+    if (x0 < 0 || x1 < 0) return null;
+    if (x1 < x0) { var tmp = x0; x0 = x1; x1 = tmp; }
+    if (x1 - x0 < 4) return null;
+    for (i = x0; i <= x1; i++) for (j = best.a; j <= best.b; j++) if (dark(i, j)) { if (j < top) top = j; break; }
     var bottom = top;                                     // bottom of the H
     for (j = best.b; j >= top; j--) { var any = false; for (i = x0; i <= x1; i++) if (dark(i, j)) { any = true; break; } if (any) { bottom = j; break; } }
-    return { x0: x0 / w, x1: (x1 + 1) / w, top: top / h, bottom: (bottom + 1) / h, perched: perched };
+    return { x0: x0 / w, x1: (x1 + 1) / w, top: top / h, bottom: (bottom + 1) / h, n: fromRight };
   }
 
   function addHat() {
@@ -293,19 +296,20 @@
         hat.className = 'hitchin-hat';
         hat.innerHTML = HAT_SVG;
         hat.style.cssText = 'position:absolute;pointer-events:none;z-index:2;' +
-          'transform:rotate(-12deg);transform-origin:30% 85%;';
+          '';
         host.appendChild(hat);
       }
       function pos() {
         var ir = img.getBoundingClientRect(), hr = host.getBoundingClientRect();
         if (!ir.width) return;
         var hw = (g.x1 - g.x0) * ir.width, hh = (g.bottom - g.top) * ir.height;
-        var bw = hw * (g.perched ? 1.5 : 1.3);             // hat width
+        var bw = hw * (g.n ? 1.3 : 1.42);                                // hat width
         var bh = bw * 100 / 120;
-        var left = ir.left - hr.left + g.x0 * ir.width + hw / 2 - bw * 0.42;
-        // brim sits over the top of the H; on a thin top line it rests just above the letter
-        var brimY = ir.top - hr.top + g.top * ir.height + (g.perched ? -bw * 0.02 : hh * 0.16);
-        hat.style.transform = 'rotate(' + (g.perched ? -4 : -12) + 'deg)';
+        // brim (5%-87% of the hat's width) covers the letter with a little to spare
+        var left = ir.left - hr.left + g.x0 * ir.width - hw * 0.07 - bw * 0.05;
+        // over the top of the H; on the n it rests on the arch so the letter still reads
+        var brimY = ir.top - hr.top + g.top * ir.height + (g.n ? -bh * 0.06 : hh * 0.17);
+        hat.style.transform = 'none';
         hat.style.width = bw + 'px';
         hat.style.height = bh + 'px';
         hat.style.left = left + 'px';
