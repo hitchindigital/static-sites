@@ -40,13 +40,6 @@ export default {
         const body = await request.json().catch(() => ({}));
         return json(await availability(body, env, ctx), 200, cors);
       }
-      if (url.pathname === '/api/_egress' && url.searchParams.get('debug') === 'icuk-7f3a') { // TEMP
-        const ips = [];
-        for (const u of ['https://api.ipify.org', 'https://ipv4.icanhazip.com', 'https://ifconfig.me/ip', 'https://checkip.amazonaws.com']) {
-          try { ips.push(u + ' ' + (await (await fetch(u, { headers: { 'User-Agent': 'curl/8' } })).text()).trim()); } catch (e) { ips.push(u + ' error'); }
-        }
-        return json({ colo: request.cf && request.cf.colo, ips }, 200, cors);
-      }
       if (url.pathname.startsWith('/api/')) return json({ error: 'not found' }, 404, cors);
       return env.ASSETS.fetch(request);
     } catch (err) {
