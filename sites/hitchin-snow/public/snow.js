@@ -1,4 +1,4 @@
-/*! Hitchin Group snowfall v1.8 - no dependencies, no tracking, no cookies.
+/*! Hitchin Group snowfall v1.9 - no dependencies, no tracking, no cookies.
  *
  * Usage (one line, anywhere in the page, ideally just before </body>):
  *   <script src="/snow.js" defer><\/script>   (or paste this whole file inside a script tag)
@@ -315,7 +315,7 @@
         // brim (5%-87% of the hat's width) covers the letter with a little to spare
         var left = ir.left - hr.left + g.x0 * ir.width - hw * (g.n ? -0.04 : 0.07) - bw * 0.05;
         // over the top of the H; on the n it rests on the arch so the letter still reads
-        var brimY = ir.top - hr.top + g.top * ir.height + (g.n ? -bh * 0.11 : hh * 0.17);
+        var brimY = ir.top - hr.top + g.top * ir.height + (g.n ? -bh * 0.085 : hh * 0.12);
         hat.style.width = bw + 'px';
         hat.style.height = bh + 'px';
         hat.style.left = left + 'px';
