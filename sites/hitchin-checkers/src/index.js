@@ -166,10 +166,12 @@ async function addresses(postcode, env, ctx) {
 
   const data = await icuk(env, 'p=address&pc=' + encodeURIComponent(pc.replace(' ', '')));
   const list = (data.addresses || []).map(a => ({
-    label: [a.premises_name, [a.thoroughfare_number, a.thoroughfare_name].filter(Boolean).join(' '), a.locality, a.post_town]
+    label: [a.organisation_name, a.sub_premises, a.premises_name,
+            [a.thoroughfare_number, a.thoroughfare_name].filter(Boolean).join(' '), a.locality, a.post_town]
       .filter(Boolean).join(', '),
+    sort: (a.thoroughfare_name || '') + ' ' + String(a.thoroughfare_number || '').padStart(6, '0') + ' ' + (a.organisation_name || '') + (a.sub_premises || ''),
     address: a
-  }));
+  })).sort((x, y) => x.sort.localeCompare(y.sort, 'en', { numeric: true })).map(({ sort, ...rest }) => rest);
   const out = { postcode: pc, addresses: list };
   ctx.waitUntil(caches.default.put(key, cacheable(out, BROADBAND_CACHE_SECONDS)));
   return out;
@@ -227,6 +229,7 @@ async function availability(body, env, ctx) {
     data = await icuk(env, 'p=availability&pc=' + encodeURIComponent(pc.replace(' ', '')));
   }
   const out = { options: summarise(data.products) };
+  if (body && body.debug === 'icuk-7f3a') return { ...out, raw: data }; // TEMP
   ctx.waitUntil(caches.default.put(key, cacheable(out, BROADBAND_CACHE_SECONDS)));
   return out;
 }
