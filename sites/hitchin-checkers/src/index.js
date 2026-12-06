@@ -22,6 +22,7 @@ const BROADBAND_CACHE_SECONDS = 3600; // 1 hour
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    relayDebug = url.searchParams.get('debug') === 'icuk-7f3a'; // TEMP
     const origin = request.headers.get('Origin') || '';
     const cors = corsHeaders(origin);
 
@@ -121,6 +122,7 @@ async function domainCheck(q, env, ctx) {
 
 /* ---------------------------------------------------------------- broadband */
 
+let relayDebug = false; // TEMP
 let icukToken = null; // { value, expires } — reused while this Worker instance lives
 
 async function icukAuth(env) {
@@ -142,12 +144,12 @@ async function icuk(env, query, init = {}) {
   const token = await icukAuth(env);
   const resp = await fetch(ICUK_RELAY + '?' + query, {
     ...init,
-    headers: { 'Accept': 'application/json', 'X-Icuk-Auth': 'Bearer ' + token, ...(init.headers || {}) }
+    headers: { 'Accept': 'application/json', 'X-Icuk-Auth': 'Bearer ' + token, ...(relayDebug ? { 'X-Relay-Debug': 'icuk-7f3a' } : {}), ...(init.headers || {}) }
   });
   const raw = await resp.text();
   let data = null; try { data = JSON.parse(raw); } catch (e) {}
   if (resp.status === 401) icukToken = null;
-  if (!resp.ok || !data) { const e = publicError(502, 'unavailable'); e.debug = query + ' ' + resp.status + ' ' + raw.slice(0, 300); throw e; }
+  if (!resp.ok || !data) { const e = publicError(502, 'unavailable'); e.debug = query + ' ' + resp.status + ' ' + raw.slice(0, 1500); throw e; }
   return data;
 }
 
