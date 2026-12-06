@@ -1,0 +1,24 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "hitchin-checkers",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "routes": [{ "pattern": "check.hitchin.digital", "custom_domain": true }],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "not_found_handling": "404-page"
+  },
+  // Per-visitor limits, on top of caching, so nobody can burn through the
+  // Porkbun / ICUK quotas. Secrets (set in the Cloudflare dashboard, never here):
+  //   PORKBUN_API_KEY, PORKBUN_SECRET_KEY, ICUK_API_USER, ICUK_API_PASS
+  "ratelimits": [
+    { "name": "DOMAIN_LIMIT", "namespace_id": "4101", "simple": { "limit": 8, "period": 60 } },
+    { "name": "BROADBAND_LIMIT", "namespace_id": "4102", "simple": { "limit": 10, "period": 60 } }
+  ],
+  "vars": {
+    "DOMAIN_TLDS": "co.uk,uk,com,org.uk,net,org"
+  }
+}
