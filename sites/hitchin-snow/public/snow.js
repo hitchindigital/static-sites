@@ -79,7 +79,7 @@
     H = window.innerHeight;
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
-    var target = Math.round(Math.min(Math.max(W * H / 11000, 25), 220) * cfg.density);
+    var target = Math.round(Math.min(Math.max(W * H / 8500, 32), 285) * cfg.density);
     while (flakes.length < target) flakes.push(newFlake(true));
     flakes.length = target;
   }
