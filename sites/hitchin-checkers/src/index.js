@@ -139,10 +139,15 @@ async function icukAuth(env) {
 
 async function icuk(env, query, init = {}) {
   const token = await icukAuth(env);
-  const resp = await fetch(ICUK_RELAY + '?' + query, {
+  const send = () => fetch(ICUK_RELAY + '?' + query, {
     ...init,
     headers: { 'Accept': 'application/json', 'X-Icuk-Auth': 'Bearer ' + token, ...(init.headers || {}) }
   });
+  let resp = await send().catch(() => null);
+  if (!resp || resp.status >= 500) {            // ICUK occasionally hiccups: one retry
+    await new Promise(r => setTimeout(r, 400));
+    resp = await send();
+  }
   const raw = await resp.text();
   let data = null; try { data = JSON.parse(raw); } catch (e) {}
   if (resp.status === 401) icukToken = null;
@@ -168,7 +173,7 @@ async function addresses(postcode, env, ctx) {
     label: [a.organisation_name, a.sub_premises, a.premises_name,
             [a.thoroughfare_number, a.thoroughfare_name].filter(Boolean).join(' '), a.locality, a.post_town]
       .filter(Boolean).join(', '),
-    sort: (a.thoroughfare_name || '') + ' ' + String(a.thoroughfare_number || '').padStart(6, '0') + ' ' + (a.organisation_name || '') + (a.sub_premises || ''),
+    sort: (a.thoroughfare_name || '') + ' ' + (a.thoroughfare_number ? String(a.thoroughfare_number).padStart(6, '0') : 'zzzzzz') + ' ' + (a.organisation_name || '') + (a.premises_name || '') + (a.sub_premises || ''),
     address: a
   })).sort((x, y) => x.sort.localeCompare(y.sort, 'en', { numeric: true })).map(({ sort, ...rest }) => rest);
   const out = { postcode: pc, addresses: list };
