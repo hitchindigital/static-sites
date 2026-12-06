@@ -124,19 +124,26 @@ let icukToken = null; // { value, expires } — reused while this Worker instanc
 async function icukAuth(env) {
   if (!env.ICUK_API_USER || !env.ICUK_API_PASS) throw publicError(503, 'not configured');
   if (icukToken && icukToken.expires > Date.now() + 30000) return icukToken.value;
-  const resp = await fetch(ICUK_HOST + '/oauth/token', {
-    method: 'POST',
-    headers: {
-      'ApiPlatform': 'LIVE',
-      'Accept': 'application/json',
-      'Content-Type': 'application/x-www-form-urlencoded',
-      'Authorization': 'Basic ' + btoa(env.ICUK_API_USER + ':' + env.ICUK_API_PASS)
-    },
-    body: 'grant_type=client_credentials'
-  });
-  const raw = await resp.text();
-  let data = {}; try { data = JSON.parse(raw); } catch (e) {}
-  if (!resp.ok || !data.access_token) { const e = publicError(502, 'unavailable'); e.debug = 'token ' + resp.status + ' ' + raw.slice(0, 300); throw e; }
+  const user = String(env.ICUK_API_USER).trim(), pass = String(env.ICUK_API_PASS).trim();
+  const tries = [
+    // Basic auth, as ICUK's own libraries do
+    { headers: { 'Authorization': 'Basic ' + btoa(user + ':' + pass) }, body: 'grant_type=client_credentials' },
+    // Same credentials sent in the form body instead
+    { headers: {}, body: 'grant_type=client_credentials&client_id=' + encodeURIComponent(user) + '&client_secret=' + encodeURIComponent(pass) }
+  ];
+  let data = {}, last = '';
+  for (const t of tries) {
+    const resp = await fetch(ICUK_HOST + '/oauth/token', {
+      method: 'POST',
+      headers: { 'ApiPlatform': 'LIVE', 'Accept': 'application/json', 'Content-Type': 'application/x-www-form-urlencoded', ...t.headers },
+      body: t.body
+    });
+    const raw = await resp.text();
+    try { data = JSON.parse(raw); } catch (e) { data = {}; }
+    if (resp.ok && data.access_token) break;
+    last = 'token ' + resp.status + ' ' + raw.slice(0, 200) + ' (user len ' + user.length + ', pass len ' + pass.length + ')';
+  }
+  if (!data.access_token) { const e = publicError(502, 'unavailable'); e.debug = last; throw e; }
   icukToken = { value: data.access_token, expires: Date.now() + (Number(data.expires_in) || 600) * 1000 };
   return icukToken.value;
 }
