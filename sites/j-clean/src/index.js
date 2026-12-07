@@ -1,0 +1,134 @@
+/*
+ * J-Clean Worker
+ *  - POST /api/enquiry : emails the quote/enquiry form through Cloudflare Email Routing (send_email binding ENQUIRY).
+ *  - Old j-clean.co.uk .php URLs : 301 to their new pages (keeps links and search rankings at launch).
+ *  - Everything else: static files from ./public (the Worker only runs for the routes listed in wrangler.jsonc).
+ *
+ * PREVIEW: enquiries go to hello@hitchin.group. At launch, set TO to the client's verified address.
+ */
+import { EmailMessage } from 'cloudflare:email';
+import NEWS from './legacy-news.json';
+
+const FROM = 'website@hitchin.ai';           // an address on a domain with Email Routing enabled in this account
+const TO = 'hello@hitchin.group';            // must be a verified Email Routing destination
+const SITE = 'J-Clean';
+const FALLBACK = 'Sorry, your message could not be sent.';
+const ALLOWED_ORIGIN = /^https:\/\/((www\.)?j-clean\.co\.uk|jclean\.hitchin\.build|j-clean\.hitchindigital\.workers\.dev)$/;
+
+const SERVICES = {
+  'carpet-cleaning': 'Carpet cleaning (hot water extraction)', 'carpet-dry-cleaning': 'Carpet dry cleaning',
+  'rug-cleaning': 'Rug cleaning', 'upholstery-cleaning': 'Upholstery cleaning', 'leather-cleaning': 'Leather cleaning & reconditioning',
+  'spot-stain-removal': 'Spot & stain removal', 'scotchgard-protection': 'Scotchgard protection', 'care-kit': 'Care Kit order', other: 'Something else',
+};
+
+const LEGACY = {
+  '/index.php': '/', '/index.html': '/', '/about.php': '/about/', '/services.php': '/services/', '/gallery.php': '/gallery/',
+  '/news.php': '/news/', '/testimonials.php': '/testimonials/', '/contact.php': '/contact/', '/carpet-cleaning-herts.php': '/areas/',
+  '/jclean-care-kit.php': '/care-kit/', '/terms.php': '/terms/', '/privacy.php': '/privacy/',
+};
+const LEGACY_SERVICES = {
+  service10: 'carpet-cleaning', service11: 'carpet-dry-cleaning', service12: 'rug-cleaning', service13: 'upholstery-cleaning',
+  service14: 'leather-cleaning', service15: 'spot-stain-removal', service16: 'scotchgard-protection',
+};
+const LEGACY_GALLERY = { 1: 'before-after', 2: 'at-work', 3: 'general', 4: 'history' };
+
+function legacyRedirect(url) {
+  const p = url.pathname.toLowerCase();
+  const id = url.searchParams.get('id') || '';
+  let to = LEGACY[p];
+  if (p === '/services-detail.php') to = LEGACY_SERVICES[id] ? `/services/${LEGACY_SERVICES[id]}/` : '/services/';
+  if (p === '/gallery-view.php') to = '/gallery/' + (LEGACY_GALLERY[id] ? '#' + LEGACY_GALLERY[id] : '');
+  if (p === '/news-story.php') to = NEWS[id] || '/news/';
+  if (!to) return null;
+  return Response.redirect(new URL(to, url.origin).toString(), 301);
+}
+
+const json = (data, status = 200) =>
+  new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
+const oneLine = (v, max) => String(v ?? '').replace(/[\r\n\t]+/g, ' ').replace(/\s{2,}/g, ' ').trim().slice(0, max);
+const multiLine = (v, max) => String(v ?? '').replace(/\r\n?/g, '\n').trim().slice(0, max);
+const b64 = s => { const b = new TextEncoder().encode(s); let bin = ''; for (const x of b) bin += String.fromCharCode(x); return btoa(bin); };
+
+function mime(f) {
+  const subject = `${SITE} website enquiry: ${f.name}${f.town ? ` (${f.town})` : ''}`;
+  const body = [
+    `New quote / enquiry from the ${SITE} website.`,
+    '',
+    `Name:        ${f.name}`,
+    `Telephone:   ${f.phone}`,
+    `Email:       ${f.email}`,
+    `Town:        ${f.town}`,
+    `Postcode:    ${f.postcode || '-'}`,
+    `For a:       ${f.property || '-'}`,
+    `Services:    ${f.services.length ? f.services.join(', ') : '-'}`,
+    `Best time:   ${f.besttime || '-'}`,
+    '',
+    'Message:',
+    '',
+    f.message,
+    '',
+    '-- ',
+    'Reply to this email to answer them directly.',
+  ].join('\n').replace(/\n/g, '\r\n');
+  return [
+    `From: "${SITE} website" <${FROM}>`,
+    `To: ${TO}`,
+    `Reply-To: ${f.email}`,
+    `Subject: =?UTF-8?B?${b64(subject)}?=`,
+    `Date: ${new Date().toUTCString().replace('GMT', '+0000')}`,
+    `Message-ID: <${crypto.randomUUID()}@hitchin.ai>`,
+    'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=UTF-8',
+    'Content-Transfer-Encoding: base64',
+    '',
+    b64(body).replace(/.{76}/g, '$&\r\n'),
+  ].join('\r\n');
+}
+
+async function enquiry(request, env) {
+  const origin = request.headers.get('origin');
+  if (origin && !ALLOWED_ORIGIN.test(origin)) return json({ error: FALLBACK }, 403);
+  if (env.ENQUIRY_LIMIT) {
+    const { success } = await env.ENQUIRY_LIMIT.limit({ key: request.headers.get('cf-connecting-ip') || 'unknown' });
+    if (!success) return json({ error: 'Too many messages in a short time. Please wait a minute and try again.' }, 429);
+  }
+  let d;
+  try { d = await request.json(); } catch { return json({ error: FALLBACK }, 400); }
+  // Spam traps: hidden honeypot field, or a form filled in impossibly fast. Quietly accept.
+  if (oneLine(d.website, 200) || (Number(d.elapsed) > 0 && Number(d.elapsed) < 2500)) return json({ ok: true });
+
+  const f = {
+    name: oneLine(d.name, 120), phone: oneLine(d.phone, 40), email: oneLine(d.email, 160), town: oneLine(d.town, 80),
+    postcode: oneLine(d.postcode, 10).toUpperCase(), property: ['Home', 'Business'].includes(d.property) ? d.property : '',
+    besttime: ['Any time', 'Morning', 'Afternoon', 'Evening'].includes(d.besttime) ? d.besttime : '',
+    services: (Array.isArray(d.services) ? d.services : []).map(s => SERVICES[s]).filter(Boolean),
+    message: multiLine(d.message, 4000),
+  };
+  if (!f.name || !f.town || !f.message) return json({ error: 'Please fill in your name, town and a short message.' }, 400);
+  if (f.phone.replace(/\D/g, '').length < 10) return json({ error: 'Please check your phone number.' }, 400);
+  if (!/^[^@\s<>"]+@[^@\s<>"]+\.[^@\s<>"]+$/.test(f.email)) return json({ error: 'Please check your email address.' }, 400);
+
+  if (!env.ENQUIRY) return json({ error: FALLBACK }, 503);
+  try {
+    await env.ENQUIRY.send(new EmailMessage(FROM, TO, mime(f)));
+  } catch (err) {
+    console.log('send failed:', err && err.message);
+    return json({ error: FALLBACK }, 502);
+  }
+  return json({ ok: true });
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === '/api/enquiry') {
+      if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
+      return enquiry(request, env);
+    }
+    if (url.hostname === 'www.j-clean.co.uk') {
+      url.hostname = 'j-clean.co.uk';
+      return Response.redirect(url.toString(), 301);
+    }
+    return legacyRedirect(url) || env.ASSETS.fetch(request);
+  },
+};
