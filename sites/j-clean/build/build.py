@@ -168,6 +168,8 @@ NAV = [('/', 'Home'), ('/about/', 'About'), ('/services/', 'Services'), ('/galle
 def header(path):
     items = []
     for href, label in NAV:
+        if href == '/':
+            continue   # the logo links home; keeps the desktop menu uncluttered
         cur = ' aria-current="page"' if href == path else ''
         act = ' active' if (href != '/' and path.startswith(href) and href != path) else ''
         if href == '/services/':
