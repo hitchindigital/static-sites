@@ -33,7 +33,7 @@ export default {
     try {
       if (url.pathname === '/api/domain' && request.method === 'GET') {
         if (!(await allowed(env.DOMAIN_LIMIT, request))) return json({ error: 'busy' }, 429, cors);
-        return json(await domainCheck(url.searchParams.get('q') || '', env, ctx), 200, cors);
+        return json(await domainCheck(url.searchParams.get('q') || '', env, ctx, url.searchParams.get('group')), 200, cors);
       }
       if (url.pathname === '/api/broadband/addresses' && request.method === 'GET') {
         if (!(await allowed(env.BROADBAND_LIMIT, request))) return json({ error: 'busy' }, 429, cors);
@@ -61,10 +61,23 @@ function cleanLabel(q) {
   return q;
 }
 
-async function domainCheck(q, env, ctx) {
+// Endings offered, in groups. "popular" is checked with every search; the rest only when a visitor opens them.
+const DOMAIN_GROUPS = [
+  { key: 'popular', label: 'Popular', tlds: ['co.uk', 'uk', 'com', 'org.uk', 'net', 'org'] },
+  { key: 'uk', label: 'UK and local', tlds: ['london', 'wales', 'cymru', 'me.uk'] },
+  { key: 'business', label: 'Business', tlds: ['ltd', 'company', 'co', 'biz', 'business', 'services', 'solutions', 'consulting', 'agency', 'group', 'partners', 'management', 'limited', 'pro', 'info'] },
+  { key: 'shops', label: 'Shops', tlds: ['shop', 'store', 'online', 'sale', 'boutique', 'deals', 'market', 'gifts'] },
+  { key: 'tech', label: 'Tech and digital', tlds: ['io', 'app', 'dev', 'tech', 'ai', 'cloud', 'digital', 'software', 'systems', 'network', 'host', 'website', 'site', 'email'] },
+  { key: 'creative', label: 'Creative', tlds: ['studio', 'design', 'media', 'art', 'photography', 'gallery', 'works', 'productions', 'events', 'blog', 'me', 'page'] },
+  { key: 'trades', label: 'Trades and local services', tlds: ['builders', 'construction', 'plumbing', 'repair', 'cleaning', 'garden', 'homes', 'estate', 'care', 'dental', 'fitness', 'coffee', 'cafe', 'restaurant', 'salon', 'beauty'] }
+];
+
+async function domainCheck(q, env, ctx, groupKey) {
   if (!env.PORKBUN_API_KEY || !env.PORKBUN_SECRET_KEY) throw publicError(503, 'not configured');
   q = cleanLabel(q);
-  const tlds = (env.DOMAIN_TLDS || 'co.uk,uk,com').split(',').map(s => s.trim()).filter(Boolean);
+  const group = DOMAIN_GROUPS.find(g => g.key === (groupKey || 'popular'));
+  if (!group) throw publicError(400, 'unknown group');
+  const tlds = group.tlds;
 
   // "acme" -> acme + each TLD; "acme.com" -> acme.com first, then the rest
   let label = q, typed = null;
@@ -74,9 +87,10 @@ async function domainCheck(q, env, ctx) {
   if (typed && !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(typed)) throw publicError(400, 'invalid name');
 
   const names = [];
-  if (typed) names.push(typed);
+  // A typed name (e.g. acme.studio) goes first in the popular results, whatever its ending
+  if (typed && group.key === 'popular') names.push(typed);
   for (const t of tlds) { const d = label + '.' + t; if (!names.includes(d)) names.push(d); }
-  names.splice(8);
+  names.splice(20);
 
   const cache = caches.default;
   const results = {};
@@ -117,6 +131,9 @@ async function domainCheck(q, env, ctx) {
   const prices = await priceBook(env, ctx).catch(err => { console.log('pricing unavailable:', err.message); return null; });
   return {
     query: q,
+    label,
+    group: group.key,
+    groups: group.key === 'popular' ? DOMAIN_GROUPS.filter(g => g.key !== 'popular').map(g => ({ key: g.key, label: g.label, count: g.tlds.length })) : undefined,
     results: names.map(d => {
       const r = { domain: d, ...(results[d] || { unknown: true }) };
       if (r.available && !r.premium && prices) {
@@ -248,20 +265,61 @@ function speed(v) {
   return nums.length ? Math.max(...nums) : null;
 }
 
-function summarise(products) {
-  const best = {};
+function summarise(products, prices) {
+  const best = {}, providers = {};
   for (const p of products || []) {
     if (!p || !p.availability) continue;
     const tech = TECH.find(t => t.match(String(p.technology || '') + ' ' + String(p.name || '')));
     if (!tech) continue;
     const down = speed(p.speed_range ?? p.likely_down_speed);
     const up = speed(p.speed_range_up ?? p.likely_up_speed);
+    (providers[tech.key] = providers[tech.key] || new Set()).add(String(p.provider || ''));
     const cur = best[tech.key] || { key: tech.key, name: tech.name, note: tech.note, down: null, up: null };
     if (down != null && (cur.down == null || down > cur.down)) cur.down = down;
     if (up != null && (cur.up == null || up > cur.up)) cur.up = up;
     best[tech.key] = cur;
   }
+  for (const k of Object.keys(best)) {
+    const from = prices && fromPrice(prices[k], providers[k]);
+    if (from) best[k].from = from;
+  }
   return ORDER.map(k => best[k]).filter(Boolean);
+}
+
+/*
+ * "From" price per connection type, from ICUK's reseller price list (wholesale, before VAT):
+ * the longest contract term on offer, its lowest monthly price, + markup, rounded to the nearest pound.
+ * Only the customer price is kept; wholesale figures are not cached or sent on.
+ */
+async function broadbandPrices(env, ctx) {
+  const key = cacheKey('bbprices', 'all');
+  const hit = await caches.default.match(key);
+  if (hit) return hit.json();
+  const data = await icuk(env, 'p=products');
+  const markup = Number(env.BB_MARKUP || 1.3);
+  const out = {}; // tech -> [{ provider, months, price }]
+  for (const p of data.broadband_product || []) {
+    if (!p || !(Number(p.price) > 0)) continue;
+    if (/RESIDENTIAL/i.test(p.product_class || '') || /residential|hot site|failover/i.test(p.name || '')) continue;
+    const tech = TECH.find(t => t.match(String(p.technology || '') + ' ' + String(p.name || '')));
+    if (!tech) continue;
+    (out[tech.key] = out[tech.key] || []).push({
+      provider: String(p.provider || ''),
+      months: Number(p.contract_length) || 0,
+      price: Math.round(Number(p.price) * markup)
+    });
+  }
+  ctx.waitUntil(caches.default.put(key, cacheable(out, PRICE_CACHE_SECONDS)));
+  return out;
+}
+
+function fromPrice(rows, providers) {
+  if (!rows || !rows.length) return null;
+  // Prefer products from the networks actually available at the address
+  const local = providers ? rows.filter(r => providers.has(r.provider)) : [];
+  const pool = local.length ? local : rows;
+  const longest = Math.max(...pool.map(r => r.months));
+  return Math.min(...pool.filter(r => r.months === longest).map(r => r.price));
 }
 
 async function availability(body, env, ctx) {
@@ -285,7 +343,8 @@ async function availability(body, env, ctx) {
     if (hit) return hit.json();
     data = await icuk(env, 'p=availability&pc=' + encodeURIComponent(pc.replace(' ', '')));
   }
-  const out = { options: summarise(data.products) };
+  const prices = await broadbandPrices(env, ctx).catch(err => { console.log('broadband prices unavailable:', err.message); return null; });
+  const out = { options: summarise(data.products, prices) };
   ctx.waitUntil(caches.default.put(key, cacheable(out, BROADBAND_CACHE_SECONDS)));
   return out;
 }
@@ -300,7 +359,7 @@ async function allowed(limiter, request) {
 }
 
 function cacheKey(kind, id) {
-  return new Request('https://check.hitchin.digital/__cache/v3/' + kind + '/' + encodeURIComponent(id));
+  return new Request('https://check.hitchin.digital/__cache/v4/' + kind + '/' + encodeURIComponent(id));
 }
 
 function cacheable(obj, seconds) {

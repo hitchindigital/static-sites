@@ -1,4 +1,4 @@
-/*! Hitchin Group checkers v2.3 — domain search (Porkbun) and broadband availability (ICUK).
+/*! Hitchin Group checkers v2.4 — domain search (Porkbun) and broadband availability (ICUK).
  *
  * Usage (e.g. in a Carrd embed):
  *   <div data-hitchin-check="domains"   data-color="#F37969" data-cta="#register"></div>
@@ -69,6 +69,21 @@
     '.hgc-opt:focus-within{box-shadow:0 0 0 2px var(--c)}' +
     '.hgc-opt b{display:block;font-weight:600;line-height:1.4;margin-bottom:.25rem}' +
     '.hgc-opt span{display:block;font-size:.9rem;line-height:1.5;opacity:.85}' +
+    '.hgc-opt .hgc-from{margin-top:.5rem;font-size:.95rem;opacity:1}' +
+    '.hgc-from b{display:inline;font-size:1.1rem;margin:0}' +
+    '.hgc-more{margin-top:1.5rem}' +
+    '.hgc-more>p{font-weight:600;margin:0 0 .5rem}' +
+    '.hgc-grp{border-top:1px solid rgba(0,0,0,.1)}' +
+    '.hgc-grp:last-child{border-bottom:1px solid rgba(0,0,0,.1)}' +
+    '.hgc-grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.75rem;padding:.8rem .25rem;font-weight:500}' +
+    '.hgc-grp>summary::-webkit-details-marker{display:none}' +
+    '.hgc-grp>summary::after{content:"";margin-left:auto;width:.55rem;height:.55rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s ease;opacity:.6}' +
+    '.hgc-grp[open]>summary::after{transform:rotate(-135deg)}' +
+    '.hgc-grp>summary small{font-weight:400;font-size:.85rem;opacity:.7}' +
+    '.hgc-grp>summary:hover{color:var(--c)}' +
+    '.hgc-grp>summary:focus-visible{outline:2px solid var(--c);outline-offset:2px}' +
+    '.hgc-grp .hgc-list{margin:0 0 1rem}' +
+    '.hgc-grp .hgc-msg{margin:0 0 1rem}' +
     '.hgc-cta{margin-top:1rem}' +
     '.hgc-small{font-size:.75rem;opacity:.7;margin-top:.75rem}' +
     '@media (max-width:480px){.hgc-row>.hgc-btn{flex:1 1 100%}}';
@@ -187,7 +202,7 @@
       { domain: label + '.org.uk', available: true, price: { year: 10 } },
       { domain: label + '.net', available: false },
       { domain: label + '.org', available: true, price: { year: 14 } }
-    ] });
+    ], label: label, groups: [{ key: 'business', label: 'Business', count: 15 }, { key: 'tech', label: 'Tech and digital', count: 14 }] });
   };
 
   function domains(root, opts) {
@@ -203,55 +218,99 @@
     form.appendChild(input); form.appendChild(btn);
     var msg = el('p', 'hgc-msg'); msg.hidden = true; msg.setAttribute('role', 'status');
     var list = el('ul', 'hgc-list'); list.hidden = true;
-    root.appendChild(form); root.appendChild(msg); root.appendChild(list);
+    var more = el('div', 'hgc-more'); more.hidden = true;
+    root.appendChild(form); root.appendChild(msg); root.appendChild(list); root.appendChild(more);
+
+    function item(r) {
+      var li = el('li', 'hgc-item');
+      li.appendChild(el('span', 'hgc-name', r.domain));
+      if (r.available) {
+        li.appendChild(el('span', 'hgc-tag ok', r.premium ? 'Available (premium)' : 'Available'));
+        var pr = el('span', 'hgc-price'), note = '';
+        if (r.price) {
+          pr.appendChild(el('b', null, '\u00a3' + r.price.year));
+          pr.appendChild(document.createTextNode(' a year'));
+          pr.appendChild(el('small', null, 'inc. VAT'));
+          note = ' (\u00a3' + r.price.year + ' a year inc. VAT)';
+        } else if (r.premium) {
+          pr.appendChild(el('small', null, 'Price on request'));
+        }
+        if (pr.firstChild) li.appendChild(pr);
+        var reg = el('a', 'hgc-btn sm', 'Register');
+        reg.href = opts.cta || '#';
+        reg.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          goCta(opts.cta, 'Please register ' + r.domain + ' for me' + note + '.');
+        });
+        li.appendChild(reg);
+      } else if (r.unsupported) {
+        li.appendChild(el('span', 'hgc-tag', 'Ask us'));
+      } else if (r.unknown) {
+        li.appendChild(el('span', 'hgc-tag', 'Couldn\'t check'));
+      } else {
+        li.appendChild(el('span', 'hgc-tag', 'Taken'));
+        var tr = el('a', 'hgc-link', 'Transfer?');
+        tr.href = opts.cta || '#';
+        tr.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          goCta(opts.cta, 'I already own ' + r.domain + ' and would like to transfer it to you.');
+        });
+        li.appendChild(tr);
+      }
+      return li;
+    }
+
+    // In the extra groups, show what can be registered first, cheapest first
+    function rank(results) {
+      return results.slice().sort(function (x, y) {
+        var ax = x.available ? 0 : 1, ay = y.available ? 0 : 1;
+        if (ax !== ay) return ax - ay;
+        return ((x.price && x.price.year) || 9999) - ((y.price && y.price.year) || 9999);
+      });
+    }
+
+    function groups(label, defs) {
+      more.textContent = '';
+      if (!defs || !defs.length) { more.hidden = true; return; }
+      more.appendChild(el('p', null, 'More endings'));
+      defs.forEach(function (g) {
+        var det = el('details', 'hgc-grp');
+        var sum = el('summary');
+        sum.appendChild(document.createTextNode(g.label + ' '));
+        sum.appendChild(el('small', null, g.count + ' endings'));
+        det.appendChild(sum);
+        var gmsg = el('p', 'hgc-msg', 'Checking\u2026'); gmsg.setAttribute('role', 'status');
+        var gl = el('ul', 'hgc-list'); gl.hidden = true;
+        det.appendChild(gmsg); det.appendChild(gl);
+        var loaded = false;
+        det.addEventListener('toggle', function () {
+          if (!det.open || loaded) return;
+          loaded = true;
+          var job = opts.demo ? DEMO_DOMAINS(label) : call('/api/domain?q=' + encodeURIComponent(label) + '&group=' + encodeURIComponent(g.key));
+          job.then(function (d) {
+            rank(d.results).forEach(function (r) { gl.appendChild(item(r)); });
+            gmsg.hidden = true; gl.hidden = false;
+          }).catch(function (err) {
+            loaded = false;
+            gmsg.textContent = friendly(err) + ' Close and reopen to try again.';
+          });
+        });
+        more.appendChild(det);
+      });
+      more.hidden = false;
+    }
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var q = input.value.trim();
       if (!q) { input.focus(); return; }
-      btn.disabled = true; btn.textContent = 'Searching…';
-      msg.hidden = true; list.hidden = true; list.textContent = '';
+      btn.disabled = true; btn.textContent = 'Searching\u2026';
+      msg.hidden = true; list.hidden = true; list.textContent = ''; more.hidden = true; more.textContent = '';
       var job = opts.demo ? DEMO_DOMAINS(q) : call('/api/domain?q=' + encodeURIComponent(q));
       job.then(function (d) {
-        d.results.forEach(function (r) {
-          var li = el('li', 'hgc-item');
-          li.appendChild(el('span', 'hgc-name', r.domain));
-          if (r.available) {
-            li.appendChild(el('span', 'hgc-tag ok', r.premium ? 'Available (premium)' : 'Available'));
-            var pr = el('span', 'hgc-price'), note = '';
-            if (r.price) {
-              pr.appendChild(el('b', null, '£' + r.price.year));
-              pr.appendChild(document.createTextNode(' a year'));
-              pr.appendChild(el('small', null, 'inc. VAT'));
-              note = ' (£' + r.price.year + ' a year inc. VAT)';
-            } else if (r.premium) {
-              pr.appendChild(el('small', null, 'Price on request'));
-            }
-            if (pr.firstChild) li.appendChild(pr);
-            var reg = el('a', 'hgc-btn sm', 'Register');
-            reg.href = opts.cta || '#';
-            reg.addEventListener('click', function (ev) {
-              ev.preventDefault();
-              goCta(opts.cta, 'Please register ' + r.domain + ' for me' + note + '.');
-            });
-            li.appendChild(reg);
-          } else if (r.unsupported) {
-            li.appendChild(el('span', 'hgc-tag', 'Ask us'));
-          } else if (r.unknown) {
-            li.appendChild(el('span', 'hgc-tag', 'Couldn\'t check'));
-          } else {
-            li.appendChild(el('span', 'hgc-tag', 'Taken'));
-            var tr = el('a', 'hgc-link', 'Transfer?');
-            tr.href = opts.cta || '#';
-            tr.addEventListener('click', function (ev) {
-              ev.preventDefault();
-              goCta(opts.cta, 'I already own ' + r.domain + ' and would like to transfer it to you.');
-            });
-            li.appendChild(tr);
-          }
-          list.appendChild(li);
-        });
+        d.results.forEach(function (r) { list.appendChild(item(r)); });
         list.hidden = false;
+        groups(d.label || q.split('.')[0], d.groups);
       }).catch(function (err) {
         msg.textContent = friendly(err); msg.hidden = false;
       }).then(function () {
@@ -260,19 +319,10 @@
     });
   }
 
-  /* ---------------------------------------------------------- broadband */
-
-  var DEMO_ADDRESSES = function (pc) {
-    return Promise.resolve({ postcode: pc.toUpperCase(), addresses: [
-      { label: '14 Brand Street, Hitchin', address: { demo: 1 } },
-      { label: '16b Brand Street, Hitchin', address: { demo: 2 } },
-      { label: '18 Brand Street, Hitchin', address: { demo: 3 } }
-    ] });
-  };
   var DEMO_AVAIL = function () {
     return Promise.resolve({ options: [
-      { name: 'Full fibre', note: 'Fibre all the way to the building', down: 1000, up: 115 },
-      { name: 'Superfast fibre', note: 'Fibre to the cabinet (SOGEA / FTTC)', down: 80, up: 20 }
+      { name: 'Full fibre', note: 'Fibre all the way to the building', down: 1000, up: 115, from: 39 },
+      { name: 'Superfast fibre', note: 'Fibre to the cabinet (SOGEA / FTTC)', down: 80, up: 20, from: 39 }
     ] });
   };
 
@@ -341,7 +391,7 @@
         e.preventDefault();
         if (!chosen) { var f = list.querySelector('input'); if (f) f.focus(); return; }
         goCta(opts.cta,
-          'Please quote for ' + chosen.name + ' (' + speeds(chosen) + ') at ' + where + '.',
+          'Please quote for ' + chosen.name + ' (' + speeds(chosen) + (chosen.from ? ', from \u00a3' + chosen.from + ' per month +VAT' : '') + ') at ' + where + '.',
           { postcode: postcode });
       });
 
@@ -354,6 +404,13 @@
         var sp = speeds(o);
         card.appendChild(el('span', null, sp ? sp.charAt(0).toUpperCase() + sp.slice(1) : 'Available'));
         card.appendChild(el('span', null, o.note));
+        if (o.from) {
+          var fr = el('span', 'hgc-from');
+          fr.appendChild(document.createTextNode('From '));
+          fr.appendChild(el('b', null, '\u00a3' + o.from));
+          fr.appendChild(document.createTextNode(' per month +VAT'));
+          card.appendChild(fr);
+        }
         radio.addEventListener('change', function () {
           chosen = o;
           [].forEach.call(list.children, function (c) { c.classList.toggle('on', c === card); });
