@@ -107,12 +107,12 @@ set_html(q('#text09'), "We help small and medium-sized businesses in and around 
          "No hype and no jargon.")
 set_html(q('#text10'), 'What we can help with')
 set_html(q('#list01 ul'), li_list([
-    "Finding where AI will genuinely save your team time, and where it won't",
-    'Setting up business accounts for Microsoft 365 Copilot, Google Gemini, ChatGPT or Claude, with the right security settings',
-    'Practical training for your team, using real tasks from your own work',
-    'A clear AI use policy, so everyone knows what can and can\'t be shared',
-    'Automating repetitive admin, like logging enquiries, drafting replies and moving information between your apps',
-    f'Ongoing support from {link("https://hitchin.it", "Hitchin IT")} as the tools change',
+    "Finding where AI will really save your team time",
+    'Setting up Copilot, Gemini, ChatGPT or Claude securely',
+    'Practical training using real tasks from your work',
+    'A clear policy on what can and can\'t be shared',
+    'Automating repetitive admin between your apps',
+    f'Ongoing support from {link("https://hitchin.it", "Hitchin IT")}',
 ]))
 
 # "Where AI helps most": a second list after the first, built from the same list element
@@ -142,6 +142,18 @@ btn_labels = [('#contact', 'Talk to us about AI'), ('#how-it-works', 'How it wor
 for a, (href, label) in zip(q('#buttons01').select('li > a'), btn_labels):
     a['href'] = href
     a.select_one('.label').string = label
+
+# Move "Talk to us about AI" up, directly under the first list, so it's visible on first load
+talk = copy.copy(q('#buttons01'))
+talk['id'] = 'buttons05'
+for li in talk.select('li')[1:]:
+    li.decompose()
+for t in talk.select('[id^="buttons01-"]'):
+    t['id'] = t['id'].replace('buttons01-', 'buttons05-')
+for svg in talk.select('svg[aria-labelledby^="buttons01-"]'):
+    svg['aria-labelledby'] = svg['aria-labelledby'].replace('buttons01-', 'buttons05-')
+q('#buttons01').select('li')[0].decompose()
+q('#list01').insert_after(talk)
 
 set_html(q('#text15'), f"Moving to Microsoft 365 or Google Workspace first? {link('https://hitchin.cloud', 'Hitchin Cloud')} can sort it.")
 
