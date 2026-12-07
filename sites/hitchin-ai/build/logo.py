@@ -2,10 +2,11 @@
 
 Settings measured from the published Hitchin.Cloud logo:
   "Hitchin"  Recoleta Bold, tracking -12 units per letter
-  ".Cloud"   Recoleta Light, tracking -4; its dot starts 65 units after the n
-The icons (HC, HIT) use a Bold first letter and Light brand letters.
+  ".Cloud"   Recoleta Regular, tracking -6; its dot starts 65 units after the n
+  (stem thickness of the suffix matches Regular, not Light)
+The icons (HC, HIT) use a Bold first letter and Regular brand letters.
 
-Usage: python3 build/logo.py /path/to/Recoleta-Bold.otf /path/to/Recoleta-Light.otf OUTDIR
+Usage: python3 build/logo.py /path/to/Recoleta-Bold.otf /path/to/Recoleta-Regular.otf OUTDIR
 """
 import sys, os
 import uharfbuzz as hb
@@ -45,7 +46,7 @@ def lay(runs):
 
 def wordmark(brand, colour, ratio=1087 / 136):
     f1, g1, t1 = shape(BOLD, 'Hitchin', -12)
-    f2, g2, t2 = shape(LIGHT, '.' + brand, -4)
+    f2, g2, t2 = shape(LIGHT, '.' + brand, -6)
     paths, ink = lay([(f1, g1, t1, DARK, None), (f2, g2, t2, colour, 65)])
     # Canvas: Hitchin's height, left-aligned, same proportions as the other brand logos
     h = ink[3] - ink[1]
@@ -64,6 +65,7 @@ def icon(size, cap_frac):
     gap = 0.135 * capH                            # H to C gap in the HC share image
     paths, ink = lay([(f1, g1, 0, ICON_DARK, None), (f2, g2, 0, ICON_LIGHT, gap)])
     s = size * cap_frac / (ink[3] - ink[1])
+    s = min(s, size * 0.9 / (ink[2] - ink[0]))   # keep at least 5% clear each side
     tx = size / 2 - (ink[0] + ink[2]) / 2 * s
     ty = size / 2 - (ink[1] + ink[3]) / 2 * s
     body = ''.join(f'<path fill="{c}" d="{d}"/>' for c, d in paths)
