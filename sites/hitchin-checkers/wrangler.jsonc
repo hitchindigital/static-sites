@@ -24,6 +24,6 @@
     "PRICE_VAT": "1.2",
     "PRICE_MIN_GBP": "10",
     // Broadband "from" prices: ICUK wholesale monthly price (before VAT) x markup, rounded to the pound
-    "BB_MARKUP": "1.3"
+    "BB_MARKUP": "1.5"
   }
 }

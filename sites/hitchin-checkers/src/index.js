@@ -292,7 +292,7 @@ function summarise(products, prices) {
  * Only the customer price is kept; wholesale figures are not cached or sent on.
  */
 async function broadbandPrices(env, ctx) {
-  const key = cacheKey('bbprices', 'all');
+  const key = cacheKey('bbprices', 'markup-' + (env.BB_MARKUP || '1.3'));
   const hit = await caches.default.match(key);
   if (hit) return hit.json();
   const data = await icuk(env, 'p=products');
@@ -359,7 +359,7 @@ async function allowed(limiter, request) {
 }
 
 function cacheKey(kind, id) {
-  return new Request('https://check.hitchin.digital/__cache/v4/' + kind + '/' + encodeURIComponent(id));
+  return new Request('https://check.hitchin.digital/__cache/v5/' + kind + '/' + encodeURIComponent(id));
 }
 
 function cacheable(obj, seconds) {
