@@ -179,7 +179,7 @@ for sel in ('#text08', '#text01'):
     set_html(q(sel), '<span class="p">Established in 2007. 5-star Google reviews. Carbon neutral.</span>'
              '<span class="p">Hitchin AI is part of <a href="https://hitchin.group" target="_blank">The Hitchin Group</a> Ltd. <br/>'
              'Registered in England No. 06065709. VAT No. 898 4752 49. '
-             '<a href="https://hitchin.group/#privacy">Privacy policy</a></span>')
+             '<a href="https://hitchin.group/#privacy" target="_blank">Privacy policy</a></span>')
 
 gal = q('#gallery02 ul')
 for img in gal.select('img'):
