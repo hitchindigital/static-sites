@@ -121,11 +121,11 @@ helps = copy.copy(q('#list01'))
 helps['id'] = 'list04'
 helps['class'] = ['list-component', 'instance-1']
 set_html(helps.select_one('ul'), li_list([
-    'Drafting emails, quotes, proposals and social posts for you to check and finish',
-    'Summarising long documents, email threads and meeting notes',
-    'Finding answers in your own documents, policies and price lists',
-    'Tidying up spreadsheets and pulling out the figures you need',
-    'Turning meeting recordings into notes and action points',
+    'Drafting emails, quotes and posts for you to check',
+    'Summarising long documents and email threads',
+    'Finding answers in your own documents and price lists',
+    'Tidying spreadsheets and pulling out key figures',
+    'Turning meeting recordings into notes and actions',
 ]))
 t11 = q('#text11')
 t11.insert_before(helps)
