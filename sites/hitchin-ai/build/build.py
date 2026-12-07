@@ -209,34 +209,49 @@ for t in title.find_all(string=re.compile(r"Let's talk about the cloud")):
     t.replace_with("Let's talk about AI.")
 set_html(q('#text04'), "Tell us a little about your business and what you'd like AI to help with, and we'll arrange a time to chat.")
 form = q('#form01')
-btns = copy.copy(q('#buttons02'))
-btns['id'] = 'buttons03'
-btns['class'] = ['buttons-component', 'instance-1', 'style-1']
-form.replace_with(btns)
-li = btns.select_one('li')
-li2 = copy.copy(li)
-li.a['href'] = f'mailto:{EMAIL}?subject=Hitchin%20AI%20enquiry'
-li.a.select_one('.label').string = 'Email ' + EMAIL
-li2.a['href'] = f'tel:{PHONE_TEL}'
-li2.a['class'] = ['n02']
-li2.a.select_one('.label').string = 'Call ' + PHONE_DISPLAY
-btns.select_one('ul') if btns.name != 'ul' else None
-btns.append(li2)
-# Email and phone icons for those two buttons (copied from the Hitchin IT page's icon set)
-icons = json.load(open('build/icons.json'))
-sprite = soup.find('svg')
-for key, sym in icons.items():
-    sprite.append(frag(sym))
-for a, key, ttl in ((li.a, 'email', 'Email'), (li2.a, 'phone', 'Phone')):
-    a.svg.title.string = ttl
-    a.svg.use['xlink:href'] = '#' + re.search(r'id="([^"]+)"', icons[key]).group(1)
+form['action'] = '/api/contact'
+for fld in form.select('.field'):
+    inp = fld.find(['input', 'textarea'])
+    name = inp.get('name')
+    if name == 'page-url':
+        fld.decompose()
+    elif name == 'phone':
+        inp['placeholder'] = 'Phone (optional)'
+        del inp['required']
+    elif name == 'how-can-we-help':
+        inp['name'] = inp['id'] = 'message'
+        inp['id'] = 'form01-message'
+        inp['placeholder'] = 'What would you like AI to help with?'
+        inp['maxlength'] = '4000'
+# Honeypot: hidden from people, filled in by bots
+hp = frag('<div class="hg-hp" aria-hidden="true"><label for="form01-website">Leave this empty</label>'
+          '<input id="form01-website" name="website" type="text" tabindex="-1" autocomplete="off"/></div>')
+form.select_one('.actions').insert_before(hp)
+form.select_one('.actions').insert_before(frag('<p class="hg-form-msg" role="alert" hidden></p>'))
+form.select_one('.actions .label').string = 'Send'
+form.find('input', attrs={'name': 'id'}).decompose()
+head.append(frag('<style id="hg-form">.hg-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}'
+                 '.hg-form-msg{margin:0 0 1rem;font-size:.9em;line-height:1.5;color:#A32D2D}'
+                 '.form-component button[disabled]{opacity:.6;cursor:wait}</style>'))
 
-# The thank-you page belonged to the form
-q('#done-section').decompose()
+or_text = copy.copy(q('#text04'))
+or_text['id'] = 'text22'
+set_html(or_text, f'Or email <a href="mailto:{EMAIL}">{EMAIL}</a>, or call <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>.')
+form.insert_after(or_text)
+
+set_html(q('#text07'), "We'll be in touch shortly to arrange a chat about AI.")
 
 out = str(soup)
 # Carrd's script starts the (now removed) form; drop that one call
-out, n = re.subn(r"new form\('form01', \{[\s\S]*?optional: \[\],\}\);", '', out)
+SUBMIT = """(function(){var f=document.getElementById('form01');if(!f)return;var msg=f.querySelector('.hg-form-msg'),btn=f.querySelector('button[type=submit]'),lbl=btn.querySelector('.label');
+f.addEventListener('submit',function(e){e.preventDefault();msg.hidden=true;btn.disabled=true;lbl.textContent='Sending\u2026';
+var d={};new FormData(f).forEach(function(v,k){d[k]=v;});
+fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok)throw new Error(j.error||'');return j;});})
+.then(function(){f.reset();location.href='#done';})
+.catch(function(err){msg.textContent=(err&&err.message)||'Sorry, your message could not be sent.';msg.textContent+=' You can also email hello@hitchin.group or call 01462 888 454.';msg.hidden=false;})
+.then(function(){btn.disabled=false;lbl.textContent='Send';});});})();"""
+# Carrd's own form handler posts to Carrd; replace it with ours (sends via this site's Worker)
+out, n = re.subn(r"new form\('form01', \{[\s\S]*?optional: \[\],\}\);", SUBMIT, out)
 assert n == 1, n
 leftover = [s for s in ('Hitchin Cloud is part', 'cloud review', 'Book my free', 'data-domain="hitchin.cloud"') if s in out]
 assert not leftover, leftover

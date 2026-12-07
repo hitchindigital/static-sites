@@ -1,13 +1,23 @@
 {
   "name": "hitchin-ai",
+  "main": "src/index.js",
   "compatibility_date": "2026-12-01",
-  "assets": {
-    "directory": "./public",
-    "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
-  },
+  "workers_dev": true,
   "routes": [
     { "pattern": "hitchin.ai", "custom_domain": true },
     { "pattern": "www.hitchin.ai", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    // The Worker runs first so it can redirect www to the main domain and handle /api/contact
+    "run_worker_first": true,
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  // Contact form: sends through Cloudflare Email Routing on hitchin.ai to a verified destination
+  "send_email": [{ "name": "CONTACT", "destination_address": "hello@hitchin.group" }],
+  "ratelimits": [
+    { "name": "CONTACT_LIMIT", "namespace_id": "4201", "simple": { "limit": 5, "period": 60 } }
   ]
 }
