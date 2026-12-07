@@ -72,6 +72,16 @@ schema = {
     'areaServed': ['Hitchin', 'Letchworth', 'Baldock', 'Hertfordshire'],
     'parentOrganization': {'@type': 'Organization', 'name': 'The Hitchin Group Ltd', 'url': 'https://hitchin.group'},
 }
+# Plausible analytics (Hitchin AI's own site key), with hash-based routing so #contact, #questions etc. count as pages
+pa = soup.new_tag('script', src='https://plausible.io/js/pa-LhZBPTxzvXbc4Brzqf-SJ.js')
+pa['async'] = ''
+head.append(pa)
+pa_init = soup.new_tag('script')
+pa_init.string = ('window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},'
+                  'plausible.init=plausible.init||function(i){plausible.o=i||{}};'
+                  'plausible.init({hashBasedRouting:true})')
+head.append(pa_init)
+
 ld = soup.new_tag('script', type='application/ld+json')
 ld.string = json.dumps(schema, separators=(',', ':'))
 head.append(ld)
@@ -168,7 +178,8 @@ set_html(q('#list03 ul'), li_list([
 for sel in ('#text08', '#text01'):
     set_html(q(sel), '<span class="p">Established in 2007. 5-star Google reviews. Carbon neutral.</span>'
              '<span class="p">Hitchin AI is part of <a href="https://hitchin.group" target="_blank">The Hitchin Group</a> Ltd. <br/>'
-             'Registered in England No. 06065709. VAT No. 898 4752 49.</span>')
+             'Registered in England No. 06065709. VAT No. 898 4752 49. '
+             '<a href="https://hitchin.group/#privacy">Privacy policy</a></span>')
 
 gal = q('#gallery02 ul')
 for img in gal.select('img'):
