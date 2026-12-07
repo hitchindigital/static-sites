@@ -5,7 +5,9 @@
     "directory": "./public",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
-  }
-  // Custom domain, once hitchin.ai's DNS is on Cloudflare in this account:
-  // ,"routes": [{ "pattern": "hitchin.ai", "custom_domain": true }, { "pattern": "www.hitchin.ai", "custom_domain": true }]
+  },
+  "routes": [
+    { "pattern": "hitchin.ai", "custom_domain": true },
+    { "pattern": "www.hitchin.ai", "custom_domain": true }
+  ]
 }
