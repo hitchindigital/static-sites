@@ -29,6 +29,7 @@
 <meta property="og:title" content="Christopher’s Opticians, Stevenage &amp; Knebworth">
 <meta property="og:description" content="Your local independent opticians since 1996. NHS and private eye tests, designer frames and expert advice.">
 <meta property="og:image" content="https://christophers.hitchin.build/og.jpg">
+<!-- Demo photography: Unsplash (unsplash.com/license), free licence. Replace with the practice's own photos before launch. -->
 <meta property="og:url" content="https://christophers.hitchin.build/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,6 +76,7 @@ html,body{overflow-x:clip}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;font-size:1.0625rem;-webkit-font-smoothing:antialiased}
 img,svg{display:block;max-width:100%}
+img{height:auto}
 a{color:inherit}
 .wrap{width:min(var(--wrap),100% - 2.5rem);margin-inline:auto}
 h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.08;letter-spacing:-.03em;margin:0}
@@ -310,6 +312,28 @@ footer a:hover{text-decoration:underline}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.chart .row span{opacity:1;transform:none}}
+
+/* photos */
+.hero-media{position:relative;max-width:470px;margin-left:auto;width:100%}
+.hero-media::before{content:"";position:absolute;inset:28px -22px -22px 28px;background:var(--yellow);border-radius:32px;z-index:-1}
+.hero-media>img{width:100%;aspect-ratio:900/1120;object-fit:cover;border-radius:32px;box-shadow:0 40px 80px -40px rgba(21,34,66,.5)}
+.chart.mini{position:absolute;left:-44px;bottom:48px;padding:1.2rem 1.3rem 1rem;transform:rotate(-3deg);border-radius:20px}
+.chart.mini .r1{font-size:2.6rem}.chart.mini .r2{font-size:1.5rem}.chart.mini .r3{font-size:.95rem}
+.badge{position:absolute;right:-18px;top:36px;background:var(--teal);color:#fff;border-radius:20px;padding:.9rem 1.2rem;box-shadow:0 20px 40px -18px rgba(21,34,66,.6);transform:rotate(3deg);line-height:1.15}
+.badge small{display:block;font-size:.75rem;opacity:.8}.badge b{font-size:1.5rem;font-weight:800;color:var(--yellow);letter-spacing:-.02em}
+@media (max-width:900px){.hero-media{margin:1.5rem auto 0;max-width:min(380px,calc(100% - 30px))}.chart.mini{left:-14px;bottom:18px;padding:.8rem 1rem .7rem}.chart.mini .r1{font-size:1.9rem}.chart.mini .r2{font-size:1.1rem}.chart.mini .r3{font-size:.75rem}.badge{right:-10px}}
+.tile .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tile:hover .ph{transform:scale(1.05)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(14,26,58,.82),rgba(14,26,58,.15) 45%,transparent 65%)}
+.tile h3,.tile p{position:relative;z-index:2;color:#fff}
+.tile p{opacity:.9}
+.tile .tag{position:absolute;z-index:2;top:1rem;left:1rem;background:var(--yellow);color:var(--teal);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .7rem;border-radius:999px}
+.about-media{position:relative;max-width:460px}
+.about-media img{width:100%;aspect-ratio:900/1100;object-fit:cover;border-radius:28px}
+.about-media .seal{position:absolute;right:-28px;bottom:-28px;width:150px;height:150px;border-radius:50%;background:var(--yellow);color:var(--navy);display:grid;place-content:center;text-align:center;line-height:1;box-shadow:0 20px 40px -15px rgba(0,0,0,.5);transform:rotate(-8deg)}
+.about-media .seal b{font-size:3.4rem;font-weight:800;letter-spacing:-.05em}
+.about-media .seal span{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-top:.25rem}
+@media (max-width:900px){.about-media{margin:0 auto 1rem}.about-media .seal{right:-6px;width:120px;height:120px}.about-media .seal b{font-size:2.7rem}}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 </style>
 </head>
@@ -358,16 +382,14 @@ footer a:hover{text-decoration:underline}
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Two local practices</span>
       </div>
     </div>
-    <div class="chart" aria-hidden="true">
-      <div class="row r1"><span>E</span></div>
-      <div class="row r2"><span>S</span><span>E</span><span>E</span></div>
-      <div class="row r3"><span>C</span><span>L</span><span>E</span><span>A</span><span>R</span><span>L</span><span>Y</span></div>
-      <div class="row r4"><span>S</span><span>T</span><span>E</span><span>V</span><span>E</span><span>N</span><span>A</span><span>G</span><span>E</span></div>
-      <div class="row r5"><span>K N E B W O R T H</span></div>
-      <div class="row r6"><span>S I N C E &nbsp; 1 9 9 6</span></div>
-      <div class="rule"></div>
-      <div class="foot"><span>6/60</span><span>6/6</span></div>
-      <div class="lens"></div>
+    <div class="hero-media">
+      <img src="/img/hero.jpg" alt="Smiling woman wearing dark-framed glasses" width="900" height="1120" fetchpriority="high">
+      <div class="chart mini" aria-hidden="true">
+        <div class="row r1"><span>E</span></div>
+        <div class="row r2"><span>S</span><span>E</span><span>E</span></div>
+        <div class="row r3"><span>C</span><span>L</span><span>E</span><span>A</span><span>R</span><span>L</span><span>Y</span></div>
+      </div>
+      <div class="badge"><small>Complete glasses</small><b>from £50</b></div>
     </div>
   </div>
 </section>
@@ -515,7 +537,7 @@ footer a:hover{text-decoration:underline}
 <section class="about" id="about">
   <div class="wrap">
     <div class="rv">
-      <div class="big30">30<span>Years independent<br>1996 – 2026</span></div>
+      <div class="about-media"><img src="/img/shop.jpg" alt="A wall of colourful spectacle frames on display" loading="lazy" width="900" height="1100"><div class="seal"><b>30</b><span>Years<br>independent</span></div></div>
     </div>
     <div class="rv">
       <div class="eyebrow">Meet Christopher</div>
@@ -543,31 +565,31 @@ footer a:hover{text-decoration:underline}
     </div>
     <div class="mood">
       <a href="#book" class="tile t1 rv">
-        <svg class="g" viewBox="0 0 200 70" fill="none" stroke="#254f9e" stroke-width="5"><rect x="8" y="12" width="76" height="50" rx="20"/><rect x="116" y="12" width="76" height="50" rx="20"/><path d="M84 30c10-8 22-8 32 0" stroke-linecap="round"/></svg>
+        <img class="ph" src="/img/designer.jpg" alt="Woman wearing white designer frames" loading="lazy">
         <h3>Designer</h3><p>Jaeger, Radley London, William Morris London, Elle and more</p>
       </a>
       <a href="#book" class="tile t2 rv">
-        <svg class="g" viewBox="0 0 200 70" fill="none" stroke="#254f9e" stroke-width="5"><circle cx="46" cy="36" r="30"/><circle cx="154" cy="36" r="30"/><path d="M76 32c16-8 32-8 48 0" stroke-linecap="round"/></svg>
+        <img class="ph" src="/img/classic.jpg" alt="Smiling man wearing round tortoiseshell frames" loading="lazy">
         <h3>Classic</h3><p>Timeless shapes</p>
       </a>
       <a href="#book" class="tile t3 rv">
-        <svg class="g" viewBox="0 0 200 70" fill="#162d62" stroke="#162d62" stroke-width="4"><path d="M8 14h78c0 30-10 46-40 46S8 44 8 14ZM114 14h78c0 30-10 46-38 46s-40-16-40-46Z"/><path d="M86 22c10-6 18-6 28 0" fill="none"/></svg>
+        <img class="ph" src="/img/sunwear.jpg" alt="Woman wearing cat-eye sunglasses" loading="lazy">
         <h3>Sunwear</h3><p>Prescription sunglasses</p>
       </a>
       <a href="#book" class="tile t4 rv">
-        <svg class="g" viewBox="0 0 400 70" fill="none" stroke="currentColor" stroke-width="5" style="max-width:320px"><path d="M20 14h120l-8 40H40Z"/><path d="M260 14h120l-12 40h-92Z"/><path d="M140 24c40-10 80-10 120 0" stroke-linecap="round"/></svg>
-        <h3 style="color:#fff">Sports &amp; active</h3><p>Police, FILA, Superdry and Range Rover</p>
+        <img class="ph" src="/img/sports.jpg" alt="Man wearing sunglasses by the sea" loading="lazy">
+        <h3>Sports &amp; active</h3><p>Police, FILA, Superdry and Range Rover</p>
       </a>
       <a href="#book" class="tile t5 rv">
-        <svg class="g" viewBox="0 0 400 70" fill="none" stroke="#254f9e" stroke-width="4" style="max-width:320px"><circle cx="110" cy="36" r="28"/><circle cx="290" cy="36" r="28"/><path d="M138 32c40-12 84-12 124 0M82 30 40 20M318 30l42-10" stroke-linecap="round"/></svg>
-        <h3>Kids’ frames</h3><p>Tough, comfy and fun. Free with an NHS voucher for under-16s</p>
+        <span class="tag">Free for under-16s*</span><img class="ph" src="/img/kids.jpg" alt="Young girl wearing pink glasses" loading="lazy">
+        <h3>Kids’ frames</h3><p>Tough, comfy and fun. *With a full NHS voucher</p>
       </a>
       <a href="#book" class="tile t6 rv">
-        <svg class="g" viewBox="0 0 200 70" fill="none" stroke="#254f9e" stroke-width="3"><path d="M10 20h76v20c0 14-10 22-38 22S10 54 10 40ZM114 20h76v20c0 14-10 22-38 22s-38-8-38-22Z"/><path d="M86 26c10-6 18-6 28 0"/></svg>
+        <img class="ph" src="/img/lightweight.jpg" alt="Man wearing lightweight metal frames" loading="lazy">
         <h3>Lightweight</h3><p>Rimless &amp; semi-rimless</p>
       </a>
       <a href="#book" class="tile t7 rv">
-        <svg class="g" viewBox="0 0 200 70" fill="none" stroke="#254f9e" stroke-width="5"><path d="M14 18 46 10l40 10-6 32H22ZM114 20l40-10 32 8-8 34h-58Z"/><path d="M86 26c10-6 18-6 28 0"/></svg>
+        <img class="ph" src="/img/statement.jpg" alt="Woman wearing bold black frames" loading="lazy">
         <h3>Statement</h3><p>Bold colours &amp; shapes</p>
       </a>
     </div>
