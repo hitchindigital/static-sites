@@ -86,7 +86,15 @@ nav.main a:hover::after{right:0}
 .hero .row p{margin:0;max-width:520px;font-size:19px;line-height:1.55;color:#E4DFD8}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .stats{margin-top:56px;border-top:1px solid rgba(242,239,234,.2);display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.stats div{padding:24px 24px 0 0}
+.stats{margin-inline:-20px}
+.stats div{position:relative;padding:24px 20px 22px;cursor:default;transition:background .3s ease}
+.stats div::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.stats div:hover{background:linear-gradient(180deg,rgba(227,14,1,.22),rgba(227,14,1,0))}
+.stats div:hover::before{transform:scaleX(1)}
+.stats strong{transition:transform .3s ease,color .3s}
+.stats div:hover strong{transform:translateY(-3px)}
+.stats div:hover span{color:var(--bone)}
+.stats span{transition:color .3s}
 .stats strong{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:48px;line-height:1}
 .stats strong em{font-style:normal;color:var(--red)}
 .stats span{display:block;color:var(--mute2);margin-top:8px}
@@ -103,8 +111,12 @@ section.pad{padding-block:clamp(80px,10vw,130px)}
 .head{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end;margin-bottom:56px}
 .head p{margin:0;max-width:440px}
 ol.kit{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--line);counter-reset:k}
-ol.kit li{counter-increment:k;display:flex;gap:22px;padding:18px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight:600}
-ol.kit li::before{content:counter(k,decimal-leading-zero);font-family:"Space Mono",monospace;color:var(--red-hi);font-weight:400}
+ol.kit li{counter-increment:k;position:relative;display:flex;gap:22px;padding:18px 44px 18px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight:600;cursor:default;background:linear-gradient(var(--red),var(--red)) left/0 100% no-repeat;transition:background-size .4s cubic-bezier(.2,.7,.2,1),padding-left .3s ease,color .3s}
+ol.kit li::before{content:counter(k,decimal-leading-zero);font-family:"Space Mono",monospace;color:var(--red-hi);font-weight:400;transition:color .3s}
+ol.kit li::after{content:"→";position:absolute;right:16px;top:50%;transform:translate(-8px,-50%);opacity:0;transition:opacity .3s,transform .3s}
+ol.kit li:hover{background-size:100% 100%;padding-left:18px;color:#fff}
+ol.kit li:hover::before{color:#fff}
+ol.kit li:hover::after{opacity:1;transform:translate(0,-50%)}
 .mosaic{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .mosaic .wide{grid-column:span 2;aspect-ratio:16/10}
 .mosaic>*{overflow:hidden}
@@ -367,7 +379,7 @@ footer.site .wrap{padding-block:80px 40px}
 <footer class="site"><div class="wrap">
   <div class="fgrid">
     <div>
-      <span class="display" style="font-size:40px;display:block;line-height:.95">Square One<br><span style="color:var(--red)">Gym Hitchin</span></span>
+      <a href="#top" aria-label="Square One Gym — back to top"><img src="/img/logo.webp" alt="Square One Gym logo" width="120" height="120" loading="lazy" style="width:120px;height:120px"></a>
       <p style="margin:18px 0 0;font-size:15px;line-height:1.6;color:var(--mute2);max-width:280px">Hitchin's largest independent gym. Built for those who demand more from their training.</p>
     </div>
     <div class="col"><span class="mono">Visit</span>
