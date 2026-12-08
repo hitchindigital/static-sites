@@ -7,6 +7,8 @@ Images in public/img were converted once from the old j-clean.co.uk site; this s
 import json, os, re, html, datetime
 from icons import ic, stars
 
+CREDIT = "<!--\n\n   _   _ _ _       _     _         ____  _       _ _        _\n  | | | (_) |_ ___| |__ (_)_ __   |  _ \\(_) __ _(_) |_ __ _| |\n  | |_| | | __/ __| '_ \\| | '_ \\  | | | | |/ _` | | __/ _` | |\n  |  _  | | || (__| | | | | | | | | |_| | | (_| | | || (_| | |\n  |_| |_|_|\\__\\___|_| |_|_|_| |_| |____/|_|\\__, |_|\\__\\__,_|_|\n                                           |___/\n\n  Created by Hitchin Digital\n  https://hitchin.digital\n\n-->"
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 PUB = os.path.normpath(os.path.join(HERE, '..', 'public'))
 SITE_URL = 'https://jclean.hitchin.build'   # change to https://j-clean.co.uk at launch (and remove the noindex rule in public/_headers)
@@ -250,6 +252,7 @@ def page(path, title, desc, main, head_extra='', og_img='/img/og.jpg', schema=Fa
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(full_title)}</title>
 <meta name="description" content="{E(desc)}">
+{CREDIT}
 <link rel="canonical" href="{canon}">
 <meta name="theme-color" content="#4d4580">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
