@@ -496,3 +496,5 @@ legend{font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--in
 .bg-cream .eyebrow,.bg-tint .eyebrow{color:var(--brand-700)}
 .member a{display:inline-flex;gap:8px;align-items:center}
 .member a svg,.info a svg{width:16px;height:16px}
+/* Eyebrows on dark panels, wherever the panel sits */
+.svc-card.feature .eyebrow,.card.deep .eyebrow,.bg-deep .eyebrow,.cta-band .eyebrow{color:#cbc4f4}
