@@ -1,0 +1,8 @@
+# Old fullfataudio.com addresses -> new pages (keeps links, bookmarks and search rankings working)
+/archives/ /downloads/ 301
+/archives /downloads/ 301
+/history/ /about/#history 301
+/history /about/#history 301
+/ffa/files/* /files/:splat 301
+/view/img/logo.png /img/logo.svg 301
+/index.php / 301

@@ -1,0 +1,22 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "full-fat-audio",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  // Preview address. At launch add fullfataudio.com and www.fullfataudio.com (zone must be on Cloudflare).
+  "routes": [{ "pattern": "ffa.hitchin.build", "custom_domain": true }],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    // The Worker only runs for the enquiry form; every other request is a free static asset (old URLs are in public/_redirects).
+    "run_worker_first": ["/api/*"]
+  },
+  // Enquiry form: sends through Cloudflare Email Routing to a verified destination address
+  "send_email": [{ "name": "ENQUIRY", "destination_address": "hello@hitchin.group" }],
+  "ratelimits": [
+    { "name": "ENQUIRY_LIMIT", "namespace_id": "4203", "simple": { "limit": 5, "period": 60 } }
+  ]
+}

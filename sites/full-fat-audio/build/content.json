@@ -1,0 +1,3434 @@
+{
+ "home": {
+  "title": "..:: Full Fat Audio ::.. FFA ..:: fullfataudio ..:: amps ::.. amplifiers ..::",
+  "meta_description": "Full Fat Audio design and manufacture high performance audio power amplifiers for professional audio",
+  "slides": [
+   "/ffa/files/FFA_HD-2025hero_imagerefresh2.jpg",
+   "/ffa/files/FFA_HD_bannerwebsite.jpg",
+   "/ffa/files/FFA_HD-2025hero_imagerefresh.jpg",
+   "/ffa/files/FFA_heartbeat3.jpg",
+   "/ffa/files/FFA_heartbeat4.jpg",
+   "/ffa/files/glasto.jpg",
+   "/ffa/files/FFA_ZION_FARRFESTIVAL.jpg",
+   "/ffa/files/FFA_heartbeat1.jpg",
+   "/ffa/files/glasto2.jpg",
+   "/ffa/files/FFA_SGP2015_vortex.jpg",
+   "/ffa/files/FFA_glastonbury_PFevents1.jpg",
+   "/ffa/files/FFA_nilerogerslive1.jpg",
+   "/ffa/files/FFA_SGP2015_vortex2.jpg",
+   "/ffa/files/sgp_FFAVortex-Events3.jpg",
+   "/ffa/files/FFA_bestival_backstage_humnleaguelive.jpg",
+   "/ffa/files/sgp_FFA_audiofeed1.jpg",
+   "/ffa/files/FFA_space_projectaudio.jpg",
+   "/ffa/files/FFA_boomfestival1.jpg",
+   "/ffa/files/sgp_FFAVortex-Events2.jpg",
+   "/ffa/files/FFA_jersey_live_production-hire2.jpg",
+   "/ffa/files/FFA_jersey_live_production-hire.jpg"
+  ],
+  "latest": [
+   {
+    "image": "/ffa/files/home/DSP_G3_2025_v3.jpg",
+    "title": "G3 DSP Software (MAC/PC)",
+    "text": "LATEST G3 Software for DSP amplifiers Click here to go to DSP archive area",
+    "href": "https://www.fullfataudio.com/archives/"
+   },
+   {
+    "image": "/ffa/files/home/check_insta.jpg",
+    "title": "Check our instagram",
+    "text": "Keep up to date with us on instagram and see us on tour",
+    "href": "https://www.instagram.com/p/DCZkb68iCv6/?hl=en"
+   },
+   {
+    "image": "/ffa/files/home/FFA_e1_Bass_shot.png",
+    "title": "E1 - club powered by FFA",
+    "text": "A new Club in London’s East End powered by FFA amplifiers throughout the 2 rooms",
+    "href": "https://www.audiomediainternational.com/installation/funktion-one-evo-system-from-sound-services-installed-in-london-club-e1?utm_source=Adestra&utm_medium=email&utm_term=&utm_content=&utm_campaign=Adestra%20Test"
+   }
+  ],
+  "meta_keywords": "ffa, full fat audio, fullfataudio, amplifiers, amps, CLASS D PWM"
+ },
+ "about": {
+  "title": "About :: Full Fat Audio :: FFA :: Amplifiers",
+  "meta_description": "Full Fat Audio :: FFA :: Amplifiers",
+  "html": "<a href=\"/about/\">About us</a>\n<a href=\"/history/\">History</a>\n<br/>\nAbout us:\n<p>Full Fat Audio design and manufacture high performance audio power amplifiers for professional audio.</p>\n<p>Our factory and design centre is in Hertfordshire, England. Here our innovative amplifier designs are\n assembled and tested. We specify quality components for the construction of our amplifiers and procure these\n from specialist suppliers in the UK whom manufacture our custom designed components for us.</p>\n<p>FFA is an independent company and we launched our business in 2003. Our amplifiers are used at many popular\n live music festivals every year and can be found permanently installed in established nightclubs, Theatres and\n music venues in England and Europe and beyond.</p>\nFull Fat Audio power amplifier technology overview:\n<p>FFA power amplifiers use our now proven and reliable high frequency switch modulation power supply (SMPS). This\n type of power supply technology is space saving and also light weight. SMPS offer lower power consumption compared\n to traditional low frequency power supply technologies. Our rugged SMPS is specified with massive bulk storage\n capacitance to ensure no drop in audio performance especially when tasked to drive high current 2 Ohm loads.</p>\n<p>Our 'bass engines' the FFA-6000, FFA- 8000 and FFA-10000 feature dual independent SMPS. These amplifiers are\n especially suited to the most demanding bass applications. We believe the dual mono approach is the best way to\n achieve ultimate bass performance.</p>\n<p>FFA Class D Pulse width modulation (PWM) amplifiers convert mains power highly efficiently and are the ideal\n partner for our power supply. The amplifier stage produces far less wasted heat than a conventional power amplifier\n so does not require massive heat sinking and a large bulky supporting chassis. Our SMPS uses a high frequency foil\n wound transformer which still allows high current demands but is vastly smaller than a traditional low frequency\n transformer. We design our amplifiers with the knowledge and experience that they will be used in high thermal conditions\n and the most demanding environments. FFA amplifiers are compact power packs with rugged mechanical construction to protect\n the electronics to ensure long service. Our amplifier output stage uses the state of the art MOSFET power devices which\n reliably and efficiently ensure high current on demand. Our careful consideration to circuit design ensures high quality\n sound amplification.</p>",
+  "text": [
+   "Full Fat Audio design and manufacture high performance audio power amplifiers for professional audio.",
+   "Our factory and design centre is in Hertfordshire, England. Here our innovative amplifier designs are assembled and tested. We specify quality components for the construction of our amplifiers and procure these from specialist suppliers in the UK whom manufacture our custom designed components for us.",
+   "FFA is an independent company and we launched our business in 2003. Our amplifiers are used at many popular live music festivals every year and can be found permanently installed in established nightclubs, Theatres and music venues in England and Europe and beyond.",
+   "FFA power amplifiers use our now proven and reliable high frequency switch modulation power supply (SMPS). This type of power supply technology is space saving and also light weight. SMPS offer lower power consumption compared to traditional low frequency power supply technologies. Our rugged SMPS is specified with massive bulk storage capacitance to ensure no drop in audio performance especially when tasked to drive high current 2 Ohm loads.",
+   "Our 'bass engines' the FFA-6000, FFA- 8000 and FFA-10000 feature dual independent SMPS. These amplifiers are especially suited to the most demanding bass applications. We believe the dual mono approach is the best way to achieve ultimate bass performance.",
+   "FFA Class D Pulse width modulation (PWM) amplifiers convert mains power highly efficiently and are the ideal partner for our power supply. The amplifier stage produces far less wasted heat than a conventional power amplifier so does not require massive heat sinking and a large bulky supporting chassis. Our SMPS uses a high frequency foil wound transformer which still allows high current demands but is vastly smaller than a traditional low frequency transformer. We design our amplifiers with the knowledge and experience that they will be used in high thermal conditions and the most demanding environments. FFA amplifiers are compact power packs with rugged mechanical construction to protect the electronics to ensure long service. Our amplifier output stage uses the state of the art MOSFET power devices which reliably and efficiently ensure high current on demand. Our careful consideration to circuit design ensures high quality sound amplification."
+  ],
+  "images": [
+   "../view/img/about-header.jpg"
+  ],
+  "mailto": []
+ },
+ "history": {
+  "title": "History :: Full Fat Audio :: FFA :: Amplifiers",
+  "meta_description": "Full Fat Audio :: FFA :: Amplifiers",
+  "html": "<a href=\"/about/\">About us</a>\n<a href=\"/history/\">History</a>\n<br/>\nHISTORY:\n<p>In 2003 we released our first power amplifier design to market. Our FFA-5000 featured 'unusually' - dual SMPS which allowed both\n channels to be totally independent of each other. The main advantage's of dual power is dual redundancy as historically many amplifiers\n designs that suffered catastrophic failure not only lost one channel of audio but both. Audio performance also benefits from this\n design philosophy. The amplifier section used our own discrete Class D PWM amplifier circuitry and was specified to drive 2500W @ 2\n ohms. The amplifier was lightweight at 12kg. The FFA-5000 was noted for excellent bass reproduction with no compromise in audio\n performance when driven into 2 Ohm loads.</p>\n<p>In the early days amplifiers was manufactured on the kitchen table and customers often found their amplifier orders 'soak' tested in\n the bathroom, these were of course not being washed but being burnt in by being driven into dummy resistive loads as the bathroom\n was the only space for these large load banks.</p>\n<p>From our humble beginnings and with the support, feedback and of course understanding at times from our loyal customers FFA amplifier\n designs soon became highly reliable and offered very high power that was required. We still have many of the customers whom\n trusted us to provide amplification for their high end shows and festival stages.</p>\nACHEIVEMENTS:\n<p>Our amplifiers are installed in entertainment venues across The UK, Europe, Asia and The America's. A multitude of venues are specified\n with loudspeaker systems driven with FFA. These venues range from tiny karaoke bars, regional theatres, schools, local nightclubs\n and world renowned nightclubs.</p>\n<p>The rugged design of our amplifiers makes them ideally suited for use in temporary sound installations or touring. FFA amplifiers are\n specified to drive sound systems for outdoor music festivals which can be a very harsh environment to work within. The UK's temperamental\n summer weather, Snow festivals in the Alps and desert festivals in America and Northern Africa all offer challenging environments.</p>\n<p>Renowned UK tour house Capital sound uses FFA four channel amplifiers for a variety of roles which includes stage monitors to powering\n multi way front of house systems. The amplifiers are used Europe wide.</p>\n<p>We have been selected by high end loudspeaker designers and manufactures Funktion-One Research to supply OEM versions of our\n amplifiers to power their premier installations such as SPACE in Ibiza, Moscow and Egypt.</p>\n<p>Noise Control Audio use FFA OEM amplifiers to power their loudspeaker systems. Noise Control Audio's sister company STAGECORE\n specialise in Festival and touring systems supply 15 stages every year for the world famous Glastonbury Festival.</p>",
+  "text": [
+   "In 2003 we released our first power amplifier design to market. Our FFA-5000 featured 'unusually' - dual SMPS which allowed both channels to be totally independent of each other. The main advantage's of dual power is dual redundancy as historically many amplifiers designs that suffered catastrophic failure not only lost one channel of audio but both. Audio performance also benefits from this design philosophy. The amplifier section used our own discrete Class D PWM amplifier circuitry and was specified to drive 2500W @ 2 ohms. The amplifier was lightweight at 12kg. The FFA-5000 was noted for excellent bass reproduction with no compromise in audio performance when driven into 2 Ohm loads.",
+   "In the early days amplifiers was manufactured on the kitchen table and customers often found their amplifier orders 'soak' tested in the bathroom, these were of course not being washed but being burnt in by being driven into dummy resistive loads as the bathroom was the only space for these large load banks.",
+   "From our humble beginnings and with the support, feedback and of course understanding at times from our loyal customers FFA amplifier designs soon became highly reliable and offered very high power that was required. We still have many of the customers whom trusted us to provide amplification for their high end shows and festival stages.",
+   "Our amplifiers are installed in entertainment venues across The UK, Europe, Asia and The America's. A multitude of venues are specified with loudspeaker systems driven with FFA. These venues range from tiny karaoke bars, regional theatres, schools, local nightclubs and world renowned nightclubs.",
+   "The rugged design of our amplifiers makes them ideally suited for use in temporary sound installations or touring. FFA amplifiers are specified to drive sound systems for outdoor music festivals which can be a very harsh environment to work within. The UK's temperamental summer weather, Snow festivals in the Alps and desert festivals in America and Northern Africa all offer challenging environments.",
+   "Renowned UK tour house Capital sound uses FFA four channel amplifiers for a variety of roles which includes stage monitors to powering multi way front of house systems. The amplifiers are used Europe wide.",
+   "We have been selected by high end loudspeaker designers and manufactures Funktion-One Research to supply OEM versions of our amplifiers to power their premier installations such as SPACE in Ibiza, Moscow and Egypt.",
+   "Noise Control Audio use FFA OEM amplifiers to power their loudspeaker systems. Noise Control Audio's sister company STAGECORE specialise in Festival and touring systems supply 15 stages every year for the world famous Glastonbury Festival."
+  ],
+  "images": [
+   "../view/img/history1.jpg",
+   "../view/img/history2.jpg",
+   "../view/img/history3.jpg",
+   "../view/img/history4.jpg",
+   "../view/img/history5.jpg"
+  ],
+  "mailto": []
+ },
+ "support": {
+  "title": "Support :: Full Fat Audio :: FFA :: Amplifiers",
+  "meta_description": "Full Fat Audio :: FFA :: Amplifiers",
+  "html": "<a href=\"/archives/\">OPERATION MANUAL DOWNLOAD &gt;&gt;</a>\n<br/>\n<p><a href=\"/contact-us/\">For all service and technical enquiries email us:</a></p>\n<br/>\nFFA Service\n<p>FFA amplifiers are designed and manufactured to the highest quality standards. They are built\n to provide many years of continuous and reliable operation, with only minimal maintenance required\n by the user. However, as with any electrical or mechanical device, inadvertent operator error or\n operation under unusually extreme conditions can result in component failures. Should your FFA\n power amplifier malfunction or exhibit a fault, FFA service are committed to providing the\n assistance required to have your FFA amplifier product back to work as fast as possible, and with\n minimal cost and effort for you.</p>\n<p>In this event, please always first check the following points to avoid unnecessary action:</p>\n<ul>\n<li>The product is connected to the proper mains voltage.</li>\n<li>The other connected devices in the signal chain are working properly (mixing console, EQ, controller/crossover, CD player, loudspeakers).</li>\n<li>All external cabling is intact, connected, and in phase.</li>\n</ul>\n<p>Should your FFA power amplifier still not work properly it should returned to the dealer where\n purchased from in its original shipping carton pre-paid. The unit will be returned when repaired.\n Please include a description of fault, amplifier serial number and importantly your address and\n contact details.</p>\nWarranty Statement &amp; Policy\n<p>All our products are manufactured by FFA and are warranted to be free from defects in components\n and factory workmanship under normal use and service for a period of five (5) years from the date\n of original purchase from an authorized FFA dealer. If a fault occurs with a FFA product during the\n warranty period we will undertake to repair, or at our option, replace this product at no charge\n to its owner, provided the unit is returned undamaged and shipping prepaid, to an authorized service\n facility or to the factory.</p>\n<p>This warranty shall be null and void, if the product is subjected to:</p>\n<ul>\n<li>Repair work or alteration by a person other than those authorized by FFA.</li>\n<li>Exposure to rain. Moisture or liquids.</li>\n<li>Glycol smoke or haze fluids - if the amplifier is exposed to this substance a build up within the amplifier can cause irreparable damage to components and circuit boards.</li>\n<li>Mechanical damage including shipping accidents.</li>\n<li>War, civil insurrection, misuse, abuse, operation with incorrect AC voltage, incorrect connections, wrong accessories, incorrect use of accessories, operation with faulty associated equipment, exposure to inclement weather conditions and normal wear and tear. Units, on which the serial number has been removed or defaced, will not be eligible for warranty service.</li>\n</ul>\n<p>FFA shall not be responsible for any incidental or consequential damages.</p>\n<p>FFA's responsibility is limited to the product itself. FFA take no responsibility for any loss due to cancellation of any events, or rent of replacement equipment or costs due to third parties or customer's loss of profit, or any other indirect costs or losses however incurred.</p>\n<p>FFA operates a policy of continued research and development and accordingly reserves the right to change or improve features and specifications without notice.</p>\n<p>This warranty is exclusive, and no other warranty is expressed or implied. This warranty does not affect your statutory rights.</p>\n<p>Please contact your supplier for specific regional information, as rights and disclaimers may vary from country to country.</p>",
+  "text": [
+   "For all service and technical enquiries email us:",
+   "FFA amplifiers are designed and manufactured to the highest quality standards. They are built to provide many years of continuous and reliable operation, with only minimal maintenance required by the user. However, as with any electrical or mechanical device, inadvertent operator error or operation under unusually extreme conditions can result in component failures. Should your FFA power amplifier malfunction or exhibit a fault, FFA service are committed to providing the assistance required to have your FFA amplifier product back to work as fast as possible, and with minimal cost and effort for you.",
+   "In this event, please always first check the following points to avoid unnecessary action:",
+   "Should your FFA power amplifier still not work properly it should returned to the dealer where purchased from in its original shipping carton pre-paid. The unit will be returned when repaired. Please include a description of fault, amplifier serial number and importantly your address and contact details.",
+   "All our products are manufactured by FFA and are warranted to be free from defects in components and factory workmanship under normal use and service for a period of five (5) years from the date of original purchase from an authorized FFA dealer. If a fault occurs with a FFA product during the warranty period we will undertake to repair, or at our option, replace this product at no charge to its owner, provided the unit is returned undamaged and shipping prepaid, to an authorized service facility or to the factory.",
+   "This warranty shall be null and void, if the product is subjected to:",
+   "FFA shall not be responsible for any incidental or consequential damages.",
+   "FFA's responsibility is limited to the product itself. FFA take no responsibility for any loss due to cancellation of any events, or rent of replacement equipment or costs due to third parties or customer's loss of profit, or any other indirect costs or losses however incurred.",
+   "FFA operates a policy of continued research and development and accordingly reserves the right to change or improve features and specifications without notice.",
+   "This warranty is exclusive, and no other warranty is expressed or implied. This warranty does not affect your statutory rights.",
+   "Please contact your supplier for specific regional information, as rights and disclaimers may vary from country to country."
+  ],
+  "images": [
+   "../view/img/support-header.jpg"
+  ],
+  "mailto": []
+ },
+ "opportunities": {
+  "title": "Opportunities :: Full Fat Audio :: FFA :: Amplifiers",
+  "meta_description": "Full Fat Audio :: FFA :: Amplifiers",
+  "html": "Recruitment opportunities at Full Fat Audio Ltd\n<p>Full Fat Audio is a growing business and we want to recruit talented individuals to join our team.</p>\n<p>Please send your curriculum vitae to: <a href=\"mailto:dave@fullfataudio.com\">dave@fullfataudio.com</a> or call for an informal conversation.</p>",
+  "text": [
+   "Full Fat Audio is a growing business and we want to recruit talented individuals to join our team.",
+   "Please send your curriculum vitae to: dave@fullfataudio.com or call for an informal conversation."
+  ],
+  "images": [],
+  "mailto": [
+   "mailto:dave@fullfataudio.com"
+  ]
+ },
+ "weee": {
+  "title": "WEEE :: Full Fat Audio :: FFA :: Amplifiers",
+  "meta_description": "Full Fat Audio :: FFA :: Amplifiers",
+  "html": "WEEE\n<p>Once your FFA product has reached the end of its useful life please ensure that is recycled in a proper manner.</p>\n<p>\"The WEEE Regulations 2013 are the UK interpretation of the EU WEEE Directive and aim to reduce the quantity of\n waste electrical and electronic equipment (WEEE) disposed of in the UK\".</p>\n<p>EEE producers are required to pay for the reuse, recycling and recovery of the products by registering as an EEE\n producer which requires them to join a producer compliance scheme.</p>\n<p>Full Fat Audio Ltd. have been registered with producer compliance scheme Comply Direct since January 2007 ensuring\n 100% compliance with the WEEE regulations 2013.</p>\n<p>Our WEEE Producer Registration Number is WEE/GC1527WV.</p>\n<p>Old electrical equipment can be recycled along with its metal enclosure. Our amplifiers are marked with a crossed-out\n wheeled bin symbol on the rear of the product.</p>\n<p>Please do not throw any electrical equipment (including those marked with the crossed out wheeled bin symbol) in your\n general waste bin.</p>\n<p>Full Fat Audio Ltd. is able to arrange WEEE collections for our customers through a trusted network of WEEE recycling\n facilities made available by Comply Direct. We are able to arrange collection and transportation of your WEEE to\n reprocess and recycle ensuring the minimum goes to landfill.</p>\n<p><a href=\"http://www.recyclinginaction.com\">www.recyclinginaction.com</a> | <a href=\"http://www.complydirect.com\">www.complydirect.com</a></p>",
+  "text": [
+   "Once your FFA product has reached the end of its useful life please ensure that is recycled in a proper manner.",
+   "\"The WEEE Regulations 2013 are the UK interpretation of the EU WEEE Directive and aim to reduce the quantity of waste electrical and electronic equipment (WEEE) disposed of in the UK\".",
+   "EEE producers are required to pay for the reuse, recycling and recovery of the products by registering as an EEE producer which requires them to join a producer compliance scheme.",
+   "Full Fat Audio Ltd. have been registered with producer compliance scheme Comply Direct since January 2007 ensuring 100% compliance with the WEEE regulations 2013.",
+   "Our WEEE Producer Registration Number is WEE/GC1527WV.",
+   "Old electrical equipment can be recycled along with its metal enclosure. Our amplifiers are marked with a crossed-out wheeled bin symbol on the rear of the product.",
+   "Please do not throw any electrical equipment (including those marked with the crossed out wheeled bin symbol) in your general waste bin.",
+   "Full Fat Audio Ltd. is able to arrange WEEE collections for our customers through a trusted network of WEEE recycling facilities made available by Comply Direct. We are able to arrange collection and transportation of your WEEE to reprocess and recycle ensuring the minimum goes to landfill.",
+   "www.recyclinginaction.com | www.complydirect.com"
+  ],
+  "images": [
+   "../view/img/comply_direct.jpg"
+  ],
+  "mailto": []
+ },
+ "contact-us": {
+  "title": "Contact Us :: Full Fat Audio :: FFA :: Amplifiers",
+  "meta_description": "Full Fat Audio :: FFA :: Amplifiers",
+  "html": "<p>Call +00 44 1462 790700</p>\n<p>Full Fat Audio Ltd, Meadow Barn, Fairclough Hall Farm, Halls Green, Hitchin, Hertfordshire, SG4 7DP</p>\n<p><a href=\"mailto:dave@fullfataudio.com\">Contact Sales</a></p>\n<p><a href=\"mailto:support@fullfataudio.com\">Service &amp; Technical</a></p>",
+  "text": [
+   "Call +00 44 1462 790700",
+   "Full Fat Audio Ltd, Meadow Barn, Fairclough Hall Farm, Halls Green, Hitchin, Hertfordshire, SG4 7DP",
+   "Contact Sales",
+   "Service & Technical"
+  ],
+  "images": [
+   "../view/img/contact-header.jpg"
+  ],
+  "mailto": [
+   "mailto:dave@fullfataudio.com",
+   "mailto:support@fullfataudio.com"
+  ]
+ },
+ "legal": {
+  "title": "Legal :: Full Fat Audio :: FFA :: Amplifiers",
+  "meta_description": "Full Fat Audio :: FFA :: Amplifiers",
+  "html": "",
+  "text": [],
+  "images": [],
+  "mailto": []
+ },
+ "product_downloads_sidebar": [],
+ "products": [
+  {
+   "name": "FFA-2004",
+   "slug": "ffa-2004",
+   "title": "FFA-2004 amplifier",
+   "meta_description": "FFA 4 channel Class D power amplifier 4 x 500W 4 Ohm",
+   "meta_keywords": "4 channel, class D, power amplifier, 4 x 500W 4 Ohm",
+   "h1": "FFA-2004",
+   "subtitle": "",
+   "intro_html": "<p>The FFA-2004 has 4 channels with output up to 1000 W connected to a 2 Ohm load. It has the same thermal capacity and power supply components as used in the higher power models in the range the FFA-4004 and FFA-6004. This gives the FFA-2004 very high thermal capacity and increased reliability so is ideal for installation in very demanding installations. Audio performance is excellent and the punchy sound gives the impression of more power than specified.</p>",
+   "intro_links": [],
+   "features_title": "Features at a glance",
+   "features": [
+    "Exceptional sound quality",
+    "G2 DSP option",
+    "Mains power efficient and cool running",
+    "Rugged Tour class Aluminium construction",
+    "Light weight - 9 kg",
+    "FFA Class D PWM",
+    "High current switch mode power supply",
+    "Superb limiter",
+    "4 XLR analogue audio inputs",
+    "4 XLR parallel outputs.",
+    "Bi amp Neutrik® speakON outputs",
+    "Signal Link through",
+    "Neutrik® powerCON power input",
+    "PSU soft start",
+    "Hand built & designed in Hertfordshire, England",
+    "5 year factory warranty"
+   ],
+   "apps_title": "Suitable Applications",
+   "apps_html": "<p>Small full range loudspeaker for example 5”-10” + 1” driver compliment, smaller bass units 8” -10” drivers. </p>\n<p><br/>\nPublic address systems of any kind – peripheral systems in larger installations. AV systems.</p>\n<p>High power mid range and HF drivers in multi way installed sound or touring sound systems.</p>\n<p>Smaller stage monitors bi amp or full range</p>",
+   "downloads": [
+    [
+     "FFA Users Manual",
+     "/ffa/files/downloads/FFA_manual_webver.pdf"
+    ],
+    [
+     "IF48X Datasheet",
+     "/ffa/files/downloads/FFA_IF48X_Matrix_DS.pdf"
+    ],
+    [
+     "F48X Datasheet",
+     "/ffa/files/downloads/FFA_F48X_Datasheet_LR.pdf"
+    ],
+    [
+     "FFA-2004 Datasheet",
+     "/ffa/files/downloads/FFA_2004_datasheet_web.pdf"
+    ],
+    [
+     "FFA MATRIX DSP DATASHEET",
+     "/ffa/files/downloads/FFA MATRIX_DSP_web (1).pdf"
+    ]
+   ],
+   "specs": [
+    {
+     "label": "Power Ratings",
+     "value": "FFA - 2004 - 4 x 250W 8 Ohm load, 4 x 500W 4 Ohm load 4 x 1000W 2 Ohm load",
+     "html": "<p>FFA - 2004 - 4 x 250W 8 Ohm load, 4 x 500W 4 Ohm load</p>\n<p>4 x 1000W 2 Ohm load<br/>\n </p>"
+    },
+    {
+     "label": "Gain",
+     "value": "32 dB",
+     "html": "32 dB"
+    },
+    {
+     "label": "THD",
+     "value": "THD Typical 0.03 4 Ohm 1kHz THD+N",
+     "html": "THD Typical 0.03 4 Ohm 1kHz THD+N"
+    },
+    {
+     "label": "Frequency Response",
+     "value": "20Hz - 20kHz +- 0.5dB",
+     "html": "20Hz - 20kHz +- 0.5dB"
+    },
+    {
+     "label": "Controls",
+     "value": "40 Point Potentiometer per channel, power on switch",
+     "html": "40 Point Potentiometer per channel, power on switch"
+    },
+    {
+     "label": "Indicators",
+     "value": "signal green = -20dB, signal yellow = -3dB, red signal = clip, signal red protect = over current, low AC mains or 3 sec. mute on power up",
+     "html": "signal green = -20dB, signal yellow = -3dB, red signal = clip, signal red protect = over current, low AC mains or 3 sec. mute on power up"
+    },
+    {
+     "label": "Load Protection",
+     "value": "DC on output, side chain TCA clip limiter circuit",
+     "html": "DC on output, side chain TCA clip limiter circuit"
+    },
+    {
+     "label": "Amplifier Protection",
+     "value": "Short circuit, current overload, thermal shutdown, high frequency stability circuit",
+     "html": "Short circuit, current overload, thermal shutdown, high frequency stability circuit"
+    },
+    {
+     "label": "Audio Signal Inputs",
+     "value": "Balanced Neutrik® Female XLR input connected Pin 1 - GND, Pin 2 - Hot +, Pin 3 - Cold - . XLR Male signal throughput each channel",
+     "html": "Balanced Neutrik® Female XLR input connected Pin 1 - GND, Pin 2 - Hot +, Pin 3 - Cold - . XLR Male signal throughput each channel"
+    },
+    {
+     "label": "Audio Signal Outputs",
+     "value": "Neutrik® speakON each channel. Channels 1 and 3 output speakON utilises 2+ and 2- connection to allow use of 4 core loudspeaker cable for bi amp loudspeaker system for example stage monitor system",
+     "html": "Neutrik® speakON each channel. Channels 1 and 3 output speakON utilises 2+ and 2- connection to allow use of 4 core loudspeaker cable for bi amp loudspeaker system for example stage monitor system"
+    },
+    {
+     "label": "Power Requirement",
+     "value": "1 x Neutrik® 20A powerCON connector 1 x 16A 230 VAC Circuit. Power range 185V-230VAC 120V (configured at factory)",
+     "html": "<p>1 x Neutrik® 20A powerCON connector 1 x 16A 230 VAC Circuit. Power range 185V-230VAC</p>\n<p>120V (configured at factory)</p>"
+    },
+    {
+     "label": "System Cooling",
+     "value": "High CFM 80mm fan with proportional signal speed control. Rear to front airflow",
+     "html": "High CFM 80mm fan with proportional signal speed control. Rear to front airflow"
+    },
+    {
+     "label": "Dimensions",
+     "value": "88mm Height x 483mm Width x 510mm Depth. Includes rear rack support. 19\" rack mount enclosure",
+     "html": "88mm Height x 483mm Width x 510mm Depth. Includes rear rack support. 19\" rack mount enclosure"
+    },
+    {
+     "label": "Weight",
+     "value": "9 kg",
+     "html": "9 kg"
+    }
+   ],
+   "extra_html": "",
+   "images": [
+    "/ffa/files/FFA2004.jpg",
+    "/ffa/files/FFA2004_back.jpg",
+    "/ffa/files/FFA2004_angle.jpg"
+   ]
+  },
+  {
+   "name": "FFA-4004",
+   "slug": "ffa-4004",
+   "title": "FFA-4004 4 x1000W",
+   "meta_description": "FFA 4 channel Class D power amplifier 4 x 1000W 4 Oms",
+   "meta_keywords": "4 channel, class D, power amplifier, DSP, 4 x 1000w 4 Ohms",
+   "h1": "FFA-4004",
+   "subtitle": "FFA four channel amplifiers",
+   "intro_html": "<p>Full power delivery all channels driven simultaneously loaded 4 ohms. Very useful and versatile multimode amplifiers, suited for large scale touring point source or line array systems. Equally suited in less demanding bass applications. Very installation friendly and ideal for bi amp stage monitoring systems or multi point theatre installations. Proprietary high efficiency FFA Class D output stage coupled with high current switch mode supply enables high power delivery even in the harshest environmental conditions.</p>",
+   "intro_links": [],
+   "features_title": "Features at a glance",
+   "features": [
+    "4 x 1000 Watts at 4 Ohms",
+    "Power efficient and cool running",
+    "Rugged Tour class Aluminium construction",
+    "Light weight - 10 kg",
+    "FFA Class D technology",
+    "High current switch mode power supply",
+    "Side chain TCA clip limiter",
+    "Hand built and designed in England",
+    "Bi amp Neutrik® speakON outputs",
+    "Signal Link through",
+    "Neutrik® powerCON power input",
+    "PSU soft start",
+    "5 year factory warranty"
+   ],
+   "apps_title": "Suitable Applications",
+   "apps_html": "<p>Small full range loudspeaker for example 5”-10” + 1” driver compliment, smaller bass units 8” -10” drivers.</p>\n<p>High power mid range and HF drivers in multi way installed sound or touring sound systems. Smaller stage monitors bi amp or full range</p>",
+   "downloads": [
+    [
+     "FFA Users Manual",
+     "/ffa/files/downloads/FFA_manual_webver.pdf"
+    ],
+    [
+     "IF48X Datasheet",
+     "/ffa/files/downloads/FFA_IF48X_Matrix_DS.pdf"
+    ],
+    [
+     "F48X Datasheet",
+     "/ffa/files/downloads/FFA_F48X_Datasheet_LR.pdf"
+    ],
+    [
+     "FFA-4004 Datasheet",
+     "/ffa/files/downloads/ffa4004.pdf"
+    ],
+    [
+     "FFA MATRIX DSP DATASHEET",
+     "/ffa/files/downloads/FFA MATRIX_DSP_web (1).pdf"
+    ]
+   ],
+   "specs": [
+    {
+     "label": "Power Ratings",
+     "value": "FFA - 4004 - 4 x 600W 8 Ohm load, 4 x 1000W 4 Ohm load",
+     "html": "FFA - 4004 - 4 x 600W 8 Ohm load, 4 x 1000W 4 Ohm load<br/>"
+    },
+    {
+     "label": "Gain",
+     "value": "32 dB",
+     "html": "32 dB"
+    },
+    {
+     "label": "THD",
+     "value": "THD Typical 0.05 4 Ohm 1kHz THD+N",
+     "html": "THD Typical 0.05 4 Ohm 1kHz THD+N"
+    },
+    {
+     "label": "Frequency Response",
+     "value": "20Hz - 20kHz +- 0.5dB",
+     "html": "20Hz - 20kHz +- 0.5dB"
+    },
+    {
+     "label": "Controls",
+     "value": "40 Point Potentiometer per channel, power on switch",
+     "html": "40 Point Potentiometer per channel, power on switch"
+    },
+    {
+     "label": "Indicators",
+     "value": "signal green = -20dB, signal yellow = -3dB, red signal = clip, signal red protect = over current, low AC mains or 3 sec. mute on power up",
+     "html": "signal green = -20dB, signal yellow = -3dB, red signal = clip, signal red protect = over current, low AC mains or 3 sec. mute on power up"
+    },
+    {
+     "label": "Load Protection",
+     "value": "DC on output, side chain TCA clip limiter circuit",
+     "html": "DC on output, side chain TCA clip limiter circuit"
+    },
+    {
+     "label": "Amplifier Protection",
+     "value": "Short circuit, current overload, thermal shutdown, high frequency stability circuit",
+     "html": "Short circuit, current overload, thermal shutdown, high frequency stability circuit"
+    },
+    {
+     "label": "Audio Signal Inputs",
+     "value": "Balanced Neutrik® Female XLR input connected Pin 1 - GND, Pin 2 - Hot +, Pin 3 - Cold - . XLR Male signal throughput each channel",
+     "html": "Balanced Neutrik® Female XLR input connected Pin 1 - GND, Pin 2 - Hot +, Pin 3 - Cold - . XLR Male signal throughput each channel"
+    },
+    {
+     "label": "Audio Signal Outputs",
+     "value": "Neutrik® speakON each channel. Channels 1 and 3 output speakON utilises 2+ and 2- connection to allow use of 4 core loudspeaker cable for bi amp loudspeaker system for example stage monitor system",
+     "html": "Neutrik® speakON each channel. Channels 1 and 3 output speakON utilises 2+ and 2- connection to allow use of 4 core loudspeaker cable for bi amp loudspeaker system for example stage monitor system"
+    },
+    {
+     "label": "Power Requirement",
+     "value": "1 x Neutrik® 20A powerCON connector 1 x 16A 240 VAC Circuit. Power range 185V-230VAC",
+     "html": "<p>1 x Neutrik® 20A powerCON connector 1 x 16A 240 VAC Circuit. Power range 185V-230VAC</p>"
+    },
+    {
+     "label": "System Cooling",
+     "value": "High CFM 80mm fan with proportional signal speed control. Rear to front airflow",
+     "html": "High CFM 80mm fan with proportional signal speed control. Rear to front airflow"
+    },
+    {
+     "label": "Dimensions",
+     "value": "88mm Height x 483mm Width x 510mm Depth. Includes rear rack support. 19\" rack mount enclosure",
+     "html": "88mm Height x 483mm Width x 510mm Depth. Includes rear rack support. 19\" rack mount enclosure"
+    },
+    {
+     "label": "Weight",
+     "value": "9 kg",
+     "html": "9 kg"
+    }
+   ],
+   "extra_html": "",
+   "images": [
+    "/ffa/files/FFA4004-front.jpg",
+    "/ffa/files/FFA4004-angle.jpg",
+    "/ffa/files/FFA4004-back.jpg"
+   ]
+  },
+  {
+   "name": "FFA-6004",
+   "slug": "ffa-6004",
+   "title": "FFA-6004 4 x1500W",
+   "meta_description": "FFA 4 channel Class D power amplifier 4 x 1500W 4 ohms",
+   "meta_keywords": "4 channel, class D, power amplifier, DSP, 4 x 1500w, 4 Ohms",
+   "h1": "FFA-6004",
+   "subtitle": "FFA four channel amplifiers",
+   "intro_html": "<p>Full power delivery all channels driven simultaneously loaded 4 ohms. Very useful and versatile multimode amplifiers, suited for large scale touring point source or line array systems. Equally suited in less demanding bass applications. Very installation friendly and ideal for bi amp stage monitoring systems or multi point theatre installations. Proprietary high efficiency FFA Class D output stage coupled with high current switch mode supply enables high power delivery even in the harshest environmental conditions.</p>",
+   "intro_links": [],
+   "features_title": "Features at a glance",
+   "features": [
+    "4 x 1500 Watts @ 4 Ohms",
+    "Power efficient and cool running",
+    "Rugged Tour class Aluminium construction",
+    "Light weight - 10 kg",
+    "FFA Class D technology",
+    "High current switch mode power supply",
+    "Side chain TCA clip limiter",
+    "Hand built and designed in England",
+    "Bi amp Neutrik® speakON outputs",
+    "Signal Link through",
+    "Neutrik® powerCON power input",
+    "PSU soft start",
+    "5 year factory warranty"
+   ],
+   "apps_title": "Suitable Applications",
+   "apps_html": "<p>Bi amplified stage monitor systems, components within large format touring or installation loudspeakers low mid, high mid and HF, 4 ohm drive.</p>\n<p>Medium to large full range loudspeakers 10”-15” drivers + 1” 1.5” HF</p>\n<p>Low mid, high and HF in larger multi way systems installed or touring.</p>\n<p>High power stage monitors 2x12” or 15” +1.5” Medium bass 2x12” 15” or 1x18”</p>",
+   "downloads": [
+    [
+     "FFA Users Manual",
+     "/ffa/files/downloads/FFA_manual_webver.pdf"
+    ],
+    [
+     "IF48X Datasheet",
+     "/ffa/files/downloads/FFA_IF48X_Matrix_DS.pdf"
+    ],
+    [
+     "F48X Datasheet",
+     "/ffa/files/downloads/FFA_F48X_Datasheet_LR.pdf"
+    ],
+    [
+     "FFA-6004 Datasheet",
+     "/ffa/files/downloads/ffa4004.pdf"
+    ],
+    [
+     "FFA MATRIX DSP DATASHEET",
+     "/ffa/files/downloads/FFA MATRIX_DSP_web (1).pdf"
+    ],
+    [
+     "DSP Software",
+     "/archives/"
+    ]
+   ],
+   "specs": [
+    {
+     "label": "Power Ratings",
+     "value": "FFA - 6004 - 4 x 900W 8 Ohm, 4 x 1500W 4 Ohm",
+     "html": "FFA - 6004 - 4 x 900W 8 Ohm, 4 x 1500W 4 Ohm"
+    },
+    {
+     "label": "Gain",
+     "value": "32 dB",
+     "html": "32 dB"
+    },
+    {
+     "label": "THD",
+     "value": "Typical 0.05 4 Ohm 1kHz THD+N",
+     "html": "Typical 0.05 4 Ohm 1kHz THD+N"
+    },
+    {
+     "label": "Frequency Response",
+     "value": "20Hz - 20kHz +- 0.5dB",
+     "html": "20Hz - 20kHz +- 0.5dB"
+    },
+    {
+     "label": "Controls",
+     "value": "40 Point Potentiometer per channel, power on switch",
+     "html": "40 Point Potentiometer per channel, power on switch"
+    },
+    {
+     "label": "Indicators",
+     "value": "signal green = -20dB, signal yellow = -3dB, red signal = clip, signal red protect = over current, low AC mains or 3 sec. mute on power up",
+     "html": "signal green = -20dB, signal yellow = -3dB, red signal = clip, signal red protect = over current, low AC mains or 3 sec. mute on power up"
+    },
+    {
+     "label": "Load Protection",
+     "value": "DC on output, side chain TCA clip limiter circuit",
+     "html": "DC on output, side chain TCA clip limiter circuit"
+    },
+    {
+     "label": "Amplifier Protection",
+     "value": "Short circuit, current overload, thermal shutdown, high frequency stability circuit",
+     "html": "Short circuit, current overload, thermal shutdown, high frequency stability circuit"
+    },
+    {
+     "label": "Audio Signal Inputs",
+     "value": "Balanced Neutrik® Female XLR input connected Pin 1 - GND, Pin 2 - Hot +, Pin 3 - Cold - . XLR Male signal throughput each channel",
+     "html": "Balanced Neutrik® Female XLR input connected Pin 1 - GND, Pin 2 - Hot +, Pin 3 - Cold - . XLR Male signal throughput each channel"
+    },
+    {
+     "label": "Audio Signal Outputs",
+     "value": "Neutrik® speakON each channel. Channels 1 and 3 output speakON utilises 2+ and 2- connection to allow use of 4 core loudspeaker cable for bi amp loudspeaker system for example stage monitor system",
+     "html": "Neutrik® speakON each channel. Channels 1 and 3 output speakON utilises 2+ and 2- connection to allow use of 4 core loudspeaker cable for bi amp loudspeaker system for example stage monitor system"
+    },
+    {
+     "label": "Power Requirement",
+     "value": "1 x Neutrik® 20A powerCON connector 1 x 16A 230 VAC Circuit. Power range 185V-230VAC 120V (configured at factory)",
+     "html": "<p>1 x Neutrik® 20A powerCON connector 1 x 16A 230 VAC Circuit. Power range 185V-230VAC</p>\n<p>120V (configured at factory)</p>"
+    },
+    {
+     "label": "System Cooling",
+     "value": "High CFM 80mm fan with proportional signal speed control. Rear to front airflow",
+     "html": "High CFM 80mm fan with proportional signal speed control. Rear to front airflow"
+    },
+    {
+     "label": "Dimensions",
+     "value": "88mm Height x 483mm Width x 510mm Depth. Includes rear rack support. 19\" rack mount enclosure",
+     "html": "88mm Height x 483mm Width x 510mm Depth. Includes rear rack support. 19\" rack mount enclosure"
+    },
+    {
+     "label": "Weight",
+     "value": "10 kg",
+     "html": "10 kg"
+    }
+   ],
+   "extra_html": "",
+   "images": [
+    "/ffa/files/FFA6004-front.jpg",
+    "/ffa/files/FFA6004-back.jpg",
+    "/ffa/files/FFA6004-angle.jpg"
+   ]
+  },
+  {
+   "name": "FFA-6000",
+   "slug": "ffa-6000",
+   "title": "FFA-6000 DUAL POWER 2 x 3000W",
+   "meta_description": "2 channel 2 ohm class D power amplifier 2 x 3000W 2 Ohms",
+   "meta_keywords": "2 channel, 2 ohm, class D, power amplifier, 2 x 3000W, 2 Ohms",
+   "h1": "FFA-6000",
+   "subtitle": "",
+   "intro_html": "<p>FFA dual power dual mono professional audio amplifiers</p>\n<p>Ideally suited for driving very high output bass and sub bass loud speakers or high power full range systems. Designed to drive sustained, very high output audio into 2 Ohm loads. </p>\n<p>Featuring FFA proprietry Class D PWM amplifiers. These are partnered with FFA high current switch mode PSU technology. Massive bulk storage capacitance per channel ensures continuous high power deliver to the load. The FFA-6000 is dual mono - each channel is totally independent. FFA dual mono power amplifiers are mains supply power efficient and operate cool even in the most demanding environments. Mechanical construction is tour grade with aluminium used throughout the chassis design. This provides a robust and rigid but lightweight housing for the electronic systems.</p>",
+   "intro_links": [],
+   "features_title": "Features at a glance",
+   "features": [
+    "2 x 3000 Watts at 2 Ohms",
+    "FFA Class D PWM amplifiers",
+    "Power supply soft start",
+    "High thermal headroom",
+    "Weight - 12kg",
+    "Dual mono power amplifiers",
+    "Clip limiter",
+    "5 year factory warranty",
+    "Hand constructed and designed in England",
+    "Switch mode power supply",
+    "Power efficient",
+    "2 Ohm drive",
+    "All aluminium construction",
+    "Dual power supply"
+   ],
+   "apps_title": "Suitable Applications",
+   "apps_html": "<p>General purpose bass amplifier used anywhere high quality bass reinforcement is required. </p>\n<p>Suitable Applications: Small low mid or smaller bass cabinets </p>\n<p>2x12”, 2x 15”, 2x18” – 2 Ohm drive</p>",
+   "downloads": [
+    [
+     "FFA Users Manual",
+     "/ffa/files/downloads/FFA_manual_webver.pdf"
+    ],
+    [
+     "IF48X Datasheet",
+     "/ffa/files/downloads/FFA_IF48X_Matrix_DS.pdf"
+    ],
+    [
+     "F48X Datasheet",
+     "/ffa/files/downloads/FFA_F48X_Datasheet_LR.pdf"
+    ],
+    [
+     "FFA-6000 Datasheet",
+     "/ffa/files/downloads/ffa6000.pdf"
+    ]
+   ],
+   "specs": [
+    {
+     "label": "Power Ratings",
+     "value": "FFA - 6000 - 8 Ohms 1000W, 4 Ohms 1800W, 2 Ohms 3000W",
+     "html": "<p>FFA - 6000 - 8 Ohms 1000W, 4 Ohms 1800W, 2 Ohms 3000W</p>\n<br/>"
+    },
+    {
+     "label": "Gain",
+     "value": "32 dB",
+     "html": "32 dB"
+    },
+    {
+     "label": "THD",
+     "value": "Typical 0.05 4 Ohm 1kHz THD+N",
+     "html": "Typical 0.05 4 Ohm 1kHz THD+N"
+    },
+    {
+     "label": "Frequency Response",
+     "value": "20Hz - 20kHz",
+     "html": "20Hz - 20kHz"
+    },
+    {
+     "label": "Controls",
+     "value": "Power on rocker switch each channel. 40 point Potentiometer each channel",
+     "html": "<p>Power on rocker switch each channel. 40 point Potentiometer each channel</p>"
+    },
+    {
+     "label": "Indicators",
+     "value": "Power ‘on’ green LED each channel, Signal present green LED, -3dB drive yellow LED, amplifier clip - red signal LED, amplifier protect due to over temp/clip limiter activated and 3 second mute at power up = red LED",
+     "html": "<p>Power ‘on’ green LED each channel, Signal present green LED, -3dB drive yellow LED, amplifier clip - red signal LED, amplifier protect due to over temp/clip limiter activated and 3 second mute at power up = red LED</p>"
+    },
+    {
+     "label": "Cooling",
+     "value": "Rear to front airflow, high CFM fan",
+     "html": "<p>Rear to front airflow, high CFM fan</p>"
+    },
+    {
+     "label": "Load Protection",
+     "value": "DC on output, side chain TCA clip limiter circuit",
+     "html": "DC on output, side chain TCA clip limiter circuit"
+    },
+    {
+     "label": "Amplifier Protection",
+     "value": "Short circuit, current overload, thermal, reactive load stability",
+     "html": "<p>Short circuit, current overload, thermal, reactive load stability</p>"
+    },
+    {
+     "label": "Audio Inputs",
+     "value": "Neutrik® female XLR with male XLR signal link through per channel",
+     "html": "<p>Neutrik® female XLR with male XLR signal link through per channel</p>"
+    },
+    {
+     "label": "Audio Outputs",
+     "value": "Pair of Neutrik® NL4MP-UC speakON® connectors per channel. Each connector has all output poles live 1+, 1-, 2+, 2-. This allows the use of 4 core loudspeaker cable to minimise conductor losses between amplifier and loudspeaker",
+     "html": "<p>Pair of Neutrik® NL4MP-UC speakON® connectors per channel. Each connector has all output poles live 1+, 1-, 2+, 2-. This allows the use of 4 core loudspeaker cable to minimise conductor losses between amplifier and loudspeaker</p>"
+    },
+    {
+     "label": "Power Supply",
+     "value": "2 x 20A Neutrik® powerCON® required – one each channel",
+     "html": "<p>2 x 20A Neutrik® powerCON® required – one each channel</p>"
+    },
+    {
+     "label": "Power Requirement",
+     "value": "220-240 VAC 50-60Hz, 2x16A max per amplifier 120V (configured at factory)",
+     "html": "<p>220-240 VAC 50-60Hz, 2x16A max per amplifier</p>\n<p>120V (configured at factory)</p>"
+    },
+    {
+     "label": "Power Operational Range",
+     "value": "",
+     "html": ""
+    },
+    {
+     "label": "Dimensions",
+     "value": "2RU 19” rack mount enclosure, H88mm x W483mm x D510mm. Depth includes integral rear rack support ears",
+     "html": "<p>2RU 19” rack mount enclosure, H88mm x W483mm x D510mm. Depth includes integral rear rack support ears</p>"
+    },
+    {
+     "label": "Weight",
+     "value": "12 kg",
+     "html": "12 kg"
+    }
+   ],
+   "extra_html": "",
+   "images": [
+    "/ffa/files/FFA6000-front_a1.jpg",
+    "/ffa/files/FFA6000-back.jpg",
+    "/ffa/files/FFA6000-angle_a1.jpg"
+   ]
+  },
+  {
+   "name": "FFA-8000",
+   "slug": "ffa-8000",
+   "title": "FFA-8000 DUAL POWER 2 x 4000W",
+   "meta_description": "2 channel 2 ohm class D power amplifier 2 x 4000W 2 ohms",
+   "meta_keywords": "2 channel, 2 ohm, class D, power amplifier, 2 x 4000W, 2 Ohms",
+   "h1": "FFA-8000",
+   "subtitle": "FFA dual power dual mono professional audio amplifiers",
+   "intro_html": "<p>Ideally suited for driving very high output bass and sub bass loud speakers or high power full range systems. Designed to drive sustained, very high output audio into 2 Ohm loads. </p>\n<p>Featuring FFA proprietry Class D PWM amplifiers. These are partnered with FFA high current switch mode PSU technology. Massive bulk storage capacitance per channel ensures continuous high power deliver to the load. The FFA-8000 is dual mono - each channel is totally independent. FFA dual mono power amplifiers is mains supply power efficient and operate cool even in the most demanding environments. Mechanical construction is tour grade with aluminium used throughout the chassis design. This provides a robust and rigid but lightweight housing for the electronic systems.</p>",
+   "intro_links": [],
+   "features_title": "Features at a glance",
+   "features": [
+    "2 x 4000 Watts at 2 Ohms",
+    "FFA Class D PWM amplifiers",
+    "Power supply soft start",
+    "High thermal headroom",
+    "Weight - 12kg",
+    "Dual mono power amplifiers",
+    "Clip limiter",
+    "5 year factory warranty",
+    "Hand constructed and designed in England",
+    "Switch mode power supply",
+    "Power efficient",
+    "2 Ohm drive",
+    "All aluminium construction",
+    "Dual power supply"
+   ],
+   "apps_title": "Suitable Applications",
+   "apps_html": "<p>General purpose bass amplifier used anywhere high quality bass reinforcement is required. </p>\n<p>Suitable Applications: Small low mid or smaller bass cabinets </p>\n<p>2x12”, 2x 15”, 2x18” – 2 Ohm drive</p>",
+   "downloads": [
+    [
+     "FFA Users Manual",
+     "/ffa/files/downloads/FFA_manual_webver.pdf"
+    ],
+    [
+     "IF48X Datasheet",
+     "/ffa/files/downloads/FFA_IF48X_Matrix_DS.pdf"
+    ],
+    [
+     "F48X Datasheet",
+     "/ffa/files/downloads/FFA_F48X_Datasheet_LR.pdf"
+    ]
+   ],
+   "specs": [
+    {
+     "label": "Power Ratings",
+     "value": "FFA - 8000 - 8 Ohms 1250W, 4 Ohms 2400W, 2 Ohms 4000W",
+     "html": "<p>FFA - 8000 - 8 Ohms 1250W, 4 Ohms 2400W, 2 Ohms 4000W</p>\n<br/>"
+    },
+    {
+     "label": "Gain",
+     "value": "32 dB",
+     "html": "32 dB"
+    },
+    {
+     "label": "THD",
+     "value": "Typical 0.05 4 Ohm 1kHz THD+N",
+     "html": "Typical 0.05 4 Ohm 1kHz THD+N"
+    },
+    {
+     "label": "Frequency Response",
+     "value": "20Hz - 20kHz",
+     "html": "20Hz - 20kHz"
+    },
+    {
+     "label": "Controls",
+     "value": "Power on rocker switch each channel. 40 point Potentiometer each channel",
+     "html": "<p>Power on rocker switch each channel. 40 point Potentiometer each channel</p>"
+    },
+    {
+     "label": "Indicators",
+     "value": "Power ‘on’ green LED each channel, Signal present green LED, -3dB drive yellow LED, amplifier clip - red signal LED, amplifier protect due to over temp/clip limiter activated and 3 second mute at power up = red LED",
+     "html": "<p>Power ‘on’ green LED each channel, Signal present green LED, -3dB drive yellow LED, amplifier clip - red signal LED, amplifier protect due to over temp/clip limiter activated and 3 second mute at power up = red LED</p>"
+    },
+    {
+     "label": "Cooling",
+     "value": "Rear to front airflow, high CFM fan",
+     "html": "<p>Rear to front airflow, high CFM fan</p>"
+    },
+    {
+     "label": "Load Protection",
+     "value": "DC on output, side chain TCA clip limiter circuit",
+     "html": "DC on output, side chain TCA clip limiter circuit"
+    },
+    {
+     "label": "Amplifier Protection",
+     "value": "Short circuit, current overload, thermal, reactive load stability",
+     "html": "<p>Short circuit, current overload, thermal, reactive load stability</p>"
+    },
+    {
+     "label": "Audio Inputs",
+     "value": "Neutrik® female XLR with male XLR signal link through per channel",
+     "html": "<p>Neutrik® female XLR with male XLR signal link through per channel</p>"
+    },
+    {
+     "label": "Audio Outputs",
+     "value": "Pair of Neutrik® NL4MP-UC speakON® connectors per channel. Each connector has all output poles live 1+, 1-, 2+, 2-. This allows the use of 4 core loudspeaker cable to minimise conductor losses between amplifier and loudspeaker",
+     "html": "<p>Pair of Neutrik® NL4MP-UC speakON® connectors per channel. Each connector has all output poles live 1+, 1-, 2+, 2-. This allows the use of 4 core loudspeaker cable to minimise conductor losses between amplifier and loudspeaker</p>"
+    },
+    {
+     "label": "Power Supply",
+     "value": "2 x 20A Neutrik® powerCON® required – one each channel",
+     "html": "<p>2 x 20A Neutrik® powerCON® required – one each channel</p>"
+    },
+    {
+     "label": "Power Requirement",
+     "value": "185-230 VAC 50-60Hz, 2x16A max per amplifier 120V (configured at factory)",
+     "html": "<p>185-230 VAC 50-60Hz, 2x16A max per amplifier</p>\n<p>120V (configured at factory)</p>"
+    },
+    {
+     "label": "Power Operational Range",
+     "value": "Rear to front airflow, high CFM fan",
+     "html": "<p>Rear to front airflow, high CFM fan</p>"
+    },
+    {
+     "label": "Dimensions",
+     "value": "2RU 19” rack mount enclosure, H88mm x W483mm x D510mm. Depth includes integral rear rack support ears",
+     "html": "<p>2RU 19” rack mount enclosure, H88mm x W483mm x D510mm. Depth includes integral rear rack support ears</p>"
+    },
+    {
+     "label": "Weight",
+     "value": "12 kg",
+     "html": "12 kg"
+    }
+   ],
+   "extra_html": "",
+   "images": [
+    "/ffa/files/FFA8000-front.jpg",
+    "/ffa/files/FFA8000-back.jpg",
+    "/ffa/files/FFA8000-angle.jpg"
+   ]
+  },
+  {
+   "name": "FFA-10000",
+   "slug": "ffa-10000",
+   "title": "FFA-10000 DUAL POWER 2 x 5000W",
+   "meta_description": "2 channel 2 ohm class D power amplifier 2 x 5000W 2 Ohms",
+   "meta_keywords": "2 channel, 2 ohm, class D, power amplifier, 2 x 5000W, 2 Ohms",
+   "h1": "FFA-10000",
+   "subtitle": "FFA dual power dual mono professional audio amplifiers",
+   "intro_html": "<p>Ideally suited for driving very high output bass and sub bass loud speakers or high power full range systems. Designed to drive sustained, very high output audio into 2 Ohm loads. </p>\n<p>Featuring FFA proprietry Class D PWM amplifiers. These are partnered with FFA high current switch mode PSU technology. Massive bulk storage capacitance per channel ensures continuous high power deliver to the load. The FFA-10000 is dual mono - each channel is totally independent. FFA dual mono power amplifiers are mains supply power efficient and operate cool even in the most demanding environments. Mechanical construction is tour grade with aluminium used throughout the chassis design. This provides a robust and rigid but lightweight housing for the electronic systems.</p>",
+   "intro_links": [],
+   "features_title": "Features at a glance",
+   "features": [
+    "2 x 5000 Watts at 2 Ohms",
+    "FFA Class D PWM amplifiers",
+    "Power supply soft start",
+    "High thermal headroom",
+    "Weight - 12kg",
+    "Dual mono power amplifiers",
+    "Clip limiter",
+    "5 year factory warranty",
+    "Hand constructed and designed in England",
+    "Switch mode power supply",
+    "Power efficient",
+    "2 Ohm drive",
+    "All aluminium construction",
+    "Dual power supply"
+   ],
+   "apps_title": "Suitable Applications",
+   "apps_html": "<p>Very high power output amplifiers ideal for the most demanding bass and sub bass</p>\n<p>reinforcement.</p>\n<p>FFA-10000 Large 2x18” 21” 24” very high power bass systems – 2 ohm drive</p>",
+   "downloads": [
+    [
+     "FFA Users Manual",
+     "/ffa/files/downloads/FFA_manual_webver.pdf"
+    ],
+    [
+     "IF48X Datasheet",
+     "/ffa/files/downloads/FFA_IF48X_Matrix_DS.pdf"
+    ],
+    [
+     "F48X Datasheet",
+     "/ffa/files/downloads/FFA_F48X_Datasheet_LR.pdf"
+    ],
+    [
+     "FFA-10000 Datasheet",
+     "/ffa/files/downloads/ffa10000.pdf"
+    ],
+    [
+     "FFA MATRIX DSP DATASHEET",
+     "/ffa/files/downloads/FFA MATRIX_DSP_web (1).pdf"
+    ]
+   ],
+   "specs": [
+    {
+     "label": "Power Ratings",
+     "value": "FFA - 10000 - 8 Ohms 1500W, 4 Ohms 3000W, 2 Ohms 5000W",
+     "html": "<p>FFA - 10000 - 8 Ohms 1500W, 4 Ohms 3000W, 2 Ohms 5000W</p>\n<br/>"
+    },
+    {
+     "label": "Gain",
+     "value": "32 dB",
+     "html": "32 dB"
+    },
+    {
+     "label": "THD",
+     "value": "Typical 0.05 4 Ohm 1kHz THD+N",
+     "html": "Typical 0.05 4 Ohm 1kHz THD+N"
+    },
+    {
+     "label": "Frequency Response",
+     "value": "20Hz - 20kHz",
+     "html": "20Hz - 20kHz"
+    },
+    {
+     "label": "Controls",
+     "value": "Power on rocker switch each channel. 40 point Potentiometer each channel",
+     "html": "<p>Power on rocker switch each channel. 40 point Potentiometer each channel</p>"
+    },
+    {
+     "label": "Indicators",
+     "value": "Power ‘on’ green LED each channel, Signal present green LED, -3dB drive yellow LED, amplifier clip - red signal LED, amplifier protect due to over temp/clip limiter activated and 3 second mute at power up = red LED",
+     "html": "<p>Power ‘on’ green LED each channel, Signal present green LED, -3dB drive yellow LED, amplifier clip - red signal LED, amplifier protect due to over temp/clip limiter activated and 3 second mute at power up = red LED</p>"
+    },
+    {
+     "label": "Cooling",
+     "value": "Rear to front airflow, high CFM fan",
+     "html": "<p> Rear to front airflow, high CFM fan</p>"
+    },
+    {
+     "label": "Load Protection",
+     "value": "DC on output, side chain TCA clip limiter circuit",
+     "html": "DC on output, side chain TCA clip limiter circuit"
+    },
+    {
+     "label": "Amplifier Protection",
+     "value": "Short circuit, current overload, thermal, reactive load stability",
+     "html": "<p>Short circuit, current overload, thermal, reactive load stability</p>"
+    },
+    {
+     "label": "Audio Inputs",
+     "value": "Neutrik® female XLR with male XLR signal link through per channel",
+     "html": "<p>Neutrik® female XLR with male XLR signal link through per channel</p>"
+    },
+    {
+     "label": "Audio Outputs",
+     "value": "Pair of Neutrik® NL4MP-UC speakON® connectors per channel. Each connector has all output poles live 1+, 1-, 2+, 2-. This allows the use of 4 core loudspeaker cable to minimise conductor losses between amplifier and loudspeaker",
+     "html": "<p>Pair of Neutrik® NL4MP-UC speakON® connectors per channel. Each connector has all output poles live 1+, 1-, 2+, 2-. This allows the use of 4 core loudspeaker cable to minimise conductor losses between amplifier and loudspeaker</p>"
+    },
+    {
+     "label": "Power Supply",
+     "value": "2 x 20A Neutrik® powerCON® required – one each channel",
+     "html": "<p>2 x 20A Neutrik® powerCON® required – one each channel</p>"
+    },
+    {
+     "label": "Power Requirement",
+     "value": "185-230 VAC 50-60Hz, 2x16A max per amplifier 120V (configured at factory)",
+     "html": "<p>185-230 VAC 50-60Hz, 2x16A max per amplifier</p>\n<p>120V (configured at factory)</p>"
+    },
+    {
+     "label": "Power Operational Range",
+     "value": "+-10%",
+     "html": "<p> +-10%</p>"
+    },
+    {
+     "label": "Dimensions",
+     "value": "2RU 19” rack mount enclosure, H88mm x W483mm x D510mm. Depth includes integral rear rack support ears",
+     "html": "<p>2RU 19” rack mount enclosure, H88mm x W483mm x D510mm. Depth includes integral rear rack support ears</p>"
+    },
+    {
+     "label": "Weight",
+     "value": "12 kg",
+     "html": "12 kg"
+    }
+   ],
+   "extra_html": "",
+   "images": [
+    "/ffa/files/FFA10000-front.jpg",
+    "/ffa/files/FFA10000-back.jpg",
+    "/ffa/files/FFA10000-angle.jpg"
+   ]
+  },
+  {
+   "name": "FFA 2004 HD",
+   "slug": "ffa-2004-hd",
+   "title": "FFA-2004HD / 4 x 500W",
+   "meta_description": "FFA-2004HD / 4 x 500W   ",
+   "meta_keywords": "Cinematic sound",
+   "h1": "FFA 2004 HD",
+   "subtitle": "",
+   "intro_html": "<p>The FFA-2004 HD is a high performance four channel power amplifier This amplifier is ideally suited for use with premium cinema sound systems.<br/>FFA’s rugged, high current power supplies respond to the lowest musical notes and audio special effects. The mechanics are built to the same exacting standards as FFA’s professional live sound and night venue products. The FFA-2004 HD features a new silent cooling system so can be installed where equipment noise would normally cause a nuisance..<br/>These class D amplifiers use highly efficient electronic technology to run cool and use less mains supply power. The precision analogue circuits give a very stable sound stage with excellent signal to noise ratio. The sound experience is wholly musical and natural which will enhance the cinematic performance.</p>\n<p>Designed and made in England with a 6 year warranty.</p>",
+   "intro_links": [],
+   "features_title": "Features at a glance",
+   "features": [
+    "4 x 500W ref 4 Ohms",
+    "4 x 250W 8 Ohms",
+    "4 x 1000W ref 2 Ohms"
+   ],
+   "apps_title": "Suitable Applications",
+   "apps_html": "<p>Any sound system that is required to deliver best audio performance <br/>\nLong term power delivery in any environment<br/>\nHome residential cinemas <br/>\nProfessional test screening rooms<br/>\nCommercial cinemas<br/>\nLive theatre sound<br/>\nConference rooms<br/>\nAV systems<br/>\nNight venues<br/>\nCruise ships</p>",
+   "downloads": [
+    [
+     "FFA- 2004/5004/8004HD datasheet",
+     "/ffa/files/downloads/FFA_2004_5004_8004_HDweb.pdf"
+    ],
+    [
+     "IF48X Datasheet",
+     "/ffa/files/downloads/FFA_IF48X_Matrix_DS.pdf"
+    ],
+    [
+     "F48X Datasheet",
+     "/ffa/files/downloads/FFA_F48X_Datasheet_LR.pdf"
+    ],
+    [
+     "DSP Software",
+     "/archives/"
+    ]
+   ],
+   "specs": [
+    {
+     "label": "Power Ratings",
+     "value": "FFA-2004 HD: 4 x 500W ref 4 Ohms, 4 x 250W 8 Ohm 4 x 1000W ref 2 Ohms Note: Channel pairs can be bridged to drive very high power 8 Ohm subwoofers",
+     "html": "<p>FFA-2004 HD:</p>\n<p>4 x 500W ref 4 Ohms, 4 x 250W 8 Ohm 4 x 1000W ref 2 Ohms</p>\n<p><em>Note: Channel pairs can be bridged to drive very high power 8 Ohm subwoofers</em></p>"
+    },
+    {
+     "label": "Gain",
+     "value": "FFA-2004 HD – 20dB",
+     "html": "FFA-2004 HD – 20dB"
+    },
+    {
+     "label": "THD",
+     "value": "THD+N Typical 0.05 4% Ohm 1kHz",
+     "html": "THD+N Typical 0.05 4% Ohm 1kHz"
+    },
+    {
+     "label": "Frequency Response",
+     "value": "20Hz - 20kHz +- 0.5dB",
+     "html": "20Hz - 20kHz +- 0.5dB"
+    },
+    {
+     "label": "Controls",
+     "value": "40 Point Potentiometer per channel, power on switch",
+     "html": "40 Point Potentiometer per channel, power on switch"
+    },
+    {
+     "label": "Indicators",
+     "value": "signal green = -20dB, signal yellow = -3dB, red signal = clip, signal red protect = over current, low AC mains or 3 sec. mute on power up",
+     "html": "signal green = -20dB, signal yellow = -3dB, red signal = clip, signal red protect = over current, low AC mains or 3 sec. mute on power up"
+    },
+    {
+     "label": "Load Protection",
+     "value": "DC on output, precision clip limiter circuit",
+     "html": "DC on output, precision clip limiter circuit"
+    },
+    {
+     "label": "Amplifier Protection",
+     "value": "Short circuit, current overload, thermal shutdown, high frequency stability circuit",
+     "html": "Short circuit, current overload, thermal shutdown, high frequency stability circuit"
+    },
+    {
+     "label": "Audio Signal Inputs",
+     "value": "Balanced Neutrik® Female XLR input connected Pin 1 - GND, Pin 2 - Hot +, Pin 3 - Cold - .",
+     "html": "Balanced Neutrik® Female XLR input connected Pin 1 - GND, Pin 2 - Hot +, Pin 3 - Cold - ."
+    },
+    {
+     "label": "Audio Power Outputs",
+     "value": "Neutrik® speakON each channel. Channels 1 and 3 output speakON utilises 2+ and 2- connection to allow use of 4 core loudspeaker cable for bi amp loudspeaker system. Bridged output",
+     "html": "Neutrik® speakON each channel. Channels 1 and 3 output speakON utilises 2+ and 2- connection to allow use of 4 core loudspeaker cable for bi amp loudspeaker system. Bridged output"
+    },
+    {
+     "label": "Power Requirement",
+     "value": "1 x Neutrik® 20A powerCON connector 1 x 16A 230 VAC Circuit. Power range 185V-230VAC 120V (configured at factory)",
+     "html": "<p>1 x Neutrik® 20A powerCON connector 1 x 16A 230 VAC Circuit. Power range 185V-230VAC</p>\n<p>120V (configured at factory)</p>"
+    },
+    {
+     "label": "System Cooling",
+     "value": "High CFM 80mm fan with proportional signal speed control. Rear to front airflow",
+     "html": "High CFM 80mm fan with proportional signal speed control. Rear to front airflow"
+    },
+    {
+     "label": "Dimensions",
+     "value": "88mm Height x 483mm Width x 510mm Depth. Includes rear rack support. 19\" rack mount enclosure",
+     "html": "88mm Height x 483mm Width x 510mm Depth. Includes rear rack support. 19\" rack mount enclosure"
+    },
+    {
+     "label": "Weight",
+     "value": "10 kg",
+     "html": "10 kg"
+    }
+   ],
+   "extra_html": "",
+   "images": [
+    "/ffa/files/FFA2004_hd.jpg",
+    "\t\n/ffa/files/hd2.jpg",
+    "\t\n/ffa/files/hd3.jpg"
+   ]
+  },
+  {
+   "name": "FFA-5004 HD",
+   "slug": "ffa-5004-hd",
+   "title": "FFA-5004HD / 4 x 1250W",
+   "meta_description": "FFA-5004HD / 4 x 1250W ",
+   "meta_keywords": "Cinematic sound",
+   "h1": "FFA-5004 HD",
+   "subtitle": "",
+   "intro_html": "<p>The FFA-5004 HD is a high performance four channel power amplifier This amplifier is ideally suited for use with premium cinema sound systems.</p>\n<p>FFA’s rugged, high current power supplies respond to the lowest musical notes and audio special effects. The mechanics are built to the same exacting standards as FFA’s professional live sound and night venue products. </p>\n<p>These class D amplifiers use highly efficient electronic technology to run cool and use less mains supply power. The precision analogue circuits give a very stable sound stage with excellent signal to noise ratio. The sound experience is wholly musical and natural which will enhance the cinematic performance.</p>\n<p>Designed and made in England with a 6 year warranty.</p>",
+   "intro_links": [],
+   "features_title": "Features at a glance",
+   "features": [
+    "Any sound system that is required to deliver best audio performance",
+    "Long term power delivery in any environment",
+    "Home residential cinemas",
+    "Professional test screening rooms",
+    "Commercial cinemas",
+    "Live theatre sound",
+    "Conference rooms",
+    "AV systems",
+    "Night venues",
+    "Cruise ships"
+   ],
+   "apps_title": "Suitable Applications",
+   "apps_html": "<p>Long term power delivery in any environment<br/>\nHome residential cinemas <br/>\nProfessional test screening rooms<br/>\nCommercial cinemas<br/>\nLive theatre sound<br/>\nConference rooms<br/>\nAV systems<br/>\nNight venues<br/>\nCruise ships</p>",
+   "downloads": [
+    [
+     "FFA- 2004/5004/8004HD datasheet",
+     "/ffa/files/downloads/FFA_2004_5004_8004_HDweb.pdf"
+    ],
+    [
+     "IF48X Datasheet",
+     "/ffa/files/downloads/FFA_IF48X_Matrix_DS.pdf"
+    ],
+    [
+     "F48X Datasheet",
+     "/ffa/files/downloads/FFA_F48X_Datasheet_LR.pdf"
+    ]
+   ],
+   "specs": [
+    {
+     "label": "Power Ratings",
+     "value": "FFA-5004 HD: 4 x 1250W ref 4 Ohms, 4 x 625W 8 Ohm Note: Channel pairs can be bridged to drive very high power 8 Ohm subwoofers",
+     "html": "<p>FFA-5004 HD:</p>\n<p>4 x 1250W ref 4 Ohms, 4 x 625W 8 Ohm </p>\n<p><em>Note: Channel pairs can be bridged to drive very high power 8 Ohm subwoofers</em></p>"
+    },
+    {
+     "label": "Gain",
+     "value": "FFA-5004 HD – 20dB",
+     "html": "FFA-5004 HD – 20dB"
+    },
+    {
+     "label": "THD",
+     "value": "THD+N Typical 0.05 4% Ohm 1kHz",
+     "html": "THD+N Typical 0.05 4% Ohm 1kHz"
+    },
+    {
+     "label": "Frequency Response",
+     "value": "20Hz - 20kHz +- 0.5dB",
+     "html": "20Hz - 20kHz +- 0.5dB"
+    },
+    {
+     "label": "Controls",
+     "value": "40 Point Potentiometer per channel, power on switch",
+     "html": "40 Point Potentiometer per channel, power on switch"
+    },
+    {
+     "label": "Indicators",
+     "value": "signal green = -20dB, signal yellow = -3dB, red signal = clip, signal red protect = over current, low AC mains or 3 sec. mute on power up",
+     "html": "signal green = -20dB, signal yellow = -3dB, red signal = clip, signal red protect = over current, low AC mains or 3 sec. mute on power up"
+    },
+    {
+     "label": "Load Protection",
+     "value": "DC on output, precision clip limiter circuit",
+     "html": "DC on output, precision clip limiter circuit"
+    },
+    {
+     "label": "Amplifier Protection",
+     "value": "Short circuit, current overload, thermal shutdown, high frequency stability circuit",
+     "html": "Short circuit, current overload, thermal shutdown, high frequency stability circuit"
+    },
+    {
+     "label": "Audio Signal Inputs",
+     "value": "Balanced Neutrik® Female XLR input connected Pin 1 - GND, Pin 2 - Hot +, Pin 3 - Cold - .",
+     "html": "Balanced Neutrik® Female XLR input connected Pin 1 - GND, Pin 2 - Hot +, Pin 3 - Cold - ."
+    },
+    {
+     "label": "Audio Power Outputs",
+     "value": "Neutrik® speakON each channel. Channels 1 and 3 output speakON utilises 2+ and 2- connection to allow use of 4 core loudspeaker cable for bi amp loudspeaker system. Bridged output",
+     "html": "Neutrik® speakON each channel. Channels 1 and 3 output speakON utilises 2+ and 2- connection to allow use of 4 core loudspeaker cable for bi amp loudspeaker system. Bridged output"
+    },
+    {
+     "label": "Power Requirement",
+     "value": "1 x Neutrik® 20A powerCON connector 1 x 16A 230 VAC Circuit. Power range 185V-230VAC 120V (configured at factory)",
+     "html": "<p>1 x Neutrik® 20A powerCON connector 1 x 16A 230 VAC Circuit. Power range 185V-230VAC</p>\n<p>120V (configured at factory)</p>"
+    },
+    {
+     "label": "System Cooling",
+     "value": "High CFM 80mm fan with proportional signal speed control. Rear to front airflow",
+     "html": "High CFM 80mm fan with proportional signal speed control. Rear to front airflow"
+    },
+    {
+     "label": "Dimensions",
+     "value": "88mm Height x 483mm Width x 510mm Depth. Includes rear rack support. 19\" rack mount enclosure",
+     "html": "88mm Height x 483mm Width x 510mm Depth. Includes rear rack support. 19\" rack mount enclosure"
+    },
+    {
+     "label": "Weight",
+     "value": "10 kg",
+     "html": "10 kg"
+    }
+   ],
+   "extra_html": "",
+   "images": [
+    "/ffa/files/8004_hd1ref scale (1).jpg",
+    "/ffa/files/hd2.jpg",
+    "/ffa/files/hd3.jpg"
+   ]
+  },
+  {
+   "name": "FFA-8004 HD",
+   "slug": "ffa-8004-hd",
+   "title": "FFA-8004HD / 4 x 2000W",
+   "meta_description": "FFA-8004HD / 4 x 2000W ",
+   "meta_keywords": "Cinematic sound",
+   "h1": "FFA-8004 HD",
+   "subtitle": "",
+   "intro_html": "<p>The FFA-8004 HD is a high performance four channel power amplifier This amplifier is ideally suited for use with premium cinema sound systems.</p>\n<p><br/>\nFFA’s rugged, high current power supplies respond to the lowest musical notes and audio special effects. The mechanics are built to the same exacting standards as FFA’s professional live sound and night venue products. <br/>These class D amplifiers use highly efficient electronic technology to run cool and use less mains supply power. The precision analogue circuits give a very stable sound stage with excellent signal to noise ratio. The sound experience is wholly musical and natural which will enhance the cinematic performance.</p>\n<p>Designed and made in England with a 6 year warranty.</p>",
+   "intro_links": [],
+   "features_title": "Features at a glance",
+   "features": [
+    "4 x 2000W ref 4 Ohms",
+    "4 x 1000W ref 8 Ohms"
+   ],
+   "apps_title": "Suitable Applications",
+   "apps_html": "<p>Any sound system that is required to deliver best audio performance <br/>\nLong term power delivery in any environment<br/>\nHome residential cinemas <br/>\nProfessional test screening rooms<br/>\nCommercial cinemas<br/>\nLive theatre sound<br/>\nConference rooms<br/>\nAV systems<br/>\nNight venues<br/>\nCruise ships</p>",
+   "downloads": [
+    [
+     "FFA- 2004/5004/8004HD datasheet",
+     "/ffa/files/downloads/FFA_2004_5004_8004_HDweb.pdf"
+    ],
+    [
+     "IF48X Datasheet",
+     "/ffa/files/downloads/FFA_IF48X_Matrix_DS.pdf"
+    ],
+    [
+     "F48X Datasheet",
+     "/ffa/files/downloads/FFA_F48X_Datasheet_LR.pdf"
+    ]
+   ],
+   "specs": [
+    {
+     "label": "Power Ratings",
+     "value": "FFA-8004 HD: 4 x 2000W ref 4 Ohms, 4 x 1000W ref 8 Ohms Note: Channel pairs can be bridged to drive very high power 8 Ohm subwoofers",
+     "html": "<p>FFA-8004 HD:</p>\n<p>4 x 2000W ref 4 Ohms, 4 x 1000W ref 8 Ohms</p>\n<p><em>Note: Channel pairs can be bridged to drive very high power 8 Ohm subwoofers</em></p>"
+    },
+    {
+     "label": "Gain",
+     "value": "FFA-8004 HD – 28dB",
+     "html": "FFA-8004 HD – 28dB"
+    },
+    {
+     "label": "THD",
+     "value": "THD+N Typical 0.05 4% Ohm 1kHz",
+     "html": "THD+N Typical 0.05 4% Ohm 1kHz"
+    },
+    {
+     "label": "Frequency Response",
+     "value": "20Hz - 20kHz +- 0.5dB",
+     "html": "20Hz - 20kHz +- 0.5dB"
+    },
+    {
+     "label": "Controls",
+     "value": "40 Point Potentiometer per channel, power on switch",
+     "html": "40 Point Potentiometer per channel, power on switch"
+    },
+    {
+     "label": "Indicators",
+     "value": "signal green = -20dB, signal yellow = -3dB, red signal = clip, signal red protect = over current, low AC mains or 3 sec. mute on power up",
+     "html": "signal green = -20dB, signal yellow = -3dB, red signal = clip, signal red protect = over current, low AC mains or 3 sec. mute on power up"
+    },
+    {
+     "label": "Load Protection",
+     "value": "DC on output, precision clip limiter circuit",
+     "html": "DC on output, precision clip limiter circuit"
+    },
+    {
+     "label": "Amplifier Protection",
+     "value": "Short circuit, current overload, thermal shutdown, high frequency stability circuit",
+     "html": "Short circuit, current overload, thermal shutdown, high frequency stability circuit"
+    },
+    {
+     "label": "Audio Signal Inputs",
+     "value": "Balanced Neutrik® Female XLR input connected Pin 1 - GND, Pin 2 - Hot +, Pin 3 - Cold - .",
+     "html": "Balanced Neutrik® Female XLR input connected Pin 1 - GND, Pin 2 - Hot +, Pin 3 - Cold - ."
+    },
+    {
+     "label": "Audio Power Outputs",
+     "value": "Neutrik® speakON each channel. Channels 1 and 3 output speakON utilises 2+ and 2- connection to allow use of 4 core loudspeaker cable for bi amp loudspeaker system. Bridged output",
+     "html": "Neutrik® speakON each channel. Channels 1 and 3 output speakON utilises 2+ and 2- connection to allow use of 4 core loudspeaker cable for bi amp loudspeaker system. Bridged output"
+    },
+    {
+     "label": "Power Requirement",
+     "value": "1 x Neutrik® 20A powerCON connector 1 x 16A 230 VAC Circuit. Power range 185V-230VAC 120V (configured at factory)",
+     "html": "<p>1 x Neutrik® 20A powerCON connector 1 x 16A 230 VAC Circuit. Power range 185V-230VAC</p>\n<p>120V (configured at factory)</p>"
+    },
+    {
+     "label": "System Cooling",
+     "value": "High CFM 80mm fan with proportional signal speed control. Rear to front airflow",
+     "html": "High CFM 80mm fan with proportional signal speed control. Rear to front airflow"
+    },
+    {
+     "label": "Dimensions",
+     "value": "88mm Height x 483mm Width x 510mm Depth. Includes rear rack support. 19\" rack mount enclosure",
+     "html": "88mm Height x 483mm Width x 510mm Depth. Includes rear rack support. 19\" rack mount enclosure"
+    },
+    {
+     "label": "Weight",
+     "value": "10 kg",
+     "html": "10 kg"
+    }
+   ],
+   "extra_html": "",
+   "images": [
+    "/ffa/files/8004_hd1ref scale.jpg",
+    "/ffa/files/8004hd2.jpg",
+    "/ffa/files/hd3.jpg"
+   ]
+  },
+  {
+   "name": "FFA-2004 HD G3 DSP",
+   "slug": "ffa-2004-hd-g3-dsp",
+   "title": "FFA-2004 HD G3 DSP DANTE",
+   "meta_description": "FFA-2004 HD G3 DSP â€“ 4 x 500W ref 4 Ohms,   4 x 250W 8 Ohm         4 x 1000W ref 2 Ohms",
+   "meta_keywords": "FFA-2004 HD G3 DSP â€“ 4 x 500W ref 4 Ohms,  4 x 250W 8 Ohm         4 x 1000W ref 2 Ohms",
+   "h1": "FFA-2004 HD G3 DSP",
+   "subtitle": "",
+   "intro_html": "<p>Featuring a new high quality DSP engine with clear and natural sound. The DSP is designed around the latest ESS chip sets and hardware. Audio signals can be fed into the amplifiers either in the analogue domain by balanced XLR or digitally over ethernet by RJ45 connection. <br/>The fully featured 96kHz DSP ensures the best sound. Updated FATWARE software continues to give quick, responsive user interaction and signals can be routed quickly and efficiently.</p>\n<p>FFA HD amplifiers are designed using precison performance high speed and low noise electronic components. The high efficiency Class D PWM amplifier circuits are fully discreet and our high current SMPS will sustain low frequency energy continuously.</p>\n<p>DOWNLOAD DATASHEET FOR FULL SPECIFICATIONS &gt;&gt;&gt;</p>",
+   "intro_links": [],
+   "features_title": "Features at a glance",
+   "features": [
+    "DSP Ethernet controlled power amplifiers",
+    "Latest ESS chip sets and hardware",
+    "Fully featured 96kHz DSP",
+    "Audio Signal by balanced XLR",
+    "Ethernet by RJ45 connection.",
+    "High efficiency Class D PWM",
+    "FATWARE control software for PC, Mac and iPad",
+    "Digital Dante AES67"
+   ],
+   "apps_title": "Suitable Applications",
+   "apps_html": "<p>Café, Restaurants, Bars, Hotels, Cinemas <br/>\nAV, Nightclubs, tour and temporary sound, <br/>\noutdoor music festivals. </p>\n<p>DOWNLOAD DATASHEET FOR FULL DETAILS &gt;&gt;&gt;</p>",
+   "downloads": [
+    [
+     "HD G3 DSP DANTE range Datasheet",
+     "/ffa/files/downloads/G3 DSP HD range Datasheet_web.pdf"
+    ],
+    [
+     "DSP Software",
+     "/archives/"
+    ]
+   ],
+   "specs": [
+    {
+     "label": "Power Ratings",
+     "value": "FFA-2004 HD G3 DSP – 4 x 500W ref 4 Ohms, 4 x 250W 8 Ohm 4 x 1000W ref 2 Ohms Note: Channel pairs can be bridged to drive very high power 8 Ohm subwoofers",
+     "html": "<p>FFA-2004 HD G3 DSP – 4 x 500W ref 4 Ohms, 4 x 250W 8 Ohm 4 x 1000W ref 2 Ohms</p>\n<p>Note: Channel pairs can be bridged to drive very high power 8 Ohm subwoofers<br/>\n </p>"
+    },
+    {
+     "label": "Gain",
+     "value": "32 dB - For all HD G3 DSP models",
+     "html": "32 dB - For all HD G3 DSP models"
+    },
+    {
+     "label": "THD",
+     "value": "THD Typical 0.03 4 Ohm 1kHz THD+N",
+     "html": "THD Typical 0.03 4 Ohm 1kHz THD+N"
+    },
+    {
+     "label": "Frequency Response",
+     "value": "20Hz - 20kHz +- 0.5dB",
+     "html": "20Hz - 20kHz +- 0.5dB"
+    },
+    {
+     "label": "Controls",
+     "value": "40 Point Potentiometer per channel, power on switch",
+     "html": "40 Point Potentiometer per channel, power on switch"
+    },
+    {
+     "label": "Indicators",
+     "value": "signal green = -20dB, signal yellow = -3dB, red signal = clip, signal red protect = over current, low AC mains or 3 sec. mute on power up",
+     "html": "signal green = -20dB, signal yellow = -3dB, red signal = clip, signal red protect = over current, low AC mains or 3 sec. mute on power up"
+    },
+    {
+     "label": "Load Protection",
+     "value": "DC on output, precision clip limiter circuit",
+     "html": "DC on output, precision clip limiter circuit"
+    },
+    {
+     "label": "Amplifier Protection",
+     "value": "Short circuit, current overload, thermal shutdown, high frequency stability circuit",
+     "html": "Short circuit, current overload, thermal shutdown, high frequency stability circuit"
+    },
+    {
+     "label": "Audio Signal Inputs",
+     "value": "Analogue Balanced Neutrik® Female XLR input each channel Pin 1 - GND, Pin 2 - Hot +, Pin 3 - Cold Digital Dante AES67",
+     "html": "Analogue Balanced Neutrik® Female XLR input each channel Pin 1 - GND, Pin 2 - Hot +, Pin 3 - Cold Digital Dante AES67"
+    },
+    {
+     "label": "Audio Signal Outputs",
+     "value": "Neutrik® speakON each channel. Channels 1 and 3 output speakON utilises 2+ and 2- connection to allow use of 4 core loudspeaker cable for bi amp loudspeaker systems. Bridged output possible",
+     "html": "Neutrik® speakON each channel. Channels 1 and 3 output speakON utilises 2+ and 2- connection to allow use of 4 core loudspeaker cable for bi amp loudspeaker systems. Bridged output possible"
+    },
+    {
+     "label": "Power Requirement",
+     "value": "1 x Neutrik® 20A powerCON connector 1 x 16A 230 VAC Circuit. Power range 185V-230VAC 120V (configured at factory)",
+     "html": "<p>1 x Neutrik® 20A powerCON connector 1 x 16A 230 VAC Circuit. Power range 185V-230VAC 120V (configured at factory)</p>"
+    },
+    {
+     "label": "System Cooling",
+     "value": "High CFM 80mm fan with proportional signal speed control. Rear to front airflow",
+     "html": "High CFM 80mm fan with proportional signal speed control. Rear to front airflow"
+    },
+    {
+     "label": "Dimensions",
+     "value": "88mm Height x 483mm Width x 510mm Depth. Includes rear rack support. 19\" rack mount enclosure",
+     "html": "88mm Height x 483mm Width x 510mm Depth. Includes rear rack support. 19\" rack mount enclosure"
+    },
+    {
+     "label": "Weight",
+     "value": "10.5 kg",
+     "html": "10.5 kg"
+    }
+   ],
+   "extra_html": "<p>DSP Software Functions</p>\n<p><br/>\n• Input Delay (per channel): 0 to 1.3s in 10.4uS steps<br/>\n• Input Compressor (per channel): Threshold (-30 to +22 dBu), Attack, Release, Ratio, Soft-Knee<br/>\n• Input Parametric EQ (per channel): 8 bands – parametric, low shelf, high shelf, notch, band-pass<br/>\n• Input Dynamic EQ (per channel): 2 bands – parametric/low shelf/high shelf, boost/cut above /below,<br/>\nthreshold, ratio, attack, release<br/>\n• Input High-Pass Filter (per channel): Up to 24dB/octave ( Butterworth / Bessel / Linkwitz-Riley)<br/>\n• Routing Inputs to Outputs: Full matrix mixer<br/>\n• Output Parametric EQ (per channel): 16 bands – parametric, low shelf, high shelf, notch, band-pass<br/>\n• Output High-Pass and Low-Pass Filter (per channel): Up to 48dB/octave ( Butterworth / Bessel / Linkwitz-Riley)<br/>\n• Output Gain (per channel): -30 to +15dB in 0.1dB steps, mute, phase<br/>\n• Output Delay (per channel): 0 to 1.3s in 10.4uS steps High performance, two-stage PXL limiters<br/>\nensure systems can be safely and reliably played at high level without compromising sound quality<br/>\n• Output Limiter power amplifier (per channel): Threshold (-50 to +14dBu), attack, release, auto attack/release option<br/>\n• Output Limiter AUX XLR output: Threshold (-50 to +22dBu), attack, release, auto attack/release option<br/>\n• Output Delay (per channel): 0 to 1.3s in 10.4uS steps</p>\n<p><br/>\nTechnical specifications</p>\n<p>Analogue Inputs: 4 x XLRF <br/>\nBalanced CMRR: 60dB@ 1kHz <br/>\nMaximum Level: +20dBu <br/>\nInput Impedance: 10k electronically balanced <br/>\nAES Inputs - 2 x 2: Transformer balanced <br/>\nAES Input Sample Rates: 8kHz - 192kHz <br/>\nAES Input s/n Ratio: 139dB <br/>\nInput Impedance: 110 R <br/>\nAnalogue Outputs: 8 XLRM electronically balanced <br/>\nSource Impedance: 60R </p>\n<p><br/>\nAES Outputs: 4 x 2 Transformer Balanced <br/>\nSample Rate: 96kHz <br/>\nSource Impedance: 110 R <br/>\nPerformance &amp; Mechanical <br/>\nFrequency Response: 12Hz - 32kHz ±0.2dB <br/>\nDynamic Range: 119dB 'A'wtd (in-out analogue) <br/>\nTHD+N (+19dB @lkHz): 0.00029% <br/>\nLatency: 0.427mS (in-out analogue, 96kHz) <br/>\nPower: 90-250VAC, 50-60Hz, 20W <br/>\nDims: 44 x 213 x 482mm (1.75 x 8.4 x 19in) <br/>\nWeight: 2.5kg Net; 3.5kg Shipping </p>\n<p><br/>\nAudio I/O: <br/>\n4 Analogue Inputs, 8 Analogue Outputs <br/>\nAES Digital I/O with SRC from 24 to 192kHz </p>\n<p>Input Processing Features: <br/>\nSoft Knee Compressor 8 Parametric EQ’s &amp; 3 DEQ’s <br/>\n24dB/Oct HPF &amp; 28 Band Graphic EQ <br/>\nGain, Polarity, Delay (up to 1.3s) </p>\n<p>Routing Matrix Modes: <br/>\nFull Mix Matrix, Routing Matrix, Preset <br/>\nConfigurations (2x4, 4x2, 1x8, 2x3 +2) </p>\n<p>Output Processing Features: <br/>\n16 Parametric EQs <br/>\nCrossover Filters up to 48dB/Oct <br/>\nFIR Filter capable -<br/>\n1024 Taps/2ch, 512 Taps/4ch, <br/>\n256 Taps/8ch at 96kHz <br/>\nGain, Polarity, Delay (up to 1.3s) <br/>\nPXL Limiters </p>\n<p>Remote control 1Gbps/100Mbps Ethernet, <br/>\nUSB Type C Up to 30 presets may be stored <br/>\nfor offline recall</p>",
+   "images": [
+    "/ffa/files/FFA_G3HD_DSP2004_front.jpg",
+    "/ffa/files/G3_fatware_back-of-amp-comp.jpg",
+    "/ffa/files/FFA_G3HD_DSP2004_front3q.jpg"
+   ]
+  },
+  {
+   "name": "FFA-5004 HD G3 DSP",
+   "slug": "ffa-5004-hd-g3-dsp",
+   "title": "FFA-5004 HD G3 DSP DANTE",
+   "meta_description": "FFA-5004 HD G3 DSP - 4 x 1250W ref 4 Ohms    4 x 625W 8 Ohm ",
+   "meta_keywords": "FFA-5004 HD G3 DSP - 4 x 1250W ref 4 Ohms    4 x 625W 8 Ohm ",
+   "h1": "FFA-5004 HD G3 DSP",
+   "subtitle": "",
+   "intro_html": "<p>Featuring a new high quality DSP engine with clear and natural sound. The DSP is designed around the latest ESS chip sets and hardware. Audio signals can be fed into the amplifiers either in the analogue domain by balanced XLR or digitally over ethernet by RJ45 connection. <br/>The fully featured 96kHz DSP ensures the best sound. Updated FATWARE software continues to give quick, responsive user interaction and signals can be routed quickly and efficiently.</p>\n<p>FFA HD amplifiers are designed using precison performance high speed and low noise electronic components. The high efficiency Class D PWM amplifier circuits are fully discreet and our high current SMPS will sustain low frequency energy continuously.</p>\n<p>SEE DOWNLOAD DATASHEET FOR FULL SPECIFICATIONS &gt;&gt;&gt;</p>",
+   "intro_links": [],
+   "features_title": "Features at a glance",
+   "features": [
+    "DSP Ethernet controlled power amplifiers",
+    "Latest ESS chip sets and hardware",
+    "Fully featured 96kHz DSP",
+    "Audio Signal by balanced XLR",
+    "Ethernet by RJ45 connection.",
+    "High efficiency Class D PWM",
+    "FATWARE control software for PC, Mac and iPad",
+    "Digital Dante AES67"
+   ],
+   "apps_title": "Suitable Applications",
+   "apps_html": "<p>Café, Restaurants, Bars, Hotels, Cinemas <br/>\nAV, Nightclubs, tour and temporary sound, <br/>\noutdoor music festivals. </p>\n<p>SEE DOWNLOAD DATASHEET FOR FULL SPECIFICATIONS &gt;&gt;&gt;</p>",
+   "downloads": [
+    [
+     "HD G3 DSP DANTE range Datasheet",
+     "/ffa/files/downloads/G3 DSP HD range Datasheet_web.pdf"
+    ],
+    [
+     "DSP Software",
+     "/archives/"
+    ]
+   ],
+   "specs": [
+    {
+     "label": "Power Ratings",
+     "value": "FFA-5004 HD G3 DSP - 4 x 1250W ref 4 Ohms 4 x 625W 8 Ohm Note: Channel pairs can be bridged to drive very high power 8 Ohm subwoofers",
+     "html": "<p>FFA-5004 HD G3 DSP - 4 x 1250W ref 4 Ohms 4 x 625W 8 Ohm </p>\n<p>Note: Channel pairs can be bridged to drive very high power 8 Ohm subwoofers<br/>\n </p>"
+    },
+    {
+     "label": "Gain",
+     "value": "32 dB - For all HD G3 DSP models",
+     "html": "32 dB - For all HD G3 DSP models"
+    },
+    {
+     "label": "THD",
+     "value": "THD Typical 0.03 4 Ohm 1kHz THD+N",
+     "html": "THD Typical 0.03 4 Ohm 1kHz THD+N"
+    },
+    {
+     "label": "Frequency Response",
+     "value": "20Hz - 20kHz +- 0.5dB",
+     "html": "20Hz - 20kHz +- 0.5dB"
+    },
+    {
+     "label": "Controls",
+     "value": "40 Point Potentiometer per channel, power on switch",
+     "html": "40 Point Potentiometer per channel, power on switch"
+    },
+    {
+     "label": "Indicators",
+     "value": "signal green = -20dB, signal yellow = -3dB, red signal = clip, signal red protect = over current, low AC mains or 3 sec. mute on power up",
+     "html": "signal green = -20dB, signal yellow = -3dB, red signal = clip, signal red protect = over current, low AC mains or 3 sec. mute on power up"
+    },
+    {
+     "label": "Load Protection",
+     "value": "DC on output, precision clip limiter circuit",
+     "html": "DC on output, precision clip limiter circuit"
+    },
+    {
+     "label": "Amplifier Protection",
+     "value": "Short circuit, current overload, thermal shutdown, high frequency stability circuit",
+     "html": "Short circuit, current overload, thermal shutdown, high frequency stability circuit"
+    },
+    {
+     "label": "Audio Signal Inputs",
+     "value": "Analogue Balanced Neutrik® Female XLR input each channel Pin 1 - GND, Pin 2 - Hot +, Pin 3 - Cold Digital Dante AES67",
+     "html": "Analogue Balanced Neutrik® Female XLR input each channel Pin 1 - GND, Pin 2 - Hot +, Pin 3 - Cold Digital Dante AES67"
+    },
+    {
+     "label": "Audio Signal Outputs",
+     "value": "Neutrik® speakON each channel. Channels 1 and 3 output speakON utilises 2+ and 2- connection to allow use of 4 core loudspeaker cable for bi amp loudspeaker systems. Bridged output possible",
+     "html": "Neutrik® speakON each channel. Channels 1 and 3 output speakON utilises 2+ and 2- connection to allow use of 4 core loudspeaker cable for bi amp loudspeaker systems. Bridged output possible"
+    },
+    {
+     "label": "Power Requirement",
+     "value": "1 x Neutrik® 20A powerCON connector 1 x 16A 230 VAC Circuit. Power range 185V-230VAC 120V (configured at factory)",
+     "html": "<p>1 x Neutrik® 20A powerCON connector 1 x 16A 230 VAC Circuit. Power range 185V-230VAC 120V (configured at factory)</p>"
+    },
+    {
+     "label": "System Cooling",
+     "value": "High CFM 80mm fan with proportional signal speed control. Rear to front airflow",
+     "html": "High CFM 80mm fan with proportional signal speed control. Rear to front airflow"
+    },
+    {
+     "label": "Dimensions",
+     "value": "88mm Height x 483mm Width x 510mm Depth. Includes rear rack support. 19\" rack mount enclosure",
+     "html": "88mm Height x 483mm Width x 510mm Depth. Includes rear rack support. 19\" rack mount enclosure"
+    },
+    {
+     "label": "Weight",
+     "value": "10.5 kg",
+     "html": "10.5 kg"
+    }
+   ],
+   "extra_html": "DSP Software Functions\n• Input Delay (per channel): 0 to 1.3s in 10.4uS steps\n• Input Compressor (per channel): Threshold (-30 to +22 dBu), Attack, Release, Ratio, Soft-Knee\n• Input Parametric EQ (per channel): 8 bands – parametric, low shelf, high shelf, notch, band-pass\n• Input Dynamic EQ (per channel): 2 bands – parametric/low shelf/high shelf, boost/cut above /below,\nthreshold, ratio, attack, release\n• Input High-Pass Filter (per channel): Up to 24dB/octave ( Butterworth / Bessel / Linkwitz-Riley)\n• Routing Inputs to Outputs: Full matrix mixer\n• Output Parametric EQ (per channel): 16 bands – parametric, low shelf, high shelf, notch, band-pass\n• Output High-Pass and Low-Pass Filter (per channel): Up to 48dB/octave ( Butterworth / Bessel / Linkwitz-Riley)\n• Output Gain (per channel): -30 to +15dB in 0.1dB steps, mute, phase\n• Output Delay (per channel): 0 to 1.3s in 10.4uS steps High performance, two-stage PXL limiters\nensure systems can be safely and reliably played at high level without compromising sound quality\n• Output Limiter power amplifier (per channel): Threshold (-50 to +14dBu), attack, release, auto attack/release option\n• Output Limiter AUX XLR output: Threshold (-50 to +22dBu), attack, release, auto attack/release option\n• Output Delay (per channel): 0 to 1.3s in 10.4uS steps\nTechnical specifications\nAnalogue Inputs: 4 x XLRF \nBalanced CMRR: 60dB@ 1kHz \nMaximum Level: +20dBu \nInput Impedance: 10k electronically balanced \nAES Inputs - 2 x 2: Transformer balanced \nAES Input Sample Rates: 8kHz - 192kHz \nAES Input s/n Ratio: 139dB \nInput Impedance: 110 R \nAnalogue Outputs: 8 XLRM electronically balanced \nSource Impedance: 60R \nAES Outputs: 4 x 2 Transformer Balanced \nSample Rate: 96kHz \nSource Impedance: 110 R \nPerformance &amp; Mechanical \nFrequency Response: 12Hz - 32kHz ±0.2dB \nDynamic Range: 119dB 'A'wtd (in-out analogue) \nTHD+N (+19dB @lkHz): 0.00029% \nLatency: 0.427mS (in-out analogue, 96kHz) \nPower: 90-250VAC, 50-60Hz, 20W \nDims: 44 x 213 x 482mm (1.75 x 8.4 x 19in) \nWeight: 2.5kg Net; 3.5kg Shipping \nAudio I/O: \n4 Analogue Inputs, 8 Analogue Outputs \nAES Digital I/O with SRC from 24 to 192kHz \nInput Processing Features: \nSoft Knee Compressor 8 Parametric EQ’s &amp; 3 DEQ’s \n24dB/Oct HPF &amp; 28 Band Graphic EQ \nGain, Polarity, Delay (up to 1.3s) \nRouting Matrix Modes: \nFull Mix Matrix, Routing Matrix, Preset \nConfigurations (2x4, 4x2, 1x8, 2x3 +2) \nOutput Processing Features: \n16 Parametric EQs \nCrossover Filters up to 48dB/Oct \nFIR Filter capable -\n1024 Taps/2ch, 512 Taps/4ch, \n256 Taps/8ch at 96kHz \nGain, Polarity, Delay (up to 1.3s) \nPXL Limiters \nRemote control 1Gbps/100Mbps Ethernet, \nUSB Type C Up to 30 presets may be stored \nfor offline recall",
+   "images": [
+    "/ffa/files/FFA_G3HD_DSP5004_front.jpg",
+    "/ffa/files/G3_fatware_back-of-amp-comp.jpg",
+    "/ffa/files/FFA_G3HD_DSP5004_front_3q.jpg"
+   ]
+  },
+  {
+   "name": "FFA-8004 HD G3 DSP",
+   "slug": "ffa-8004-hd-g3-dsp",
+   "title": "FFA-8004 HD G3 DSP DANTE",
+   "meta_description": "FFA-8004 HD G3 DSP â€“ 4 x 2000W ref 4 Ohms,   4 x 1000W ref 8 Ohms",
+   "meta_keywords": "FFA-8004 HD G3 DSP â€“ 4 x 2000W ref 4 Ohms,   4 x 1000W ref 8 Ohms",
+   "h1": "FFA-8004 HD G3 DSP",
+   "subtitle": "",
+   "intro_html": "<p>Featuring a new high quality DSP engine with clear and natural sound. The DSP is designed around the latest ESS chip sets and hardware. Audio signals can be fed into the amplifiers either in the analogue domain by balanced XLR or digitally over ethernet by RJ45 connection. <br/>The fully featured 96kHz DSP ensures the best sound. Updated FATWARE software continues to give quick, responsive user interaction and signals can be routed quickly and efficiently.</p>\n<p>FFA HD amplifiers are designed using precison performance high speed and low noise electronic components. The high efficiency Class D PWM amplifier circuits are fully discreet and our high current SMPS will sustain low frequency energy continuously.</p>\n<p>SEE DOWNLOAD DATASHEET FOR FULL SPECIFICATIONS &gt;&gt;&gt;</p>",
+   "intro_links": [],
+   "features_title": "Features at a glance",
+   "features": [
+    "DSP Ethernet controlled power amplifiers",
+    "Latest ESS chip sets and hardware",
+    "Fully featured 96kHz DSP",
+    "Audio Signal by balanced XLR",
+    "Ethernet by RJ45 connection.",
+    "High efficiency Class D PWM",
+    "FATWARE control software for PC, Mac and iPad",
+    "Digital Dante AES67"
+   ],
+   "apps_title": "Suitable Applications",
+   "apps_html": "<p>Café, Restaurants, Bars, Hotels, Cinemas <br/>\nAV, Nightclubs, tour and temporary sound, <br/>\noutdoor music festivals. </p>\n<p>SEE DOWNLOAD DATASHEET FOR FULL SPECIFICATIONS &gt;&gt;&gt;</p>",
+   "downloads": [
+    [
+     "HD G3 DSP DANTE range Datasheet",
+     "/ffa/files/downloads/G3 DSP HD range Datasheet_web.pdf"
+    ],
+    [
+     "DSP Software",
+     "/archives/"
+    ]
+   ],
+   "specs": [
+    {
+     "label": "Power Ratings",
+     "value": "FFA-8004 HD G3 DSP – 4 x 2000W ref 4 Ohms, 4 x 1000W ref 8 Ohms Note: Channel pairs can be bridged to drive very high power 8 Ohm subwoofers",
+     "html": "<p>FFA-8004 HD G3 DSP – 4 x 2000W ref 4 Ohms, </p>\n<p>4 x 1000W ref 8 Ohms</p>\n<p>Note: Channel pairs can be bridged to drive very high power 8 Ohm subwoofers<br/>\n </p>"
+    },
+    {
+     "label": "Gain",
+     "value": "32 dB - For all HD G3 DSP models",
+     "html": "32 dB - For all HD G3 DSP models"
+    },
+    {
+     "label": "THD",
+     "value": "THD Typical 0.03 4 Ohm 1kHz THD+N",
+     "html": "THD Typical 0.03 4 Ohm 1kHz THD+N"
+    },
+    {
+     "label": "Frequency Response",
+     "value": "20Hz - 20kHz +- 0.5dB",
+     "html": "20Hz - 20kHz +- 0.5dB"
+    },
+    {
+     "label": "Controls",
+     "value": "40 Point Potentiometer per channel, power on switch",
+     "html": "40 Point Potentiometer per channel, power on switch"
+    },
+    {
+     "label": "Indicators",
+     "value": "signal green = -20dB, signal yellow = -3dB, red signal = clip, signal red protect = over current, low AC mains or 3 sec. mute on power up",
+     "html": "signal green = -20dB, signal yellow = -3dB, red signal = clip, signal red protect = over current, low AC mains or 3 sec. mute on power up"
+    },
+    {
+     "label": "Load Protection",
+     "value": "DC on output, precision clip limiter circuit",
+     "html": "DC on output, precision clip limiter circuit"
+    },
+    {
+     "label": "Amplifier Protection",
+     "value": "Short circuit, current overload, thermal shutdown, high frequency stability circuit",
+     "html": "Short circuit, current overload, thermal shutdown, high frequency stability circuit"
+    },
+    {
+     "label": "Audio Signal Inputs",
+     "value": "Analogue Balanced Neutrik® Female XLR input each channel Pin 1 - GND, Pin 2 - Hot +, Pin 3 - Cold Digital Dante AES67",
+     "html": "Analogue Balanced Neutrik® Female XLR input each channel Pin 1 - GND, Pin 2 - Hot +, Pin 3 - Cold Digital Dante AES67"
+    },
+    {
+     "label": "Audio Signal Outputs",
+     "value": "Neutrik® speakON each channel. Channels 1 and 3 output speakON utilises 2+ and 2- connection to allow use of 4 core loudspeaker cable for bi amp loudspeaker systems. Bridged output possible",
+     "html": "Neutrik® speakON each channel. Channels 1 and 3 output speakON utilises 2+ and 2- connection to allow use of 4 core loudspeaker cable for bi amp loudspeaker systems. Bridged output possible"
+    },
+    {
+     "label": "Power Requirement",
+     "value": "1 x Neutrik® 20A powerCON connector 1 x 16A 230 VAC Circuit. Power range 185V-230VAC 120V (configured at factory)",
+     "html": "<p>1 x Neutrik® 20A powerCON connector 1 x 16A 230 VAC Circuit. Power range 185V-230VAC 120V (configured at factory)</p>"
+    },
+    {
+     "label": "System Cooling",
+     "value": "High CFM 80mm fan with proportional signal speed control. Rear to front airflow",
+     "html": "High CFM 80mm fan with proportional signal speed control. Rear to front airflow"
+    },
+    {
+     "label": "Dimensions",
+     "value": "88mm Height x 483mm Width x 510mm Depth. Includes rear rack support. 19\" rack mount enclosure",
+     "html": "88mm Height x 483mm Width x 510mm Depth. Includes rear rack support. 19\" rack mount enclosure"
+    },
+    {
+     "label": "Weight",
+     "value": "10.5 kg",
+     "html": "10.5 kg"
+    }
+   ],
+   "extra_html": "DSP Software Functions\n• Input Delay (per channel): 0 to 1.3s in 10.4uS steps\n• Input Compressor (per channel): Threshold (-30 to +22 dBu), Attack, Release, Ratio, Soft-Knee\n• Input Parametric EQ (per channel): 8 bands – parametric, low shelf, high shelf, notch, band-pass\n• Input Dynamic EQ (per channel): 2 bands – parametric/low shelf/high shelf, boost/cut above /below,\nthreshold, ratio, attack, release\n• Input High-Pass Filter (per channel): Up to 24dB/octave ( Butterworth / Bessel / Linkwitz-Riley)\n• Routing Inputs to Outputs: Full matrix mixer\n• Output Parametric EQ (per channel): 16 bands – parametric, low shelf, high shelf, notch, band-pass\n• Output High-Pass and Low-Pass Filter (per channel): Up to 48dB/octave ( Butterworth / Bessel / Linkwitz-Riley)\n• Output Gain (per channel): -30 to +15dB in 0.1dB steps, mute, phase\n• Output Delay (per channel): 0 to 1.3s in 10.4uS steps High performance, two-stage PXL limiters\nensure systems can be safely and reliably played at high level without compromising sound quality\n• Output Limiter power amplifier (per channel): Threshold (-50 to +14dBu), attack, release, auto attack/release option\n• Output Limiter AUX XLR output: Threshold (-50 to +22dBu), attack, release, auto attack/release option\n• Output Delay (per channel): 0 to 1.3s in 10.4uS steps\nTechnical specifications\nAnalogue Inputs: 4 x XLRF \nBalanced CMRR: 60dB@ 1kHz \nMaximum Level: +20dBu \nInput Impedance: 10k electronically balanced \nAES Inputs - 2 x 2: Transformer balanced \nAES Input Sample Rates: 8kHz - 192kHz \nAES Input s/n Ratio: 139dB \nInput Impedance: 110 R \nAnalogue Outputs: 8 XLRM electronically balanced \nSource Impedance: 60R \nAES Outputs: 4 x 2 Transformer Balanced \nSample Rate: 96kHz \nSource Impedance: 110 R \nPerformance &amp; Mechanical \nFrequency Response: 12Hz - 32kHz ±0.2dB \nDynamic Range: 119dB 'A'wtd (in-out analogue) \nTHD+N (+19dB @lkHz): 0.00029% \nLatency: 0.427mS (in-out analogue, 96kHz) \nPower: 90-250VAC, 50-60Hz, 20W \nDims: 44 x 213 x 482mm (1.75 x 8.4 x 19in) \nWeight: 2.5kg Net; 3.5kg Shipping \nAudio I/O: \n4 Analogue Inputs, 8 Analogue Outputs \nAES Digital I/O with SRC from 24 to 192kHz \nInput Processing Features: \nSoft Knee Compressor 8 Parametric EQ’s &amp; 3 DEQ’s \n24dB/Oct HPF &amp; 28 Band Graphic EQ \nGain, Polarity, Delay (up to 1.3s) \nRouting Matrix Modes: \nFull Mix Matrix, Routing Matrix, Preset \nConfigurations (2x4, 4x2, 1x8, 2x3 +2) \nOutput Processing Features: \n16 Parametric EQs \nCrossover Filters up to 48dB/Oct \nFIR Filter capable -\n1024 Taps/2ch, 512 Taps/4ch, \n256 Taps/8ch at 96kHz \nGain, Polarity, Delay (up to 1.3s) \nPXL Limiters \nRemote control 1Gbps/100Mbps Ethernet, \nUSB Type C Up to 30 presets may be stored \nfor offline recall",
+   "images": [
+    "/ffa/files/FFA_G3HD_DSP8004_front.jpg",
+    "/ffa/files/G3_fatware_back-of-amp-comp.jpg",
+    "/ffa/files/FFA_G3HD_DSP8004_front3q.jpg"
+   ]
+  },
+  {
+   "name": "IF48X",
+   "slug": "if48x",
+   "title": "IF48X Matrix DSP",
+   "meta_description": "Next step in technology",
+   "meta_keywords": "16 bands of parametric EQ and up to 1.3 seconds of delay",
+   "h1": "IF48X",
+   "subtitle": "",
+   "intro_html": "<p>Next step in technology</p>\n<p>Now in its third generation, the F48X enhances both audio performance and remote control flexibility, meaning your system sounds better and is easier to control.</p>\n<p>With inputs and outputs switchable in channel pairs between analogue or AES/EBU the F48X gives you the flexibility you need to integrate into your system. Compressors are available on every input as well as a high pass filter, 8 bands of parametric EQ, a 28 band graphic EQ, 3 bands of dynamic EQ and up to 1.3 seconds of delay. Routing to outputs can be configured to either mix-matrix mode, free-routing or several pre-configured routing options. </p>\n<p>Flexible channel Linking enables quick and easy configuration of common crossover setups or customised configurations as required. Every output channel has high and Low pass filters, 16 bands of parametric EQ and up to 1.3 seconds of delay. FIR filtering is also supported. Our Predictive excursion Limiter (PXL) algorithm, on every output, is designed to offer the best driver protection with the lowest distortion</p>\n<p>Our Fatware Ethernet based control software for PC, Mac and iPad gives you the ability to not only control all the devices on a network but also to store preset memories and configure systems offline. A new USB-C front panel connection with Ethernet bridging means you can plug into any device and control the entire network. Additionally, a new Ethernet dual port switch in every unit means <br/>\nflexible connection options -either quick daisy chaining of devices or traditional star routing back to a dedicated external router/switch. </p>",
+   "intro_links": [],
+   "features_title": "Features at a glance",
+   "features": [
+    "16 bands of parametric EQ and up to 1.3 seconds of delay",
+    "Remote control software with USB and Ethernet access.",
+    "Full control of all DSP, routing and configuration of multiple F48X units",
+    "Ability to design systems offline and store/Load presets and structure preset Libraries.",
+    "PC, Mac and iPad compatible",
+    "enhanced audio performance",
+    "latest ESS AD/DA converter chipsets",
+    "impressive dynamic range and reducing THD+N figures"
+   ],
+   "apps_title": "Suitable Applications",
+   "apps_html": "<p>Ideally suited to installation applications</p>",
+   "downloads": [
+    [
+     "IF48X Datasheet",
+     "/ffa/files/downloads/FFA_IF48X_Matrix_DS.pdf"
+    ]
+   ],
+   "specs": [],
+   "extra_html": "<strong>DSP Software Functions</strong>\n• Input Delay (per channel): 0 to 1.3s in 10.4uS steps\n• Input Compressor (per channel): Threshold (-30 to +22 dBu), Attack, Release, Ratio, Soft-Knee\n• Input Parametric EQ (per channel): 8 bands – parametric, low shelf, high shelf, notch, band-pass\n• Input Dynamic EQ (per channel): 2 bands – parametric/low shelf/high shelf, boost/cut above /below,\nthreshold, ratio, attack, release\n• Input High-Pass Filter (per channel): Up to 24dB/octave ( Butterworth / Bessel / Linkwitz-Riley)\n• Routing Inputs to Outputs: Full matrix mixer\n• Output Parametric EQ (per channel): 16 bands – parametric, low shelf, high shelf, notch, band-pass\n• Output High-Pass and Low-Pass Filter (per channel): Up to 48dB/octave ( Butterworth / Bessel / Linkwitz-Riley)\n• Output Gain (per channel): -30 to +15dB in 0.1dB steps, mute, phase\n• Output Delay (per channel): 0 to 1.3s in 10.4uS steps High performance, two-stage PXL limiters\nensure systems can be safely and reliably played at high level without compromising sound quality\n• Output Limiter power amplifier (per channel): Threshold (-50 to +14dBu), attack, release, auto attack/release option\n• Output Limiter AUX XLR output: Threshold (-50 to +22dBu), attack, release, auto attack/release option\n• Output Delay (per channel): 0 to 1.3s in 10.4uS steps\n<strong>Technical specifications</strong>\nAnalogue Inputs: 4 x XLRF \nBalanced CMRR: 60dB@ 1kHz \nMaximum Level: +20dBu \nInput Impedance: 10k electronically balanced \nAES Inputs - 2 x 2: Transformer balanced \nAES Input Sample Rates: 8kHz - 192kHz \nAES Input s/n Ratio: 139dB \nInput Impedance: 110 R \nAnalogue Outputs: 8 XLRM electronically balanced \nSource Impedance: 60R \nAES Outputs: 4 x 2 Transformer Balanced \nSample Rate: 96kHz \nSource Impedance: 110 R \nPerformance &amp; Mechanical \nFrequency Response: 12Hz - 32kHz ±0.2dB \nDynamic Range: 119dB 'A'wtd (in-out analogue) \nTHD+N (+19dB @lkHz): 0.00029% \nLatency: 0.427mS (in-out analogue, 96kHz) \nPower: 90-250VAC, 50-60Hz, 20W \nDims: 44 x 213 x 482mm (1.75 x 8.4 x 19in) \nWeight: 2.5kg Net; 3.5kg Shipping \nAudio I/O: \n4 Analogue Inputs, 8 Analogue Outputs \nAES Digital I/O with SRC from 24 to 192kHz \nInput Processing Features: \nSoft Knee Compressor 8 Parametric EQ’s &amp; 3 DEQ’s \n24dB/Oct HPF &amp; 28 Band Graphic EQ \nGain, Polarity, Delay (up to 1.3s) \nRouting Matrix Modes: \nFull Mix Matrix, Routing Matrix, Preset \nConfigurations (2x4, 4x2, 1x8, 2x3 +2) \nOutput Processing Features: \n16 Parametric EQs \nCrossover Filters up to 48dB/Oct \nFIR Filter capable -\n1024 Taps/2ch, 512 Taps/4ch, \n256 Taps/8ch at 96kHz \nGain, Polarity, Delay (up to 1.3s) \nPXL Limiters \nRemote control 1Gbps/100Mbps Ethernet, \nUSB Type C Up to 30 presets may be stored \nfor offline recall",
+   "images": [
+    "/ffa/files/FFA_IF48X_matrix_frt.jpg",
+    "/ffa/files/FFA_IF48X-Matrix_Back.jpg",
+    "/ffa/files/FFA_HD8004_IF48X_-matrix_front3q.jpg"
+   ]
+  },
+  {
+   "name": "F48X",
+   "slug": "f48x",
+   "title": "F48X Matrix DSP",
+   "meta_description": "Next step in technology",
+   "meta_keywords": "16 bands of parametric EQ and up to 1.3 seconds of delay",
+   "h1": "F48X",
+   "subtitle": "",
+   "intro_html": "<p>Next step in technology</p>\n<p>Now in its third generation, the F48X enhances both audio performance and remote control flexibility, meaning your system sounds better and is easier to control.</p>\n<p>With inputs and outputs switchable in channel pairs between analogue or AES/EBU the F48X gives you the flexibility you need to integrate into your system. Compressors are available on every input as well as a high pass filter, 8 bands of parametric EQ, a 28 band graphic EQ, 3 bands of dynamic EQ and up to 1.3 seconds of delay. Routing to outputs can be configured to either mix-matrix mode, free-routing or several pre-configured routing options. </p>\n<p>Flexible channel Linking enables quick and easy configuration of common crossover setups or customised configurations as required. Every output channel has high and Low pass filters, 16 bands of parametric EQ and up to 1.3 seconds of delay. FIR filtering is also supported. Our Predictive excursion Limiter (PXL) algorithm, on every output, is designed to offer the best driver protection with the lowest distortion</p>\n<p>Our Fatware Ethernet based control software for PC, Mac and iPad gives you the ability to not only control all the devices on a network but also to store preset memories and configure systems offline. A new USB-C front panel connection with Ethernet bridging means you can plug into any device and control the entire network. Additionally, a new Ethernet dual port switch in every unit means <br/>\nflexible connection options -either quick daisy chaining of devices or traditional star routing back to a dedicated external router/switch. </p>",
+   "intro_links": [],
+   "features_title": "Features at a glance",
+   "features": [
+    "16 bands of parametric EQ and up to 1.3 seconds of delay",
+    "Remote control software with USB and Ethernet access.",
+    "Full control of all DSP, routing and configuration of multiple F48X units",
+    "Ability to design systems offline and store/Load presets and structure preset Libraries.",
+    "PC, Mac and iPad compatible",
+    "enhanced audio performance",
+    "latest ESS AD/DA converter chipsets",
+    "impressive dynamic range and reducing THD+N figures"
+   ],
+   "apps_title": "",
+   "apps_html": "",
+   "downloads": [
+    [
+     "F48X Datasheet",
+     "/ffa/files/downloads/FFA_F48X_Datasheet_LR.pdf"
+    ]
+   ],
+   "specs": [],
+   "extra_html": "<strong>DSP Software Functions</strong>\n• Input Delay (per channel): 0 to 1.3s in 10.4uS steps\n• Input Compressor (per channel): Threshold (-30 to +22 dBu), Attack, Release, Ratio, Soft-Knee\n• Input Parametric EQ (per channel): 8 bands – parametric, low shelf, high shelf, notch, band-pass\n• Input Dynamic EQ (per channel): 2 bands – parametric/low shelf/high shelf, boost/cut above /below,\nthreshold, ratio, attack, release\n• Input High-Pass Filter (per channel): Up to 24dB/octave ( Butterworth / Bessel / Linkwitz-Riley)\n• Routing Inputs to Outputs: Full matrix mixer\n• Output Parametric EQ (per channel): 16 bands – parametric, low shelf, high shelf, notch, band-pass\n• Output High-Pass and Low-Pass Filter (per channel): Up to 48dB/octave ( Butterworth / Bessel / Linkwitz-Riley)\n• Output Gain (per channel): -30 to +15dB in 0.1dB steps, mute, phase\n• Output Delay (per channel): 0 to 1.3s in 10.4uS steps High performance, two-stage PXL limiters\nensure systems can be safely and reliably played at high level without compromising sound quality\n• Output Limiter power amplifier (per channel): Threshold (-50 to +14dBu), attack, release, auto attack/release option\n• Output Limiter AUX XLR output: Threshold (-50 to +22dBu), attack, release, auto attack/release option\n• Output Delay (per channel): 0 to 1.3s in 10.4uS steps\n<strong>Technical specifications</strong>\nAnalogue Inputs: 4 x XLRF \nBalanced CMRR: 60dB@ 1kHz \nMaximum Level: +20dBu \nInput Impedance: 10k electronically balanced \nAES Inputs - 2 x 2: Transformer balanced \nAES Input Sample Rates: 8kHz - 192kHz \nAES Input s/n Ratio: 139dB \nInput Impedance: 110 R \nAnalogue Outputs: 8 XLRM electronically balanced \nSource Impedance: 60R \nAES Outputs: 4 x 2 Transformer Balanced \nSample Rate: 96kHz \nSource Impedance: 110 R \nPerformance &amp; Mechanical \nFrequency Response: 12Hz - 32kHz ±0.2dB \nDynamic Range: 119dB 'A'wtd (in-out analogue) \nTHD+N (+19dB @lkHz): 0.00029% \nLatency: 0.427mS (in-out analogue, 96kHz) \nPower: 90-250VAC, 50-60Hz, 20W \nDims: 44 x 213 x 482mm (1.75 x 8.4 x 19in) \nWeight: 2.5kg Net; 3.5kg Shipping \nAudio I/O: \n4 Analogue Inputs, 8 Analogue Outputs \nAES Digital I/O with SRC from 24 to 192kHz \nInput Processing Features: \nSoft Knee Compressor 8 Parametric EQ’s &amp; 3 DEQ’s \n24dB/Oct HPF &amp; 28 Band Graphic EQ \nGain, Polarity, Delay (up to 1.3s) \nRouting Matrix Modes: \nFull Mix Matrix, Routing Matrix, Preset \nConfigurations (2x4, 4x2, 1x8, 2x3 +2) \nOutput Processing Features: \n16 Parametric EQs \nCrossover Filters up to 48dB/Oct \nFIR Filter capable -\n1024 Taps/2ch, 512 Taps/4ch, \n256 Taps/8ch at 96kHz \nGain, Polarity, Delay (up to 1.3s) \nPXL Limiters \nRemote control 1Gbps/100Mbps Ethernet, \nUSB Type C Up to 30 presets may be stored \nfor offline recall",
+   "images": [
+    "/ffa/files/FFA_F48X_matrix_frt.jpg",
+    "/ffa/files/FFA_IF48X-Matrix_Back.jpg",
+    "/ffa/files/FFA_HD8004_F48X_-matrix_front_3q.jpg"
+   ]
+  }
+ ],
+ "distributors": [
+  {
+   "region": "United Kingdom",
+   "dealers": [
+    {
+     "name": "F1 Sound Company",
+     "address": "Unit 47a, Joseph Wilson Industrial Estate Whitstable Kent\nCT5 3PS Contact Matthew Bate",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "+44 (0)1227 770 889",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "info@f1soundcoltd.com",
+       "href": "mailto:info@f1soundcoltd.com"
+      },
+      {
+       "kind": "web",
+       "text": "http://www.f1soundcoltd.com",
+       "href": "http://www.f1soundcoltd.com"
+      }
+     ]
+    },
+    {
+     "name": "LIGWA Ltd",
+     "address": "Enterprise House, 40 Jasmine Grove, Penge London SE20 8JW",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "+44 (0)7984 937 109 Tel/Fax: +44 (0)208 402 7129",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "info@ligwa.co.uk",
+       "href": "mailto:info@ligwa.co.uk"
+      },
+      {
+       "kind": "web",
+       "text": "www.ligwa.co.uk",
+       "href": "http://www.ligwa.co.uk"
+      }
+     ]
+    },
+    {
+     "name": "Project Audio Ltd - London",
+     "address": "Crystal Palace, london",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "0207 733 7170",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "Jason@projectaudio.co.uk",
+       "href": "mailto:Jason@projectaudio.co.uk"
+      },
+      {
+       "kind": "web",
+       "text": "http://www.projectaudio.co.uk",
+       "href": "http://www.projectaudio.co.uk"
+      }
+     ]
+    },
+    {
+     "name": "Studiocare Professional Audio Ltd",
+     "address": "Unit 2, 56 Evans Road, Venture Point Business Park,\nLiverpool L24 9PB\nContact: Rick Whalley | Technical Sales Manager",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "+44 (0)151 236 7800 fax: +44 (0)151 284 0300",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "rick@studiocare.com",
+       "href": "mailto:rick@studiocare.com"
+      },
+      {
+       "kind": "web",
+       "text": "www.studiocare.com/",
+       "href": "http://www.studiocare.com/"
+      }
+     ]
+    },
+    {
+     "name": "Scotland: Steedsy . Com . Ltd",
+     "address": "Unit 22/2A Orbit House, Mill Rd Indust Est, Linlithgow Bridge, Scotland, UK, EH49 7SF\nContact: David 'Steedsy' Stevenson",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "07789 441 420 or 01506 844 844",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "steedsy@steedsy.com",
+       "href": "mailto:steedsy@steedsy.com"
+      },
+      {
+       "kind": "web",
+       "text": "www.steedsy.com",
+       "href": "http://www.steedsy.com"
+      }
+     ]
+    },
+    {
+     "name": "Sound Services Ltd - London",
+     "address": "Unit 11, Gemini Business Estate, Landmann Way, London SE14 5RL",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "0207 064 9272 Mobile:07961 998 333",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "curt@sound-services.co.uk",
+       "href": "mailto:curt@sound-services.co.uk"
+      },
+      {
+       "kind": "web",
+       "text": "http://www.sound-services.co.uk",
+       "href": "http://www.sound-services.co.uk"
+      },
+      {
+       "kind": "web",
+       "text": "http://www.facebook.com/soundservices",
+       "href": "http://www.facebook.com/soundservices"
+      }
+     ]
+    },
+    {
+     "name": "White Light Ltd",
+     "address": "White Light Ltd\n20 Merton Industrial Park\nJubilee Way, London\nSW19 3WL\nContact: Lee Dennison",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "(0)20 8254 4800 Fax +44 (0)20 8254 4801",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "Lee.Dennison@WhiteLight.Ltd.uk",
+       "href": "mailto:Lee.Dennison@WhiteLight.Ltd.uk"
+      },
+      {
+       "kind": "web",
+       "text": "www.WhiteLight.Ltd.uk",
+       "href": "http://www.WhiteLight.Ltd.uk"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Europe",
+   "dealers": [
+    {
+     "name": "Belguim / Luxembourg / Netherland: More AV",
+     "address": "Radonstraat 32 2718 TA Zoetermeer The Netherlands",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "+31(0)70 820 99 48",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "info@more-av.nl",
+       "href": "mailto:info@more-av.nl"
+      },
+      {
+       "kind": "web",
+       "text": "www.more-av.nl",
+       "href": "http://www.more-av.nl"
+      }
+     ]
+    },
+    {
+     "name": "CZECH REPUBLIC: Vice Audio",
+     "address": "Cross Club, 3rd Floor Plynarni 23 Prague 7, Czech Republic, Sales: Kevin Dobson",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "+420 775 669 507 Sales: Kevin Dobson +420 773 109 990",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "viceaudio@gmail.com",
+       "href": "mailto:viceaudio@gmail.com"
+      },
+      {
+       "kind": "web",
+       "text": "www.viceaudio.com",
+       "href": "http://www.viceaudio.com"
+      }
+     ]
+    },
+    {
+     "name": "FRANCE: SARL Solution One Audio",
+     "address": "SARL Solution One Audio\nDistribution FranÃ§aise\n501 Cami d’Antonegre\n34560 Montbazin\nContact: Chris Hawkes",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "0467 55 84 85",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "mail@s1-audio.com",
+       "href": "mailto:mail@s1-audio.com"
+      },
+      {
+       "kind": "web",
+       "text": "http://fullfataudio.fr",
+       "href": "http://fullfataudio.fr"
+      }
+     ]
+    },
+    {
+     "name": "GREECE: AUDIOTECH",
+     "address": "AUDIOTECH Audio & Lighting\nTrikalon 32 Str, Agios Dimitrios\n17342, Athens, Greece\nContact: Dimitrios Pavlakis",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "+ 30 210 9960699 +30 6938500313",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "info@audio-tech.gr",
+       "href": "mailto:info@audio-tech.gr"
+      },
+      {
+       "kind": "web",
+       "text": "www.audio-tech.gr",
+       "href": "http://www.audio-tech.gr"
+      }
+     ]
+    },
+    {
+     "name": "GERMANY: FM Rental",
+     "address": "Rental - Sales - Service\nAlte Dorfstr. 5 29588 Oetzen Germany\nContact: Malte Hombergen (Co -Founder)",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "Mobile +49 (0) 1789277830 Phone +49 (0) 5805 9649641",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "malte@fm-rental.de",
+       "href": "mailto:malte@fm-rental.de"
+      },
+      {
+       "kind": "web",
+       "text": "www.fm-rental.de",
+       "href": "http://www.fm-rental.de"
+      }
+     ]
+    },
+    {
+     "name": "ITALY: RDAPRO di Catalina Purcaru",
+     "address": "Via Giusti 2/B - 62012 CIVITANOVA MARCHE (MC) - ITALY",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "Tel. +39.0733.816576",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "commerciale@rdapro.net",
+       "href": "mailto:commerciale@rdapro.net"
+      },
+      {
+       "kind": "web",
+       "text": "www.rdapro.it/",
+       "href": "http://www.rdapro.it/"
+      }
+     ]
+    },
+    {
+     "name": "ITALY: 99KW Service snc",
+     "address": "Contact: JONATA RENZETTI\n99KW Service snc\n@ RANCH MONCALIERI,\ncorso Savona 132, 10024 MONCALIERI",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "+39 347 800 37 47",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "99kwservice@gmail.com",
+       "href": "mailto:99kwservice@gmail.com"
+      },
+      {
+       "kind": "web",
+       "text": "www.facebook.com/99KW-Service-105066464911245/",
+       "href": "http://www.facebook.com/99KW-Service-105066464911245/"
+      }
+     ]
+    },
+    {
+     "name": "NORWAY: Avon",
+     "address": "Avon - Haslevollen 3 0579 Oslo Norway\nContact: Edgar Andraa Lien",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "+47 997 37 500",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "edgar@avonlyd.no",
+       "href": "mailto:edgar@avonlyd.no"
+      },
+      {
+       "kind": "web",
+       "text": "www.avonlyd.no",
+       "href": "http://www.avonlyd.no"
+      }
+     ]
+    },
+    {
+     "name": "PORTUGAL: Solution One Audio",
+     "address": "SARL Solution One Audio\nDistribution FranÃ§aise\n501 Cami d’Antonegre\n34560 Montbazin",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "0467 55 84 85",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "mail@s1-audio.com",
+       "href": "mailto:mail@s1-audio.com"
+      },
+      {
+       "kind": "web",
+       "text": "www.fullfataudio.fr",
+       "href": "http://www.fullfataudio.fr"
+      }
+     ]
+    },
+    {
+     "name": "POLAND: F1 Dystrybucja Polska",
+     "address": "F1 Dystrybucja Polska, Jasiniecka 6, 85-761 Bydgoszcz, Poland",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "+48 052 343 1715",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "f1dp@f1dp.pl",
+       "href": "mailto:f1dp@f1dp.pl"
+      },
+      {
+       "kind": "web",
+       "text": "www.f1dystrybucjapolska.pl",
+       "href": "http://www.f1dystrybucjapolska.pl"
+      }
+     ]
+    },
+    {
+     "name": "ROMANIA: SM Proline (S Music Company)",
+     "address": "Pitesti Str.Frasinului 18 Romania",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "Mobile: 004 0744236663",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "e-mail: silviu@smproline.ro",
+       "href": "mailto:e-mail: silviu@smproline.ro"
+      },
+      {
+       "kind": "web",
+       "text": "www.smproline.ro",
+       "href": "http://www.smproline.ro"
+      },
+      {
+       "kind": "web",
+       "text": "www.facebook.com/smproline",
+       "href": "http://www.facebook.com/smproline"
+      }
+     ]
+    },
+    {
+     "name": "RUSSIA: Distributor",
+     "address": "Bld. 2, Gogolia St., Zelenograd, Moscow, 124575, Russia,",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "007 499 731 19 30 Fax: 007 499 732 77 50",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "sa.2009@inbox.ru",
+       "href": "mailto:sa.2009@inbox.ru"
+      },
+      {
+       "kind": "web",
+       "text": "www.showatelier.ru",
+       "href": "http://www.showatelier.ru"
+      }
+     ]
+    },
+    {
+     "name": "SLOVAKIA: Mc Piper Sound & Light Design",
+     "address": "DuÅ¡an GajdoÅ¡-Servis reproduktorov\nNa BystriÄku 14\n036 01 Martin\nSlovakia",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "+421 907 827 673",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "gajdos@mcpiper.sk",
+       "href": "mailto:gajdos@mcpiper.sk"
+      },
+      {
+       "kind": "web",
+       "text": "www.mcpiper.sk",
+       "href": "http://www.mcpiper.sk"
+      }
+     ]
+    },
+    {
+     "name": "SPAIN : APHONIK AUDIO",
+     "address": "Carrer Pallars 133.\n08018\nBarcelona\nEspaÃ±a",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "0034 632362172",
+       "href": ""
+      },
+      {
+       "kind": "web",
+       "text": "http://www.aphonikaudio.com",
+       "href": "http://www.aphonikaudio.com"
+      },
+      {
+       "kind": "web",
+       "text": "https://aphonikaudio.com/contacto-email/",
+       "href": "https://aphonikaudio.com/contacto-email/"
+      }
+     ]
+    },
+    {
+     "name": "SWITZERLAND: VIBS show - Tech",
+     "address": "VIBS show - Tech, Stefan Carigiet Arosastrasse 29 7000 ChurSchweiz/Switzerland",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "+41(0)76 / 337 80 40 F: ++41",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "info@vibs.ch",
+       "href": "mailto:info@vibs.ch"
+      },
+      {
+       "kind": "web",
+       "text": "www.vibs.ch",
+       "href": "http://www.vibs.ch"
+      }
+     ]
+    },
+    {
+     "name": "SWEDEN: Arva Trading AB",
+     "address": "Arva Trading AB IndustrivÃ¤gen 14, S-171 48, Solna, Sweden\nT: +46 8 470 58 10 F: +46 8 470 58 80 M: +46 708 75 85 95",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "+46 8 470 58 10 F: +46 8 470",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "peterb@arva.se",
+       "href": "mailto:peterb@arva.se"
+      },
+      {
+       "kind": "web",
+       "text": "www.arva.se",
+       "href": "http://www.arva.se"
+      }
+     ]
+    },
+    {
+     "name": "SWITZERLAND: Unique Moments",
+     "address": "Uniquemoments - event technic & management gmbh\nContact: Luis Gisler Auf der Mauer 7 CH-8001 ZÃ¼rich",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "+41 76 431 34 76",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "mail@uniquemoments.ch",
+       "href": "mailto:mail@uniquemoments.ch"
+      },
+      {
+       "kind": "web",
+       "text": "www.uniquemoments.ch",
+       "href": "http://www.uniquemoments.ch"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "USA & Americas",
+   "dealers": [
+    {
+     "name": "Coherent Distribution",
+     "address": "Coherent Distribution\n1465 West Hubbard\nChicago, IL 60642",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "(773) 337-3833",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "info@CoherentDistribution.com",
+       "href": "mailto:info@CoherentDistribution.com"
+      },
+      {
+       "kind": "web",
+       "text": "CoherentDistribution.com",
+       "href": "http://CoherentDistribution.com"
+      }
+     ]
+    },
+    {
+     "name": "PARAGUAY (South America): ESTUDIO DJ",
+     "address": "Company: ESTUDIO DJ\nContact: EDGAR JOSE GONZALEZ\nAddress: Tte. Miguel Rojas 250\nCity: Encarnacion\nCountry: Paraguay\nZIP: 6000",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "Tel: (+595) 71 208583 Fax: (+595) 71 208680",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "info@estudiodj.com.py",
+       "href": "mailto:info@estudiodj.com.py"
+      },
+      {
+       "kind": "web",
+       "text": "www.estudiodj.com.py",
+       "href": "http://www.estudiodj.com.py"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Asia",
+   "dealers": [
+    {
+     "name": "Golden Ape Technology Co., Ltd. (Full Fat Audio Thailand)",
+     "address": "115/135 Moo 6,\nBophut, Koh Samui,\nSuratthani 84320\nThailand\nLine ID: fullfataudiothailand",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "Tel/WhatsApp: +66 (0)93 440 2101",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "info@fullfataudiothailand.com",
+       "href": "mailto:info@fullfataudiothailand.com"
+      },
+      {
+       "kind": "web",
+       "text": "www.fullfataudiothailand.com",
+       "href": "http://www.fullfataudiothailand.com"
+      }
+     ]
+    },
+    {
+     "name": "HONG KONG: Phoenix-audio",
+     "address": "Contact: Chris Zhang\nHong Kong office:\nRoom E, 13F, Houston Industrial Building, 32-40 Wang Lung Street ,Tsuen Wan, NT, Hong Kong\nTel: +852-24390432\nGuangzhou Office:\nRoom 310-1, Ai Jia Yuan Building, No.33-61 Wen-de-nan Road, Yuexiu District, Guangzhou, P.R.China\nTel: +86-20-83230840",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "+86-13602279195",
+       "href": ""
+      },
+      {
+       "kind": "web",
+       "text": "www.phoenix-audio.com",
+       "href": "http://www.phoenix-audio.com"
+      }
+     ]
+    },
+    {
+     "name": "INDONESIA: Electro Audio Engineering",
+     "address": "Electro Audio Engineering, PT, Rukan Cempaka Putih, Jl. Letjen Suprapto no.160 Blok B12, Jakarta Pusat 10640, Indonesia\nContact David Soewondo",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "Tel: +62.21.426 8843 Fax: +62.21.426 4930",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "sales@eaeindo.com",
+       "href": "mailto:sales@eaeindo.com"
+      },
+      {
+       "kind": "web",
+       "text": "http://eaeindo.com",
+       "href": "http://eaeindo.com"
+      }
+     ]
+    },
+    {
+     "name": "INDIA: Bass N Treble",
+     "address": "2 Club Drive\nGhitorni\nNew Delhi - 110030",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "9999016124",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "contact@bassntreble.com",
+       "href": "mailto:contact@bassntreble.com"
+      },
+      {
+       "kind": "web",
+       "text": "www.bassntreble.com",
+       "href": "http://www.bassntreble.com"
+      }
+     ]
+    },
+    {
+     "name": "SINGAPORE: Team 108 Technical Services Pte Ltd",
+     "address": "33 Tannery Lane 06-01 Hoesteel Industrial Building\nSingapore 347789",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "+65 6748 9333 fax: +65 6747 7273",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "kevin@team108.com",
+       "href": "mailto:kevin@team108.com"
+      },
+      {
+       "kind": "web",
+       "text": "www.team108.com",
+       "href": "http://www.team108.com"
+      }
+     ]
+    },
+    {
+     "name": "TAIWAN: Audio 6 Ltd",
+     "address": "Contact: Jonathan Liao\nAudio 6 Ltd., Co.\nNo. 343 Changchun Road, B1\nSongshan District\nTaipei City 105\nTaiwan",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "(886 2) 2719-8622 *100 Fax: (886 2) 2719-2622",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "info@audio-6.com",
+       "href": "mailto:info@audio-6.com"
+      },
+      {
+       "kind": "web",
+       "text": "www.audio-6.com",
+       "href": "http://www.audio-6.com"
+      }
+     ]
+    },
+    {
+     "name": "VIETNAM: DUC PROAUDIO CO.,LTD.",
+     "address": "DUC PROAUDIO Co.,LTD.\nCompany Code: 0312169435\nContact: Mr. Pham Duy Duc\nMobile: (+84) 932 839 839\nC1.04, Lot MD4-4, Scenic Valley 2, Nguyen Van Linh Street,\nTan Phu Ward, District 7, HCMC, Vietnam.",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "(+84) 28 5411 7774 Fax: (+84) 28 5411 7775",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "duyquang@ducproaudio.com",
+       "href": "mailto:duyquang@ducproaudio.com"
+      },
+      {
+       "kind": "web",
+       "text": "www.ducproaudio.com",
+       "href": "http://www.ducproaudio.com"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Middle East",
+   "dealers": [
+    {
+     "name": "LEBANON: Audiotec Group (SARL)",
+     "address": "Audiotec Group SARL\nP.O.Box: 16-6721 Ashrafieh – Beirut, Lebanon",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "+961 1 56 23 66 Mobile: +961 3 495 419",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "ralph@audiotecgroup.com",
+       "href": "mailto:ralph@audiotecgroup.com"
+      },
+      {
+       "kind": "web",
+       "text": "www.audiotecgroup.com",
+       "href": "http://www.audiotecgroup.com"
+      }
+     ]
+    },
+    {
+     "name": "UNITED ARAB EMIRATES: EM-TEC FZ LLC",
+     "address": "Le Solarium Building\nOffice No: 708\nDubai Silicon Oasis\nP.O. Box 128255 | DUBAI | UNITED ARAB EMIRATES\nTel +971 (4) 320 5452 Fax: +971 (4) 3338876",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "+971 (4) 333 8872",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "andy@emtecav.com",
+       "href": "mailto:andy@emtecav.com"
+      },
+      {
+       "kind": "web",
+       "text": "www.emtecav.com",
+       "href": "http://www.emtecav.com"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Australasia",
+   "dealers": [
+    {
+     "name": "NEW ZEALAND: Tub's Audio",
+     "address": "Australia & Aotearoa New Zealand\nTub's Audio\n100 Shelly Bay Rd\nWellington\nNew Zealand",
+     "contacts": [
+      {
+       "kind": "tel",
+       "text": "+64 021 79 4419",
+       "href": ""
+      },
+      {
+       "kind": "email",
+       "text": "ts@tubsaudio.co.nz",
+       "href": "mailto:ts@tubsaudio.co.nz"
+      },
+      {
+       "kind": "web",
+       "text": "www.tubsaudio.co.nz",
+       "href": "http://www.tubsaudio.co.nz"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "downloads": [
+  {
+   "title": "HD G3 DSP DANTE range Datasheet",
+   "href": "/ffa/files/downloads/G3 DSP HD range Datasheet_web.pdf",
+   "desc": "Overview and full spec on\nFFA-2004 / FFA5004 / FFA-8004 HD G3 DSP DANTE",
+   "date": "",
+   "cats": [
+    "current"
+   ]
+  },
+  {
+   "title": "FATWARE Feb 2025 - For Mac (only)",
+   "href": "http://www.nstaudio.com/software/fatwaremac/FATWARE_Installer.dmg",
+   "desc": "FATWARE v2.3.2\n- Add V-Remote compatibility for FFA G3 amplifiers\n- Bug fix - Local network access issues on iOS18\n- Bug fix - Issue loading FIR filters on macOS",
+   "date": "February 2025",
+   "cats": [
+    "current",
+    "software"
+   ]
+  },
+  {
+   "title": "FATWARE Feb 2025 - For PC (only)",
+   "href": "http://www.nstaudio.com/software/fatware/FATWARE_Setup.exe",
+   "desc": "FATWARE v2.3.2\n- Add V-Remote compatibility for FFA G3 amplifiers\n- Bug fix - Local network access issues on iOS18\n- Bug fix - Issue loading FIR filters on macOS",
+   "date": "February 2025",
+   "cats": [
+    "current",
+    "software"
+   ]
+  },
+  {
+   "title": "FFA Users Manual",
+   "href": "/ffa/files/downloads/FFA_manual_webver.pdf",
+   "desc": "",
+   "date": "October 2025",
+   "cats": [
+    "current"
+   ]
+  },
+  {
+   "title": "FFA- 2004/5004/8004HD datasheet",
+   "href": "/ffa/files/downloads/FFA_2004_5004_8004_HDweb.pdf",
+   "desc": "Overview and full spec on FFA-2004 / FFA5004 / FFA-8004 HD",
+   "date": "January 2021",
+   "cats": [
+    "current"
+   ]
+  },
+  {
+   "title": "IF48X Datasheet",
+   "href": "/ffa/files/downloads/FFA_IF48X_Matrix_DS.pdf",
+   "desc": "Matrix DSP full spec datasheet\n(No longer in production)",
+   "date": "October 2025",
+   "cats": [
+    "current"
+   ]
+  },
+  {
+   "title": "F48X Datasheet",
+   "href": "/ffa/files/downloads/FFA_F48X_Datasheet_LR.pdf",
+   "desc": "Matrix DSP full spec datasheet\n(No longer in production)",
+   "date": "October 2023",
+   "cats": [
+    "current"
+   ]
+  },
+  {
+   "title": "FFA-10000 Datasheet",
+   "href": "/ffa/files/downloads/ffa10000.pdf",
+   "desc": "Overview and full spec on FFA -10000",
+   "date": "",
+   "cats": [
+    "current"
+   ]
+  },
+  {
+   "title": "FFA-4004 Datasheet",
+   "href": "/ffa/files/downloads/ffa4004.pdf",
+   "desc": "Overview and full spec on FFA - 4004",
+   "date": "March 2010",
+   "cats": [
+    "current"
+   ]
+  },
+  {
+   "title": "FFA-6004 Datasheet",
+   "href": "/ffa/files/downloads/ffa4004.pdf",
+   "desc": "Overview and full spec on FFA - 6004",
+   "date": "March 2010",
+   "cats": [
+    "current"
+   ]
+  },
+  {
+   "title": "FFA-8004 datasheet",
+   "href": "/ffa/files/downloads/FFA_8004_datasheet_web.pdf",
+   "desc": "Overview and full spec on FFA - 8004",
+   "date": "April 2019",
+   "cats": [
+    "current"
+   ]
+  },
+  {
+   "title": "FFA-2004 Datasheet",
+   "href": "/ffa/files/downloads/FFA_2004_datasheet_web.pdf",
+   "desc": "Overview and full spec on FFA - 2004",
+   "date": "April 2019",
+   "cats": [
+    "current"
+   ]
+  },
+  {
+   "title": "FFA-4004 G2 DSP",
+   "href": "/ffa/files/downloads/FFA_G2DSPdatasheetFFA-4004 G2 DSP FFA-6004 G2 DSP.pdf",
+   "desc": "No longer in production - original Datasheet",
+   "date": "October 2025",
+   "cats": [
+    "discontinued"
+   ]
+  },
+  {
+   "title": "FFA-2004 G2 DSP",
+   "href": "/ffa/files/downloads/FFAG2DSPdatasheet2015web2.pdf",
+   "desc": "No longer in production - original Datasheet",
+   "date": "October 2025",
+   "cats": [
+    "discontinued"
+   ]
+  },
+  {
+   "title": "FFA-6004 G2 DSP",
+   "href": "/ffa/files/downloads/FFA_G2DSPdatasheetFFA-4004 G2 DSP FFA-6004 G2 DSP.pdf",
+   "desc": "No longer in production - original Datasheet",
+   "date": "October 2015",
+   "cats": [
+    "discontinued"
+   ]
+  },
+  {
+   "title": "FFA-8004 G2 DSP",
+   "href": "/ffa/files/downloads/FFA_8004_DSP G2 version_ds_web (3).pdf",
+   "desc": "No longer in production - original Datasheet",
+   "date": "October 2015",
+   "cats": [
+    "discontinued"
+   ]
+  },
+  {
+   "title": "FFA F48S MATRIX DSP datasheet",
+   "href": "/ffa/files/downloads/F48S_MATRIX_web_ver.pdf",
+   "desc": "Overview and full spec on FFA F48S MATRIX DSP",
+   "date": "April 2019",
+   "cats": [
+    "current"
+   ]
+  },
+  {
+   "title": "FATWARE Nov 2022 - For PC (only)",
+   "href": "http://www.nstaudio.com/software/fatware/FATWARE_Setup.exe",
+   "desc": "Latest update & Bug fixes",
+   "date": "November 2022",
+   "cats": [
+    "current",
+    "software"
+   ]
+  },
+  {
+   "title": "FFA MATRIX DSP DATASHEET",
+   "href": "/ffa/files/downloads/FFA MATRIX_DSP_web (1).pdf",
+   "desc": "No longer in production - original Datasheet",
+   "date": "October 2025",
+   "cats": [
+    "current"
+   ]
+  },
+  {
+   "title": "FATWARE July 2022 - For PC (only)",
+   "href": "http://www.nstaudio.com/software/fatware/FATWARE_Setup.exe",
+   "desc": "The new features are:\n- Fix for the offset gain text boxes on outputs\n5-8 being drawn in the wrong place\n- Firmware updates for the VMX88, F48X and IF48X\n- A few other minor bug fixes",
+   "date": "July 2022",
+   "cats": [
+    "current",
+    "software"
+   ]
+  },
+  {
+   "title": "FATWARE May 2022 - For PC (only)",
+   "href": "http://www.nstaudio.com/software/fatware/FATWARE_Setup.exe",
+   "desc": "The new features are :\nG3 DSP preset recall via GPI ports\nHide Global Mute button option in application settings\nLoad D48S/D48X presets into G3 DSP\nChanged \"Band Gain\" label to \"Offset Gain\" on G3 DSP\nBug Fix - VR1 page reordering\nBug Fix - VR1 going offline with multiple units in system\nBug Fix - FFA G3 DSP routing wizard crash\nSeveral minor bug fixes",
+   "date": "May 2022",
+   "cats": [
+    "current",
+    "software"
+   ]
+  },
+  {
+   "title": "FATWARE May 2022 - For Apple Mac (only)",
+   "href": "http://www.nstaudio.com/software/fatwaremac/FATWARE_Installer.dmg",
+   "desc": "The new features are :\nG3 DSP preset recall via GPI ports\nHide Global Mute button option in application settings\nLoad D48S/D48X presets into G3 DSP\nChanged \"Band Gain\" label to \"Offset Gain\" on G3 DSP\nBug Fix - VR1 page reordering\nBug Fix - VR1 going offline with multiple units in system\nBug Fix - FFA G3 DSP routing wizard crash\nSeveral minor bug fixes",
+   "date": "May 2022",
+   "cats": [
+    "current",
+    "software"
+   ]
+  },
+  {
+   "title": "FATWARE Nov 2022 - For Apple Mac (only)",
+   "href": "http://www.nstaudio.com/software/fatwaremac/FATWARE_Installer.dmg",
+   "desc": "Latest update & Bug fixes",
+   "date": "November 2022",
+   "cats": [
+    "current",
+    "software"
+   ]
+  },
+  {
+   "title": "FATWARE July 2022 - For Apple Mac (only)",
+   "href": "http://www.nstaudio.com/software/fatwaremac/FATWARE_Installer.dmg",
+   "desc": "The new features are:\n- Fix for the offset gain text boxes on outputs\n5-8 being drawn in the wrong place\n- Firmware updates for the VMX88, F48X and IF48X\n- A few other minor bug fixes",
+   "date": "July 2022",
+   "cats": [
+    "current",
+    "software"
+   ]
+  },
+  {
+   "title": "FATWARE Dec 2021 - For Apple Mac (only)",
+   "href": "http://www.nstaudio.com/software/fatwaremac/FATWARE_Installer.dmg",
+   "desc": "Changes are just the addition of the F48X, IF48X and 8004 G3 DSP",
+   "date": "December 2021",
+   "cats": [
+    "current",
+    "software"
+   ]
+  },
+  {
+   "title": "FATWARE Dec 2021 - For PC (only)",
+   "href": "http://www.nstaudio.com/software/fatware/FATWARE_Setup.exe",
+   "desc": "Changes are just the addition of the F48X, IF48X and 8004 G3 DSP",
+   "date": "December 2021",
+   "cats": [
+    "current",
+    "software"
+   ]
+  },
+  {
+   "title": "G2 DSP May 2020 - For Apple MAC (only)",
+   "href": "http://www.nstaudio.com/software/fatwaremac/FATWARE_Installer.dmg",
+   "desc": "Release of FATWARE v1.10.0.1759\nThe new features are :\n- VR1 “Minimum value mutes” option\n- Copy & Paste of VR1 devices\n- Reordering of VR1 pages\n- VMO16 compatibility\n- Meter speed optimisation for macOS\n- VMO16 compatibility\n- Add Source Select page to VR1\n- Add “Display as Percentage” option to VR1 Gain Page\n- Add “Increment” option to VR1 Gain Page\n- Add “Display Offset” option to VR1 Gain Page\n- Add locking option to stop VR1 being edited in software\n- Update macOS build to generate notarized installer and application files\n- Update macOS build to support Dark Mode\n- Bug fix : D48S sometimes going offline with short DHCP lease times\n- Bug fix : D48S rotary sometimes jumping on first increment\n- Bug fix : Device goes offline when recalling preset with no options set",
+   "date": "May 2020",
+   "cats": [
+    "current",
+    "software"
+   ]
+  },
+  {
+   "title": "G2 DSP November 2018 - For PC (only)",
+   "href": "http://www.nstaudio.com/software/fatware/FATWARE_Setup.exe",
+   "desc": "Release of FATWARE v1.7.0.1439\nChanges are :\n- Channel links added to Linking Manager\n- Copy & Paste GEQ\n- Firmware updates for all devices (DX1 v0.6.0.382, DX2 v0.1.0.136)\n- Simple ethernet control protocol for Crestron control of DX2 devices\n- Reset PEQ button added\n- PEQ phase curve labelled properly\n- Multiple bug fixes and reliability improvements",
+   "date": "November 2018",
+   "cats": [
+    "current",
+    "software"
+   ]
+  },
+  {
+   "title": "G2 DSP April 2019 - For Apple MAC (only)",
+   "href": "http://www.nstaudio.com/software/fatwaremac/FATWARE_Installer.dmg",
+   "desc": "Release of FATWARE v1.7.2.1484\nChanges are :\n- Added the F48S\n- Firmware updates for all other devices with minor bug fixes\nPLEASE NOTE:\niPad version now requires iOS12 or later.\nIf an iPad is running iOS11 or earlier\nthen it won’t see the update.",
+   "date": "April 2019",
+   "cats": [
+    "current",
+    "software"
+   ]
+  },
+  {
+   "title": "FFA-2000 Datasheet",
+   "href": "/ffa/files/downloads/ffa2000.pdf",
+   "desc": "No longer in production - original Datasheet",
+   "date": "March 2008",
+   "cats": [
+    "discontinued"
+   ]
+  },
+  {
+   "title": "FFA-6000 Datasheet",
+   "href": "/ffa/files/downloads/ffa6000.pdf",
+   "desc": "Overview and full spec on FFA - 6000",
+   "date": "",
+   "cats": [
+    "current"
+   ]
+  },
+  {
+   "title": "FFA-5000 Datasheet",
+   "href": "/ffa/files/downloads/FFA5000.pdf",
+   "desc": "No longer in production - original Datasheet",
+   "date": "",
+   "cats": [
+    "discontinued"
+   ]
+  },
+  {
+   "title": "G2 DSP November 2018 - For Mac (only)",
+   "href": "http://www.nstaudio.com/software/fatwaremac/FATWARE_Installer.dmg",
+   "desc": "Release of FATWARE v1.7.0.1439\nChanges are :\n- Channel links added to Linking Manager\n- Copy & Paste GEQ\n- Firmware updates for all devices (DX1 v0.6.0.382, DX2 v0.1.0.136)\n- Simple ethernet control protocol for Crestron control of DX2 devices\n- Reset PEQ button added\n- PEQ phase curve labelled properly\n- Multiple bug fixes and reliability improvements",
+   "date": "November 2018",
+   "cats": [
+    "current",
+    "software"
+   ]
+  },
+  {
+   "title": "G2 DSP May 2020 - For PC (only)",
+   "href": "http://www.nstaudio.com/software/fatware/FATWARE_Setup.exe",
+   "desc": "Release of FATWARE v1.10.0.1759\nThe new features are :\n- VR1 “Minimum value mutes” option\n- Copy & Paste of VR1 devices\n- Reordering of VR1 pages\n- VMO16 compatibility\n- Add Source Select page to VR1\n- Add “Display as Percentage” option to VR1 Gain Page\n- Add “Increment” option to VR1 Gain Page\n- Add “Display Offset” option to VR1 Gain Page\n- Add locking option to stop VR1 being edited in software\n- Update macOS build to generate notarized installer and application files\n- Update macOS build to support Dark Mode\n- Bug fix : D48S sometimes going offline with short DHCP lease times\n- Bug fix : D48S rotary sometimes jumping on first increment\n- Bug fix : Device goes offline when recalling preset with no options set",
+   "date": "May 2020",
+   "cats": [
+    "current",
+    "software"
+   ]
+  },
+  {
+   "title": "G2 DSP April 2019 - For PC (only)",
+   "href": "http://www.nstaudio.com/software/fatware/FATWARE_Setup.exe",
+   "desc": "Release of FATWARE v1.7.2.1484\nChanges are :\n- Added the F48S\n- Firmware updates for all other devices with minor bug fixes",
+   "date": "April 2019",
+   "cats": [
+    "current",
+    "software"
+   ]
+  },
+  {
+   "title": "G2 DSP Software /Spring 2018 - For Windows (only)",
+   "href": "http://www.nstaudio.com/software/fatware/FATWARE_Setup.exe",
+   "desc": "FATWARE v1.5.2.1253\nThis update includes addition of FFA-2004 G2 DSP",
+   "date": "February 2018",
+   "cats": [
+    "current",
+    "software"
+   ]
+  },
+  {
+   "title": "FFA-3600 Datasheet",
+   "href": "/ffa/files/downloads/ffa3600.pdf",
+   "desc": "No longer in production - original Datasheet",
+   "date": "March 2008",
+   "cats": [
+    "discontinued"
+   ]
+  },
+  {
+   "title": "G1 DSP Software - For Windows 64 bit systems",
+   "href": "https://www.fullfataudio.com/downloads/Full_Fat_Audio_AllControl_64_bit_v_3_2_1_104075.msi",
+   "desc": "",
+   "date": "",
+   "cats": []
+  },
+  {
+   "title": "G1 DSP Software - For Windows 32 bit systems",
+   "href": "https://www.fullfataudio.com/downloads/Full_Fat_Audio_AllControl_32_bit_v_3_2_1_104075.msi",
+   "desc": "",
+   "date": "",
+   "cats": []
+  },
+  {
+   "title": "G2 DSP Software / Spring 2018 - For Apple Mac (only)",
+   "href": "http://www.nstaudio.com/software/fatwaremac/FATWARE_Installer.dmg",
+   "desc": "FATWARE v1.5.2.1253\nThis update includes addition of FFA-2004 G2 DSP",
+   "date": "February 2018",
+   "cats": [
+    "discontinued",
+    "software"
+   ]
+  },
+  {
+   "title": "G2 DSP Software / 2015 - Datasheet",
+   "href": "/ffa/files/downloads/FFAG2DSPdatasheet2015web2.pdf",
+   "desc": "",
+   "date": "October 2015",
+   "cats": [
+    "current"
+   ]
+  },
+  {
+   "title": "G1 DSP Software - For MAC OS",
+   "href": "https://www.fullfataudio.com/downloads/Full_Fat_Audio_AllControl_v_3_2_1_104075.mpkg.zip",
+   "desc": "",
+   "date": "",
+   "cats": []
+  },
+  {
+   "title": "G1 DSP Software - All versions",
+   "href": "https://www.fullfataudio.com/downloads/Full_Fat_Audio_AllControl_v_3_2_1_104075.iso",
+   "desc": "Contains ALL versions, plus supporting documentation and autostart feature with auto32/64 bit system detection",
+   "date": "",
+   "cats": []
+  },
+  {
+   "title": "G1 DSP Software - For Windows 64 bit systems",
+   "href": "http://www.fullfataudio.com/downloads/Full_Fat_Audio_AllControl_64_bit_v_3_2_1_104075.msi",
+   "desc": "",
+   "date": "",
+   "cats": [
+    "discontinued",
+    "software"
+   ]
+  },
+  {
+   "title": "G1 DSP Software - For Windows 32 bit systems",
+   "href": "http://www.fullfataudio.com/downloads/Full_Fat_Audio_AllControl_32_bit_v_3_2_1_104075.msi",
+   "desc": "",
+   "date": "",
+   "cats": [
+    "discontinued",
+    "software"
+   ]
+  },
+  {
+   "title": "G1 DSP Software - For MAC OS",
+   "href": "http://www.fullfataudio.com/downloads/Full_Fat_Audio_AllControl_v_3_2_1_104075.mpkg.zip",
+   "desc": "",
+   "date": "",
+   "cats": [
+    "discontinued",
+    "software"
+   ]
+  },
+  {
+   "title": "G1 DSP Software - All versions",
+   "href": "http://www.fullfataudio.com/downloads/Full_Fat_Audio_AllControl_v_3_2_1_104075.iso",
+   "desc": "Contains ALL versions, plus supporting documentation and autostart feature with auto32/64 bit system detection",
+   "date": "",
+   "cats": [
+    "discontinued",
+    "software"
+   ]
+  }
+ ],
+ "news": [
+  {
+   "title": "FFA - Prolight and Sound - Messe Frankfurt",
+   "href": "https://issuu.com/mondiale/docs/md29-4_digital_issuu/122",
+   "image": "/ffa/files/news/FFA_Messeshow_2019v3.jpg",
+   "external": true
+  },
+  {
+   "title": "The Monarchy - Singapore - FFA powered install",
+   "href": "https://issuu.com/mondiale/docs/md29-4_digital_issuu/90",
+   "image": "/ffa/files/news/FFA_Monarchy singapore_club_install.jpg",
+   "external": true
+  },
+  {
+   "title": "Ravine - Atlanta USA - FFA powered",
+   "href": "https://issuu.com/mondiale/docs/md29-4_digital_issuu/74",
+   "image": "/ffa/files/news/FFA_Ravine_club_install2.jpg",
+   "external": true
+  },
+  {
+   "title": "Full Fat Audio flies with Phoenix",
+   "href": "https://www.proavl-asia.com/details/61806-full-fat-audio-flies-with-phoenix",
+   "image": "/ffa/files/news/FFA_phoniex_china.png",
+   "external": true
+  },
+  {
+   "title": "FFA power new London club E1",
+   "href": "https://www.audiomediainternational.com/installation/funktion-one-evo-system-from-sound-services-installed-in-london-club-e1?utm_source=Adestra&utm_medium=email&utm_term=&utm_content=&utm_campaign=Adestra%20Test",
+   "image": "/ffa/files/news/FFA_e1_Bass_shot.png",
+   "external": true
+  },
+  {
+   "title": "FFA farewell to Secret garden Party",
+   "href": "/news/ffa-farewell-to-secret-garden-party/",
+   "image": "/ffa/files/news/SGP_picd_preview.png",
+   "external": false,
+   "slug": "ffa-farewell-to-secret-garden-party",
+   "meta_description": "Full Fat audio Secret garden Party",
+   "pdf": "/ffa/files/news/sgp.pdf",
+   "info": [
+    "tpi magazine",
+    "September 2017",
+    "https://www.tpimagazine.com/"
+   ],
+   "body_html": "<br/><p>This summer, after 13 years of fun, founder and ‘Head Gardener’ Freddie Fellowes called time on one of the UK’s best loved festivals: Secret Garden Party (SGP). A trailblazer of the boutique festival scene, SGP grew from a small gathering of 500 into a giant bubble of brand-free, independent inclusivity; a community of all-encompassing, come-as-you-want-to-be fun. TPi speaks to some of the key audio team who deploy the festival’s Funktion-One sound systems about the event’s success and fond farewell.</p>\n<br/>",
+   "images": [],
+   "embeds": []
+  },
+  {
+   "title": "FFA MATRIX DSP",
+   "href": "/news/ffa-matrix-dsp/",
+   "image": "/ffa/files/news/default.png",
+   "external": false,
+   "slug": "ffa-matrix-dsp",
+   "meta_description": "FATWARE - FFA MATRIX DSP, FFA-4004 G2 DSP, FFA-6004 G2 DSP + FUNKTION ONE G2 DSP",
+   "pdf": "",
+   "info": [
+    "December 2016"
+   ],
+   "body_html": "<br/><p><strong>FATWARE v1.2.0.958 Release</strong></p>\n<p>The PC version can be downloaded here <a href=\"http://www.nstaudio.com/software/fatware/FATWARE_Setup.exe\">www.nstaudio.com/software/fatware/FATWARE_Setup.exe</a></p>\n<p>The Mac version can be downloaded here <a href=\"http://www.nstaudio.com/software/fatwaremac/FATWARE_Installer.dmg\">www.nstaudio.com/software/fatwaremac/FATWARE_Installer.dmg</a></p>\n<p><strong>The new features are :</strong></p>\n<ul>\n<li>Compressor/Matrix/HPF/LPF text boxes added to tab order</li>\n<li>Using text box as faders is now an option in application settings</li>\n<li>Bypass all EQ button added to EQ pages</li>\n<li>Copy/Paste for EQ and DEQ settings in right click menu options</li>\n<li>Shift + arrow keys increments delays in 1/10th of default increments</li>\n<li>All pass filter added to PEQ</li>\n<li>Improvements for retina displays on Mac</li>\n<li>Bug Fix : Linking devices while online doesn’t hang metering</li>\n<li>Bug Fix : Software remembers last EQ band selected when switching between pages</li>\n<li>Bug Fix : Compressor meters sometimes not updating correctly</li>\n<li>Bug Fix : Network not connecting on macOS Sierra 10.12</li>\n<li>Firmware Update : Firmware update for all devices</li>\n<li>Firmware Update : Performance improvements when running at 48kHz</li>\n<li>Firmware Update : FFA Matrix LEDs now all flash when ID button pressed in software</li>\n<li>Several minor bug fixes</li>\n</ul>\n<br/>",
+   "images": [
+    "/ffa/files/uploads/DSPG2-matrix-imagecomp.jpg"
+   ],
+   "embeds": []
+  },
+  {
+   "title": "FFA installs in Singapore",
+   "href": "/news/ffa-installs-in-singapore/",
+   "image": "/ffa/files/news/FFA_singapore_installs.jpg",
+   "external": false,
+   "slug": "ffa-installs-in-singapore",
+   "meta_description": "mondo*dr magazine article on FFA and Funktion-one installs in singapore",
+   "pdf": "/ffa/files/news/MD26-3_122_SingRoundup.pdf",
+   "info": [
+    "mondo*dr magazine",
+    "January 2016",
+    "http://www.mondiale.co.uk"
+   ],
+   "body_html": "<br/>",
+   "images": [],
+   "embeds": []
+  },
+  {
+   "title": "FFA Adores - Miami Nightclub",
+   "href": "/news/ffa-adores-miami-nightclub/",
+   "image": "/ffa/files/news/adore_miami.jpg",
+   "external": false,
+   "slug": "ffa-adores-miami-nightclub",
+   "meta_description": "FFA powers super club in Miami Adore",
+   "pdf": "/ffa/files/news/FFA_Adore.pdf",
+   "info": [
+    "Mondo dr",
+    "October 2014"
+   ],
+   "body_html": "<br/><p>A superb example of a super club powered by FFA and speaker design systems by Funktion-one. They combined the to deliver a wonderful system covering over 12,000 sq ft in this Miami VIP venue</p>\n<br/>",
+   "images": [],
+   "embeds": []
+  },
+  {
+   "title": "E11EVEN - Miami Night Club - FFA amps used",
+   "href": "/news/e11even-miami-night-club-ffa-amps-used/",
+   "image": "/ffa/files/news/E11Miami_nightclub.jpg",
+   "external": false,
+   "slug": "e11even-miami-night-club-ffa-amps-used",
+   "meta_description": "Handling all the bass  and some other audio areas was 4 x Full Fat Audio FFA-10000 amplifier; 1 x Full Fat Audio FFA-6004",
+   "pdf": "/ffa/files/news/E11EVEN.PDF",
+   "info": [
+    "Mondo dr",
+    "September 2014"
+   ],
+   "body_html": "<br/><p>In a prime spot of downtown Miami lies E11EVEN, a US$40m nightclub<br/>\nand international cabaret venue that is catapulting the clubbing<br/>\nscene in South Florida to new levels. State-of-the-art technology<br/>\nis combined with five-star hospitality</p>\n<p>Over 600 sq ft of LED video walls and intelligent lighting are<br/>\ncombined with the latest Funktion One Resolution 6 sound system,<br/>\nbrought to life by Miami-based iDesign and Sound Investment.</p>\n<p>Handling all the bass and some other audio areas was 4 x Full<br/>\nFat Audio FFA-10000 amplifier; 1 x Full Fat Audio FFA-6004<br/>\n </p>\n<br/>",
+   "images": [],
+   "embeds": []
+  },
+  {
+   "title": "Space Ibiza 25 years Anniversary",
+   "href": "/news/space-ibiza-25-years-anniversary/",
+   "image": "/ffa/files/news/space25.jpg",
+   "external": false,
+   "slug": "space-ibiza-25-years-anniversary",
+   "meta_description": "FFA powers Space Ibiza 25 year aniversary",
+   "pdf": "/ffa/files/news/TPISEP14_Space25.pdf",
+   "info": [
+    "TPI magazine",
+    "July 2014"
+   ],
+   "body_html": "<br/><p>Space ibiza has been in business for 25 years. All those people, all that music and all those<br/>\nEuphoric nights that have tumbled into blissful mornings. After two-and-a-half decades,<br/>\nthe most famous nightclub in the world is at the top of its game; recently crowned dj mag’s<br/>\n‘Best club in the world’ for the fifth time in eight years, adored by clubbers on every<br/>\nContinent and an inspiration to venue operators all over the globe. Tpi saw the party</p>\n<p>Full Fat Audio’s FFA-6004 and FFA-10000 amplifiers powered the main PA system.</p>\n<br/>",
+   "images": [],
+   "embeds": []
+  },
+  {
+   "title": "SPACE IBIZA opening party",
+   "href": "https://www.facebook.com/media/set/?set=a.10152523314829319.1073741827.53658754318&type=1",
+   "image": "/ffa/files/news/leadshotspace.jpg",
+   "external": true
+  },
+  {
+   "title": "DSP Software downloads",
+   "href": "/news/dsp-software-downloads/",
+   "image": "/ffa/files/news/DSP.jpg",
+   "external": false,
+   "slug": "dsp-software-downloads",
+   "meta_description": "Download Software for FFA-4004DSP and FFA-6004DSP amplifier",
+   "pdf": "",
+   "info": [
+    "September 2013"
+   ],
+   "body_html": "<br/><h2>Please choose suitable software download for your use on your PC or Mac &gt;&gt;</h2>\n<p>CLICK LINK BELOW TO DOWNLOAD</p>\n<p><a href=\"https://www.fullfataudio.com/downloads/Full_Fat_Audio_AllControl_32_bit_v_3_2_1_104075.msi\">&gt;&gt; For Windows 32 bit systems </a></p>\n<p>CLICK LINK BELOW TO DOWNLOAD</p>\n<p><a href=\"https://www.fullfataudio.com/downloads/Full_Fat_Audio_AllControl_64_bit_v_3_2_1_104075.msi\">&gt;&gt; For Windows 64 bit systems</a></p>\n<p>CLICK LINK BELOW TO DOWNLOAD </p>\n<p><a href=\"https://www.fullfataudio.com/downloads/Full_Fat_Audio_AllControl_v_3_2_1_104075.mpkg.zip\">&gt;&gt; For MAC OS </a></p>\n<p>CLICK LINK BELOW TO DOWNLOAD</p>\n<p><a href=\"https://www.fullfataudio.com/downloads/Full_Fat_Audio_AllControl_v_3_2_1_104075.iso\">&gt;&gt; Contains ALL versions, plus supporting documentation and autostart feature with auto32/64 bit system detection </a></p>\n<br/>",
+   "images": [],
+   "embeds": []
+  },
+  {
+   "title": "Stereophonics live sound by FFA amps",
+   "href": "/news/stereophonics-live-sound-by-ffa-amps/",
+   "image": "/ffa/files/news/stereophonics_livebyFFA.jpg",
+   "external": false,
+   "slug": "stereophonics-live-sound-by-ffa-amps",
+   "meta_description": "FFA distributor Capital Sound used FFA amps to power a Martin audio mla system for the live tour",
+   "pdf": "",
+   "info": [
+    "TPI magazine",
+    "January 2014"
+   ],
+   "body_html": "<br/><p>FFA distributor Capital Sound used FFA amps to power a Martin audio mla system for the live tour</p>\n<p>With a highly successful eighth studio album, graffiti on the train released on the band’s<br/>\nOwn record label, stylus records, welsh songsmiths stereophonics embarked on a uk<br/>\nArena. Capital sound supplied a martin audio mla system and consoles, neg earth lighting,<br/>\nspecial effects from bpm-sfx, with video equipment by xl video and catering by eat to the<br/>\nBeat. Simon duff saw the last night of the tour and met a crew at the top of their game.</p>\n<br/>",
+   "images": [],
+   "embeds": []
+  },
+  {
+   "title": "555 Club Install Marrakech",
+   "href": "/news/555-club-install-marrakech/",
+   "image": "/ffa/files/news/FFA_club555marakech.jpg",
+   "external": false,
+   "slug": "555-club-install-marrakech",
+   "meta_description": "Installtion by S1 Audio France, 555 Club Install Marrakech",
+   "pdf": "",
+   "info": [],
+   "body_html": "<br/>",
+   "images": [],
+   "embeds": [
+    "//www.youtube.com/embed/LT6008UaEAA"
+   ]
+  },
+  {
+   "title": "Delta invests in FFA amps",
+   "href": "/news/delta-invests-in-ffa-amps/",
+   "image": "/ffa/files/news/FFA-delta.jpg",
+   "external": false,
+   "slug": "delta-invests-in-ffa-amps",
+   "meta_description": "Delta Sound has recently taken delivery of 9 x FFA-6004 4 channel amplifiers",
+   "pdf": "/ffa/files/news/FFA_deltasound.newsjan2012.pdf",
+   "info": [],
+   "body_html": "<br/>",
+   "images": [],
+   "embeds": []
+  },
+  {
+   "title": "Disco Drivers",
+   "href": "/news/disco-drivers/",
+   "image": "/ffa/files/news/herbal.jpg",
+   "external": false,
+   "slug": "disco-drivers",
+   "meta_description": "Fullfat installation at herbal London",
+   "pdf": "/ffa/files/news/FFA_Disco_Drivers.pdf",
+   "info": [
+    "Audio Pro international 2008",
+    "http://www.audioprointernational.com"
+   ],
+   "body_html": "<br/>",
+   "images": [],
+   "embeds": []
+  },
+  {
+   "title": "Poland distributor joins FFA",
+   "href": "/news/poland-distributor-joins-ffa/",
+   "image": "/ffa/files/news/F1 Dystrybucja Polska.jpg",
+   "external": false,
+   "slug": "poland-distributor-joins-ffa",
+   "meta_description": "",
+   "pdf": "/ffa/files/news/F1 Dystrybucja Polska.pdf",
+   "info": [],
+   "body_html": "<br/>",
+   "images": [],
+   "embeds": []
+  },
+  {
+   "title": "Norway distributor - Avon join FFA",
+   "href": "/news/norway-distributor-avon-join-ffa/",
+   "image": "/ffa/files/news/FFA-avonintro.jpg",
+   "external": false,
+   "slug": "norway-distributor-avon-join-ffa",
+   "meta_description": "",
+   "pdf": "/ffa/files/news/avon_norwayFFAnews.pdf",
+   "info": [],
+   "body_html": "<br/>",
+   "images": [],
+   "embeds": []
+  },
+  {
+   "title": "Moscow Trade Show for FFA",
+   "href": "/news/moscow-trade-show-for-ffa/",
+   "image": "/ffa/files/news/Russian_newleadin_pic.jpg",
+   "external": false,
+   "slug": "moscow-trade-show-for-ffa",
+   "meta_description": "",
+   "pdf": "/ffa/files/news/ffa_moscowshow.pdf",
+   "info": [],
+   "body_html": "<br/>",
+   "images": [],
+   "embeds": []
+  },
+  {
+   "title": "Trinity - South Africa",
+   "href": "/news/trinity-south-africa/",
+   "image": "/ffa/files/news/FFAtrinity.jpg",
+   "external": false,
+   "slug": "trinity-south-africa",
+   "meta_description": "",
+   "pdf": "/ffa/files/news/Trinity_southafrica.pdf",
+   "info": [],
+   "body_html": "<br/>",
+   "images": [],
+   "embeds": []
+  },
+  {
+   "title": "FFA Business spotlight article",
+   "href": "/news/ffa-business-spotlight-article/",
+   "image": "/ffa/files/news/biz_profile.jpg",
+   "external": false,
+   "slug": "ffa-business-spotlight-article",
+   "meta_description": "",
+   "pdf": "/ffa/files/news/FFA_Business_Feature.pdf",
+   "info": [
+    "December 2008"
+   ],
+   "body_html": "<br/>",
+   "images": [],
+   "embeds": []
+  },
+  {
+   "title": "FFA in Marineland - France",
+   "href": "/news/ffa-in-marineland-france/",
+   "image": "/ffa/files/news/FFA-marineland.jpg",
+   "external": false,
+   "slug": "ffa-in-marineland-france",
+   "meta_description": "",
+   "pdf": "/ffa/files/news/FFAsol1news.pdf",
+   "info": [],
+   "body_html": "<br/>",
+   "images": [],
+   "embeds": []
+  },
+  {
+   "title": "Klubbmetz - france",
+   "href": "/news/klubbmetz-france/",
+   "image": "/ffa/files/news/FFA-klubbmetz.jpg",
+   "external": false,
+   "slug": "klubbmetz-france",
+   "meta_description": "",
+   "pdf": "/ffa/files/news/KLUBB_metzfance.pdf",
+   "info": [],
+   "body_html": "<br/>",
+   "images": [],
+   "embeds": []
+  },
+  {
+   "title": "Siel show - FFA in Paris 2012",
+   "href": "/news/siel-show-ffa-in-paris-2012/",
+   "image": "/ffa/files/news/FFA-Siel.jpg",
+   "external": false,
+   "slug": "siel-show-ffa-in-paris-2012",
+   "meta_description": "",
+   "pdf": "/ffa/files/news/FFA_SEIL_2012.pdf",
+   "info": [],
+   "body_html": "<br/>",
+   "images": [],
+   "embeds": []
+  },
+  {
+   "title": "No half measures !",
+   "href": "/news/no-half-measures/",
+   "image": "/ffa/files/news/nohalfmeasures.jpg",
+   "external": false,
+   "slug": "no-half-measures",
+   "meta_description": "",
+   "pdf": "/ffa/files/news/FFA_No_Half_Measures.pdf",
+   "info": [
+    "Audio pro",
+    "September 2008",
+    "http://www.audioprointernational.com"
+   ],
+   "body_html": "<br/>",
+   "images": [],
+   "embeds": []
+  },
+  {
+   "title": "FFA in Moscow - Facultet",
+   "href": "/news/ffa-in-moscow-facultet/",
+   "image": "/ffa/files/news/moscow_facultet.jpg",
+   "external": false,
+   "slug": "ffa-in-moscow-facultet",
+   "meta_description": "",
+   "pdf": "/ffa/files/news/FFA_Moscow_Facultet_news.pdf",
+   "info": [],
+   "body_html": "<br/>",
+   "images": [],
+   "embeds": []
+  },
+  {
+   "title": "London T-bar install by FFA",
+   "href": "/news/london-t-bar-install-by-ffa/",
+   "image": "/ffa/files/news/t-bar.jpg",
+   "external": false,
+   "slug": "london-t-bar-install-by-ffa",
+   "meta_description": "",
+   "pdf": "/ffa/files/news/FFA_T-Bar.pdf",
+   "info": [],
+   "body_html": "<br/>",
+   "images": [],
+   "embeds": []
+  },
+  {
+   "title": "Barmag Warehouse Club",
+   "href": "/news/barmag-warehouse-club/",
+   "image": "/ffa/files/news/clubwarehouse.jpg",
+   "external": false,
+   "slug": "barmag-warehouse-club",
+   "meta_description": "",
+   "pdf": "/ffa/files/news/Barmag_warehousearticle.pdf",
+   "info": [
+    "Bar Mag",
+    "February 2014",
+    "http://barmagazine.co.uk"
+   ],
+   "body_html": "<br/>",
+   "images": [],
+   "embeds": []
+  },
+  {
+   "title": "Pro sound news Early Article",
+   "href": "/news/pro-sound-news-early-article/",
+   "image": "/ffa/files/news/slimline.jpg",
+   "external": false,
+   "slug": "pro-sound-news-early-article",
+   "meta_description": "",
+   "pdf": "/ffa/files/news/FFA_Slimline_Marketing.pdf",
+   "info": [
+    "Slimline Marketing",
+    "http://www.psneurope.com"
+   ],
+   "body_html": "<br/>",
+   "images": [],
+   "embeds": []
+  },
+  {
+   "title": "Rockness Festival",
+   "href": "/news/rockness-festival/",
+   "image": "/ffa/files/news/rockness.jpg",
+   "external": false,
+   "slug": "rockness-festival",
+   "meta_description": "live music festival sound systems",
+   "pdf": "/ffa/files/news/FFA_Rockness.pdf",
+   "info": [
+    "July 2009",
+    "http://www.rockness.co.uk"
+   ],
+   "body_html": "<br/>",
+   "images": [],
+   "embeds": []
+  },
+  {
+   "title": "Bestival Review",
+   "href": "/news/bestival-review/",
+   "image": "/ffa/files/news/bestival_09.jpg",
+   "external": false,
+   "slug": "bestival-review",
+   "meta_description": "",
+   "pdf": "/ffa/files/news/FFA_Bestival_Review.pdf",
+   "info": [
+    "Audio pro",
+    "February 2008",
+    "http://www.audioprointernational.com"
+   ],
+   "body_html": "<br/>",
+   "images": [],
+   "embeds": []
+  },
+  {
+   "title": "DSP now available by FFA",
+   "href": "http://www.tidalmedia.co.uk/ffa/products/ffa-4004-dsp/",
+   "image": "/ffa/files/news/dsp.jpg",
+   "external": true
+  },
+  {
+   "title": "Secret Garden Summer by FFA",
+   "href": "http://www.secretgardenparty.com/",
+   "image": "/ffa/files/news/secret_garden.jpg",
+   "external": true
+  },
+  {
+   "title": "Jersey Live by FFA",
+   "href": "https://www.facebook.com/snapandcapture/photos/a.588500917856012.1073741859.140539679318807/588516621187775/?type=1&theater",
+   "image": "/ffa/files/news/jersey.jpg",
+   "external": true
+  },
+  {
+   "title": "Stereophonics - live sound by FFA",
+   "href": "/news/stereophonics-live-sound-by-ffa/",
+   "image": "/ffa/files/news/stereophonics_.jpg",
+   "external": false,
+   "slug": "stereophonics-live-sound-by-ffa",
+   "meta_description": "",
+   "pdf": "/ffa/files/news/TPIJAN14_Stereophonics.pdf",
+   "info": [
+    "TPI magazine"
+   ],
+   "body_html": "<br/>",
+   "images": [],
+   "embeds": []
+  },
+  {
+   "title": "Sancho Panza 2013",
+   "href": "/news/sancho-panza-2013/",
+   "image": "/ffa/files/news/sancho2013.jpg",
+   "external": false,
+   "slug": "sancho-panza-2013",
+   "meta_description": "",
+   "pdf": "",
+   "info": [],
+   "body_html": "<br/>",
+   "images": [],
+   "embeds": []
+  }
+ ]
+}
