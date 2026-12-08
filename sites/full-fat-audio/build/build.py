@@ -227,7 +227,7 @@ def footer():
  </div>
  <div class="wrap foot-base">
   <p>© {date.today().year} Full Fat Audio Ltd. <a href="/legal/">Legal</a> <a href="/weee/">WEEE</a></p>
-  <p class="credit">Website by <a href="https://hitchin.digital" rel="noopener">Hitchin Digital</a></p>
+  <p class="credit">Website by <a href="https://hitchin.digital" target="_blank" rel="noopener">Hitchin Digital</a></p>
  </div>
 </footer>'''
 
