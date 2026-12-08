@@ -94,7 +94,7 @@ nav.main a:hover::after{right:0}
 .stats strong{transition:transform .3s ease,color .3s}
 .stats div:hover strong{transform:translateY(-3px)}
 .stats div:hover span{color:var(--bone)}
-.stats span{transition:color .3s}
+.stats span{transition:color .3s;letter-spacing:.1em}
 .stats strong{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:48px;line-height:1}
 .stats strong em{font-style:normal;color:var(--red)}
 .stats span{display:block;color:var(--mute2);margin-top:8px}
@@ -120,7 +120,8 @@ ol.kit li:hover::after{opacity:1;transform:translate(0,-50%)}
 .mosaic{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .mosaic .wide{grid-column:span 2;aspect-ratio:16/10}
 .mosaic>*{overflow:hidden}
-.mosaic img{width:100%;height:100%;object-fit:cover}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.mosaic>div:hover img{transform:scale(1.06)}
 .mosaic .sq{aspect-ratio:1}
 .gym80{background:var(--red);display:flex;flex-direction:column;justify-content:space-between;padding:28px}
 .gym80 strong{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(30px,4.2vw,62px);line-height:.92;text-transform:uppercase}
@@ -257,7 +258,7 @@ footer.site .wrap{padding-block:80px 40px}
     </div>
     <div class="stats">
       <div><strong data-count="10500" data-suffix="+">10,500<em>+</em></strong><span class="mono">Square feet of training space</span></div>
-      <div><strong>3</strong><span class="mono">Floors · gym, studio, mats &amp; ring</span></div>
+      <div><strong>3</strong><span class="mono">Floors · gym, studio &amp; ring</span></div>
       <div><strong>7 <small style="font-size:24px">days</small></strong><span class="mono">Early, daytime &amp; evening access</span></div>
       <div><strong data-count="40" data-suffix="+">40<em>+</em></strong><span class="mono">Years of combined PT experience</span></div>
     </div>
