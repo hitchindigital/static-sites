@@ -1,0 +1,22 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "expressions",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  // Preview address for Expressions Photography. At launch add expressionsbyda.com + www (zone must be on Cloudflare).
+  "routes": [{ "pattern": "expressions.hitchin.build", "custom_domain": true }],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    // The Worker only runs for the contact form and a few old WordPress URLs (feed, categories); everything else is a free static asset.
+    "run_worker_first": ["/api/*", "/feed", "/feed/*", "/journal/feed", "/journal/feed/*", "/category/*"]
+  },
+  // Contact form: sends through Cloudflare Email Routing to a verified destination address
+  "send_email": [{ "name": "ENQUIRY", "destination_address": "hello@hitchin.group" }],
+  "ratelimits": [
+    { "name": "ENQUIRY_LIMIT", "namespace_id": "4204", "simple": { "limit": 5, "period": 60 } }
+  ]
+}
