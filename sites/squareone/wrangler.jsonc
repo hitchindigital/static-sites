@@ -1,0 +1,12 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "squareone",
+  "compatibility_date": "2026-12-01",
+  // Demo/pitch address for Square One Gym. At launch add squareonegym.co.uk + www (zone must be on Cloudflare).
+  "routes": [{ "pattern": "squareone.hitchin.build", "custom_domain": true }],
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
