@@ -21,7 +21,7 @@
   https://hitchin.digital
 
 -->
-<meta name="theme-color" content="#0f3a3f">
+<meta name="theme-color" content="#254f9e">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -33,7 +33,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -62,13 +62,13 @@
 </script>
 <style>
 :root{
-  --paper:#f7f4ee; --paper-2:#efe9df; --white:#fffdf9;
-  --ink:#13232a; --muted:#56656b; --line:#dcd5c9;
-  --teal:#0f3a3f; --teal-2:#16525a; --sage:#dbe6e0; --sage-2:#c3d6cc;
-  --amber:#c27b37; --amber-2:#e9a866; --blush:#f1dfcf;
+  --paper:#f5f8fc; --paper-2:#e9eff8; --white:#ffffff;
+  --ink:#152242; --muted:#55607a; --line:#d9e0ec;
+  --teal:#254f9e; --teal-2:#1d4185; --navy:#162d62; --sage:#e2eaf7; --sage-2:#c7d6f0;
+  --amber:#254f9e; --amber-2:#f3dc00; --yellow:#f3dc00; --blush:#fdf6c4;
   --r:22px; --wrap:1200px;
-  --serif:"Instrument Serif",Georgia,serif;
-  --sans:"Inter Tight",system-ui,-apple-system,sans-serif;
+  --serif:"Plus Jakarta Sans",system-ui,sans-serif;
+  --sans:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
@@ -77,11 +77,12 @@ body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);l
 img,svg{display:block;max-width:100%}
 a{color:inherit}
 .wrap{width:min(var(--wrap),100% - 2.5rem);margin-inline:auto}
-h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.01em;margin:0}
-h2{font-size:clamp(2.4rem,5vw,4rem)}
-h2 em,h1 em{color:var(--amber)}
-.eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--teal-2);display:inline-flex;align-items:center;gap:.6rem;margin-bottom:1.1rem}
-.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.08;letter-spacing:-.03em;margin:0}
+h3{font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(2.1rem,4.2vw,3.3rem)}
+h1 em,h2 em{font-style:normal;color:var(--teal);background:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 92%,transparent 92%);padding:0 .08em;margin:0 -.04em}
+.eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--teal);display:inline-flex;align-items:center;gap:.6rem;margin-bottom:1.1rem}
+.eyebrow::before{content:"";width:22px;height:4px;border-radius:4px;background:var(--yellow)}
 .lede{font-size:1.15rem;color:var(--muted);max-width:56ch}
 section{padding:clamp(4.5rem,9vw,7.5rem) 0}
 
@@ -96,13 +97,17 @@ section{padding:clamp(4.5rem,9vw,7.5rem) 0}
 .btn svg{width:18px;height:18px}
 
 /* header */
-.top{background:var(--teal);color:#d8e6e3;font-size:.85rem}
+.top{background:var(--navy);color:#d3ddf2;font-size:.85rem}
 .top .wrap{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;flex-wrap:wrap}
 .top a{text-decoration:none;color:#fff}
 .top span b{font-weight:500;color:#fff}
-header.nav{position:sticky;top:0;z-index:50;background:rgba(247,244,238,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
 header.nav.scrolled{border-color:var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;gap:1.5rem}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;gap:1.5rem}
+.logo img{height:70px;width:auto;filter:drop-shadow(0 4px 8px rgba(37,79,158,.18))}
+footer .logo img{height:72px}
+.btn-yellow{background:var(--yellow);color:var(--teal);font-weight:700}
+.btn-yellow:hover{background:#ffe81a}
 .logo{display:flex;align-items:center;gap:.7rem;text-decoration:none}
 .logo svg{width:46px;height:auto;color:var(--teal)}
 .logo strong{font-family:var(--serif);font-weight:400;font-size:1.55rem;line-height:1;display:block}
@@ -114,7 +119,7 @@ header.nav.scrolled{border-color:var(--line)}
 .menu .btn{padding:.7rem 1.2rem}
 .burger{display:none;background:none;border:0;padding:.5rem;cursor:pointer;color:var(--ink)}
 @media (max-width:900px){
-  .menu{position:fixed;inset:78px 0 auto 0;background:var(--paper);flex-direction:column;align-items:flex-start;padding:1.5rem 1.25rem 2rem;gap:1.2rem;border-bottom:1px solid var(--line);transform:translateY(-12px);opacity:0;visibility:hidden;pointer-events:none;transition:transform .3s,opacity .3s,visibility .3s}
+  .menu{position:fixed;inset:84px 0 auto 0;background:var(--paper);flex-direction:column;align-items:flex-start;padding:1.5rem 1.25rem 2rem;gap:1.2rem;border-bottom:1px solid var(--line);transform:translateY(-12px);opacity:0;visibility:hidden;pointer-events:none;transition:transform .3s,opacity .3s,visibility .3s}
   .menu.open{transform:none;opacity:1;visibility:visible;pointer-events:auto}
   .top span:first-child{display:none}
   .menu a{font-size:1.2rem}
@@ -124,19 +129,19 @@ header.nav.scrolled{border-color:var(--line)}
 /* hero */
 .hero{padding:clamp(3rem,7vw,6rem) 0 clamp(4rem,8vw,6.5rem);position:relative;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,5vw,5rem);align-items:center}
-.hero h1{font-size:clamp(3.2rem,7.6vw,6.6rem)}
+.hero h1{font-size:clamp(2.7rem,6vw,5rem)}
 .hero .lede{margin:1.6rem 0 2.2rem}
 .cta{display:flex;flex-wrap:wrap;gap:.8rem}
 .chips{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:2.6rem;padding-top:1.6rem;border-top:1px solid var(--line);font-size:.92rem;color:var(--muted)}
 .chips span{display:flex;align-items:center;gap:.5rem}
-.chips svg{width:18px;height:18px;color:var(--amber)}
+.chips svg{width:20px;height:20px;padding:3px;border-radius:50%;background:var(--yellow);color:var(--teal)}
 .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;z-index:-1}
 .blob.a{width:520px;height:520px;background:var(--sage-2);right:-120px;top:-80px}
 .blob.b{width:380px;height:380px;background:var(--blush);right:220px;bottom:-140px}
 
 /* eye chart card */
 .chart{background:var(--white);border-radius:28px;padding:2.4rem 2rem 2rem;box-shadow:0 40px 80px -40px rgba(19,35,42,.35),0 0 0 1px rgba(19,35,42,.05);text-align:center;position:relative;transform:rotate(1.5deg)}
-.chart .row{font-family:var(--serif);letter-spacing:.32em;line-height:1.15;color:var(--ink);padding-left:.32em;white-space:nowrap}
+.chart .row{font-family:var(--serif);font-weight:700;letter-spacing:.32em;line-height:1.15;color:var(--ink);padding-left:.32em;white-space:nowrap}
 .chart .r1{font-size:5.4rem;line-height:1}
 .chart .r2{font-size:3.1rem}
 .chart .r3{font-size:2rem}
@@ -146,7 +151,7 @@ header.nav.scrolled{border-color:var(--line)}
 .chart .row span{display:inline-block;opacity:0;transform:translateY(8px);animation:in .6s forwards}
 .chart .rule{height:1px;background:var(--line);margin:1.3rem 0 1rem}
 .chart .foot{display:flex;justify-content:space-between;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.chart .lens{position:absolute;width:150px;height:150px;border-radius:50%;border:10px solid var(--teal);right:-38px;bottom:-46px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.75),rgba(219,230,224,.35) 45%,rgba(194,123,55,.12));backdrop-filter:blur(2px) saturate(1.4);-webkit-backdrop-filter:blur(2px) saturate(1.4);box-shadow:0 20px 40px -18px rgba(15,58,63,.6);transform:rotate(-1.5deg)}
+.chart .lens{position:absolute;width:150px;height:150px;border-radius:50%;border:10px solid var(--teal);right:-38px;bottom:-46px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.75),rgba(219,230,224,.35) 45%,rgba(243,220,0,.18));backdrop-filter:blur(2px) saturate(1.4);-webkit-backdrop-filter:blur(2px) saturate(1.4);box-shadow:0 20px 40px -18px rgba(15,58,63,.6);transform:rotate(-1.5deg)}
 .chart .lens::before{content:"";position:absolute;width:46px;height:10px;background:var(--teal);left:-50px;top:40%;border-radius:6px}
 @keyframes in{to{opacity:1;transform:none}}
 @media (max-width:900px){
@@ -156,13 +161,13 @@ header.nav.scrolled{border-color:var(--line)}
 }
 
 /* marquee */
-.brands{background:var(--teal);color:#e9f0ee;padding:1.6rem 0;overflow:hidden}
+.brands{background:var(--navy);color:#e9f0ee;padding:1.6rem 0;overflow:hidden}
 .brands .label{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--amber-2);text-align:center;margin-bottom:.8rem}
 .track{display:flex;gap:3rem;width:max-content;animation:slide 48s linear infinite}
 .brands:hover .track{animation-play-state:paused}
-.track span{font-family:var(--serif);font-size:1.9rem;white-space:nowrap;display:flex;align-items:center;gap:3rem}
-.track span::after{content:"✦";font-size:.9rem;color:var(--amber-2)}
-.track span:nth-child(even){font-style:italic}
+.track span{font-family:var(--serif);font-size:1.5rem;font-weight:600;letter-spacing:-.01em;white-space:nowrap;display:flex;align-items:center;gap:3rem}
+.track span::after{content:"●";font-size:.5rem;color:var(--yellow)}
+.track span:nth-child(even){font-weight:400;opacity:.85}
 @keyframes slide{to{transform:translateX(-50%)}}
 
 /* services */
@@ -173,13 +178,13 @@ header.nav.scrolled{border-color:var(--line)}
 .card:hover{transform:translateY(-4px);box-shadow:0 30px 60px -35px rgba(19,35,42,.35)}
 .card .ic{width:54px;height:54px;border-radius:16px;background:var(--sage);display:grid;place-items:center;color:var(--teal);margin-bottom:1.4rem}
 .card .ic svg{width:26px;height:26px}
-.card h3{font-size:1.9rem;margin-bottom:.6rem}
+.card h3{font-size:1.4rem;margin-bottom:.6rem}
 .card p{color:var(--muted);margin:0;font-size:.98rem}
 .card .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.1rem}
 .card .tags span{font-size:.78rem;padding:.25rem .65rem;border-radius:999px;background:var(--paper-2);color:var(--ink)}
 .card.feature{background:var(--teal);color:#fff}
-.card.feature p{color:#c9dbd7}
-.card.feature .ic{background:rgba(255,255,255,.1);color:var(--amber-2)}
+.card.feature p{color:#cfdbf3}
+.card.feature .ic{background:var(--yellow);color:var(--teal)}
 .card.feature .tags span{background:rgba(255,255,255,.1);color:#fff}
 @media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.grid{grid-template-columns:1fr}}
@@ -190,21 +195,21 @@ header.nav.scrolled{border-color:var(--line)}
 .offer-cards{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
 .offer{border-radius:26px;padding:2.2rem 2rem;position:relative;overflow:hidden;min-height:330px;display:flex;flex-direction:column}
 .offer.o1{background:var(--white)}
-.offer.o2{background:var(--amber);color:#fff}
+.offer.o2{background:var(--yellow);color:var(--teal)}
 .offer .from{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
-.offer .price{font-family:var(--serif);font-size:5.4rem;line-height:1;margin:.4rem 0 .2rem}
+.offer .price{font-family:var(--serif);font-weight:800;letter-spacing:-.05em;font-size:4.8rem;line-height:1;margin:.4rem 0 .2rem}
 .offer .price sup{font-size:.45em;vertical-align:.9em;margin-right:.05em}
-.offer h3{font-size:1.7rem;margin-bottom:.5rem}
+.offer h3{font-size:1.35rem;margin-bottom:.5rem}
 .offer p{margin:0;font-size:.95rem;opacity:.85}
 .offer small{margin-top:auto;padding-top:1.2rem;font-size:.78rem;opacity:.7}
-.offer .ring{position:absolute;width:180px;height:180px;border-radius:50%;border:16px solid currentColor;opacity:.07;right:-50px;top:-50px}
+.offer .ring{position:absolute;width:180px;height:180px;border-radius:50%;border:16px solid currentColor;opacity:.08;right:-50px;top:-50px}
 @media (max-width:900px){.offers .wrap{grid-template-columns:1fr}}
 @media (max-width:560px){.offer-cards{grid-template-columns:1fr}.offer{min-height:0}}
 
 /* checker */
 .checker .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,6vw,5rem);align-items:start}
 .panel{background:var(--white);border-radius:28px;padding:clamp(1.6rem,4vw,2.6rem);box-shadow:0 30px 70px -45px rgba(19,35,42,.45);border:1px solid rgba(19,35,42,.05)}
-.panel h3{font-size:1.7rem;margin-bottom:.3rem}
+.panel h3{font-size:1.4rem;margin-bottom:.3rem}
 .panel .hint{color:var(--muted);font-size:.92rem;margin:0 0 1.3rem}
 .opts{display:flex;flex-wrap:wrap;gap:.55rem}
 .opts button{font:inherit;font-size:.93rem;padding:.65rem 1rem;border-radius:999px;border:1px solid var(--line);background:var(--paper);cursor:pointer;transition:all .2s;color:var(--ink)}
@@ -212,28 +217,28 @@ header.nav.scrolled{border-color:var(--line)}
 .opts button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
 .step{padding:1.3rem 0;border-top:1px solid var(--line)}
 .step:first-of-type{border-top:0;padding-top:0}
-.step .n{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:600;margin-bottom:.6rem}
+.step .n{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:.6rem}
 .result{margin-top:1.4rem;border-radius:18px;padding:1.3rem 1.4rem;display:none;gap:1rem;align-items:flex-start}
 .result.show{display:flex;animation:in .4s forwards}
 .result.yes{background:var(--sage);color:var(--teal)}
 .result.no{background:var(--paper-2)}
-.result strong{font-family:var(--serif);font-size:1.6rem;font-weight:400;display:block;line-height:1.1;margin-bottom:.2rem}
+.result strong{font-family:var(--serif);font-size:1.25rem;font-weight:700;display:block;line-height:1.1;margin-bottom:.2rem}
 .result p{margin:0 0 .8rem;font-size:.95rem}
 .result svg{flex:none;width:30px;height:30px;margin-top:.2rem}
 .small{font-size:.8rem;color:var(--muted);margin-top:1.2rem}
 @media (max-width:900px){.checker .wrap{grid-template-columns:1fr}}
 
 /* about */
-.about{background:var(--teal);color:#e7efed;position:relative;overflow:hidden}
+.about{background:var(--navy);color:#e7edf9;position:relative;overflow:hidden}
 .about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
-.about .eyebrow{color:var(--amber-2)}
-.about h2 em{color:var(--amber-2)}
-.about p{color:#c3d6d2}
-.big30{font-family:var(--serif);font-size:clamp(10rem,24vw,19rem);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(233,168,102,.75);position:relative}
+.about .eyebrow{color:var(--yellow)}
+.about h2 em{color:var(--navy);background:var(--yellow);padding:0 .2em;margin:0;border-radius:.15em}
+.about p{color:#c3cfe8}
+.big30{font-family:var(--serif);font-weight:800;letter-spacing:-.06em;font-size:clamp(9rem,21vw,16rem);line-height:.8;color:transparent;-webkit-text-stroke:2px var(--yellow);position:relative}
 .big30 span{display:block;font-family:var(--sans);font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;-webkit-text-stroke:0;color:var(--amber-2);margin-top:1.4rem;line-height:1.5}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.14)}
-.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:2.6rem;color:#fff;line-height:1}
-.stats span{font-size:.85rem;color:#a9c3be}
+.stats b{display:block;font-family:var(--serif);font-weight:700;font-size:2.2rem;color:#fff;line-height:1}
+.stats span{font-size:.85rem;color:#a7b6d8}
 .lenses{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.8rem}
 .lenses span{border:1px solid rgba(255,255,255,.2);padding:.4rem .9rem;border-radius:999px;font-size:.85rem}
 @media (max-width:900px){.about .wrap{grid-template-columns:1fr}.big30{font-size:9rem}}
@@ -242,13 +247,13 @@ header.nav.scrolled{border-color:var(--line)}
 .mood{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:1rem;margin-top:3rem}
 .tile{border-radius:var(--r);position:relative;overflow:hidden;padding:1.5rem;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;color:var(--ink);transition:transform .35s}
 .tile:hover{transform:scale(.985)}
-.tile h3{font-size:2rem}
+.tile h3{font-size:1.5rem}
 .tile p{margin:.2rem 0 0;font-size:.88rem;opacity:.75}
 .tile svg.g{position:absolute;top:1.6rem;left:1.6rem;right:1.6rem;width:calc(100% - 3.2rem);height:auto;opacity:.9}
-.t1{grid-column:span 2;grid-row:span 2;background:linear-gradient(150deg,#dbe6e0,#b9cfc5)}
+.t1{grid-column:span 2;grid-row:span 2;background:linear-gradient(150deg,#e2eaf7,#bcd0f0)}
 .t2{background:var(--blush)}
-.t3{background:linear-gradient(160deg,#f6c993,#e09a57)}
-.t4{background:var(--ink);color:#fff;grid-column:span 2}
+.t3{background:linear-gradient(160deg,#fbec5a,#f3dc00)}
+.t4{background:var(--navy);color:#fff;grid-column:span 2}
 .t5{background:var(--white);grid-column:span 2}
 .t6{background:var(--sage-2)}
 .t7{background:var(--paper-2)}
@@ -261,7 +266,7 @@ header.nav.scrolled{border-color:var(--line)}
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:3rem}
 .practice{background:var(--white);border-radius:28px;padding:clamp(1.6rem,4vw,2.6rem);display:grid;gap:1.4rem}
 .practice header{display:flex;justify-content:space-between;align-items:start;gap:1rem}
-.practice h3{font-size:2.6rem}
+.practice h3{font-size:2rem}
 .status{font-size:.82rem;padding:.35rem .8rem;border-radius:999px;background:var(--paper-2);white-space:nowrap;display:inline-flex;align-items:center;gap:.45rem}
 .status::before{content:"";width:8px;height:8px;border-radius:50%;background:#999}
 .status.open{background:#e1efe6;color:#1f6b3e}.status.open::before{background:#2f9e5b;box-shadow:0 0 0 4px rgba(47,158,91,.18)}
@@ -277,17 +282,17 @@ header.nav.scrolled{border-color:var(--line)}
 @media (max-width:860px){.pgrid{grid-template-columns:1fr}}
 
 /* booking */
-.book .wrap{background:var(--ink);color:#fff;border-radius:34px;padding:clamp(2.2rem,6vw,4.5rem);display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center;position:relative;overflow:hidden}
-.book h2 em{color:var(--amber-2)}
-.book p{color:#b8c6ca}
-.book .eyebrow{color:var(--amber-2)}
+.book .wrap{background:var(--navy);color:#fff;border-radius:34px;padding:clamp(2.2rem,6vw,4.5rem);display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center;position:relative;overflow:hidden}
+.book h2 em{color:var(--navy);background:var(--yellow);padding:0 .2em;margin:0;border-radius:.15em}
+.book p{color:#bfcbe6}
+.book .eyebrow{color:var(--yellow)}
 .slot{background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.25);border-radius:22px;padding:1.6rem;text-align:center}
 .slot .days{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;margin:1rem 0}
 .slot .days span{padding:.6rem 0;border-radius:12px;background:rgba(255,255,255,.07);font-size:.8rem}
-.slot .days span b{display:block;font-family:var(--serif);font-size:1.5rem;font-weight:400}
+.slot .days span b{display:block;font-family:var(--serif);font-size:1.4rem;font-weight:700}
 .slot .days span.on{background:var(--amber-2);color:var(--ink)}
-.slot small{color:#8fa3a8;font-size:.78rem}
-.book .glow{position:absolute;width:420px;height:420px;border-radius:50%;background:var(--teal-2);filter:blur(90px);opacity:.6;right:-120px;top:-160px}
+.slot small{color:#94a5cc;font-size:.78rem}
+.book .glow{position:absolute;width:420px;height:420px;border-radius:50%;background:var(--teal);filter:blur(90px);opacity:.6;right:-120px;top:-160px}
 .book .wrap>*:not(.glow){position:relative}
 @media (max-width:860px){.book .wrap{grid-template-columns:1fr}}
 
@@ -319,17 +324,14 @@ footer a:hover{text-decoration:underline}
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a href="#" class="logo" aria-label="Christopher’s Opticians home">
-      <svg viewBox="0 0 64 28" fill="none" stroke="currentColor" stroke-width="3.2" aria-hidden="true"><circle cx="14" cy="14" r="11"/><circle cx="50" cy="14" r="11"/><path d="M25 12.5c2.2-2.4 11.8-2.4 14 0" stroke-linecap="round"/></svg>
-      <span><strong>Christopher’s</strong><small>Opticians</small></span>
-    </a>
+    <a href="#" class="logo" aria-label="Christopher’s Opticians home"><img src="/logo.svg" alt="Christopher’s Opticians" width="148" height="70"></a>
     <nav class="menu" id="menu" aria-label="Main">
       <a href="#services">Eye care</a>
       <a href="#frames">Frames</a>
       <a href="#free-test">Free eye tests</a>
       <a href="#about">About</a>
       <a href="#practices">Practices</a>
-      <a href="#book" class="btn btn-primary">Book an eye test</a>
+      <a href="#book" class="btn btn-yellow">Book an eye test</a>
     </nav>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
@@ -518,7 +520,7 @@ footer a:hover{text-decoration:underline}
     <div class="rv">
       <div class="eyebrow">Meet Christopher</div>
       <h2>Owned and run by a <em>real</em> optician.</h2>
-      <p class="lede" style="margin-top:1.4rem;color:#c3d6d2">Christopher Saliba FBDO qualified as a Dispensing Optician in 1982 and opened his own practice in 1996. Three decades on, Christopher’s is still independent and still personal. You’ll be looked after by people who know you, not a different face every visit.</p>
+      <p class="lede" style="margin-top:1.4rem;color:#c3cfe8">Christopher Saliba FBDO qualified as a Dispensing Optician in 1982 and opened his own practice in 1996. Three decades on, Christopher’s is still independent and still personal. You’ll be looked after by people who know you, not a different face every visit.</p>
       <p>Our independence means we can offer a far wider choice of frames and lens types than the chains, and recommend what’s genuinely best for your eyes and your budget.</p>
       <div class="lenses"><span>Zeiss</span><span>Essilor</span><span>Hoya</span><span>Seiko</span></div>
       <div class="stats">
@@ -541,15 +543,15 @@ footer a:hover{text-decoration:underline}
     </div>
     <div class="mood">
       <a href="#book" class="tile t1 rv">
-        <svg class="g" viewBox="0 0 200 70" fill="none" stroke="#0f3a3f" stroke-width="5"><rect x="8" y="12" width="76" height="50" rx="20"/><rect x="116" y="12" width="76" height="50" rx="20"/><path d="M84 30c10-8 22-8 32 0" stroke-linecap="round"/></svg>
+        <svg class="g" viewBox="0 0 200 70" fill="none" stroke="#254f9e" stroke-width="5"><rect x="8" y="12" width="76" height="50" rx="20"/><rect x="116" y="12" width="76" height="50" rx="20"/><path d="M84 30c10-8 22-8 32 0" stroke-linecap="round"/></svg>
         <h3>Designer</h3><p>Jaeger, Radley London, William Morris London, Elle and more</p>
       </a>
       <a href="#book" class="tile t2 rv">
-        <svg class="g" viewBox="0 0 200 70" fill="none" stroke="#c27b37" stroke-width="5"><circle cx="46" cy="36" r="30"/><circle cx="154" cy="36" r="30"/><path d="M76 32c16-8 32-8 48 0" stroke-linecap="round"/></svg>
+        <svg class="g" viewBox="0 0 200 70" fill="none" stroke="#254f9e" stroke-width="5"><circle cx="46" cy="36" r="30"/><circle cx="154" cy="36" r="30"/><path d="M76 32c16-8 32-8 48 0" stroke-linecap="round"/></svg>
         <h3>Classic</h3><p>Timeless shapes</p>
       </a>
       <a href="#book" class="tile t3 rv">
-        <svg class="g" viewBox="0 0 200 70" fill="#13232a" stroke="#13232a" stroke-width="4"><path d="M8 14h78c0 30-10 46-40 46S8 44 8 14ZM114 14h78c0 30-10 46-38 46s-40-16-40-46Z"/><path d="M86 22c10-6 18-6 28 0" fill="none"/></svg>
+        <svg class="g" viewBox="0 0 200 70" fill="#162d62" stroke="#162d62" stroke-width="4"><path d="M8 14h78c0 30-10 46-40 46S8 44 8 14ZM114 14h78c0 30-10 46-38 46s-40-16-40-46Z"/><path d="M86 22c10-6 18-6 28 0" fill="none"/></svg>
         <h3>Sunwear</h3><p>Prescription sunglasses</p>
       </a>
       <a href="#book" class="tile t4 rv">
@@ -557,15 +559,15 @@ footer a:hover{text-decoration:underline}
         <h3 style="color:#fff">Sports &amp; active</h3><p>Police, FILA, Superdry and Range Rover</p>
       </a>
       <a href="#book" class="tile t5 rv">
-        <svg class="g" viewBox="0 0 400 70" fill="none" stroke="#16525a" stroke-width="4" style="max-width:320px"><circle cx="110" cy="36" r="28"/><circle cx="290" cy="36" r="28"/><path d="M138 32c40-12 84-12 124 0M82 30 40 20M318 30l42-10" stroke-linecap="round"/></svg>
+        <svg class="g" viewBox="0 0 400 70" fill="none" stroke="#254f9e" stroke-width="4" style="max-width:320px"><circle cx="110" cy="36" r="28"/><circle cx="290" cy="36" r="28"/><path d="M138 32c40-12 84-12 124 0M82 30 40 20M318 30l42-10" stroke-linecap="round"/></svg>
         <h3>Kids’ frames</h3><p>Tough, comfy and fun. Free with an NHS voucher for under-16s</p>
       </a>
       <a href="#book" class="tile t6 rv">
-        <svg class="g" viewBox="0 0 200 70" fill="none" stroke="#0f3a3f" stroke-width="3"><path d="M10 20h76v20c0 14-10 22-38 22S10 54 10 40ZM114 20h76v20c0 14-10 22-38 22s-38-8-38-22Z"/><path d="M86 26c10-6 18-6 28 0"/></svg>
+        <svg class="g" viewBox="0 0 200 70" fill="none" stroke="#254f9e" stroke-width="3"><path d="M10 20h76v20c0 14-10 22-38 22S10 54 10 40ZM114 20h76v20c0 14-10 22-38 22s-38-8-38-22Z"/><path d="M86 26c10-6 18-6 28 0"/></svg>
         <h3>Lightweight</h3><p>Rimless &amp; semi-rimless</p>
       </a>
       <a href="#book" class="tile t7 rv">
-        <svg class="g" viewBox="0 0 200 70" fill="none" stroke="#c27b37" stroke-width="5"><path d="M14 18 46 10l40 10-6 32H22ZM114 20l40-10 32 8-8 34h-58Z"/><path d="M86 26c10-6 18-6 28 0"/></svg>
+        <svg class="g" viewBox="0 0 200 70" fill="none" stroke="#254f9e" stroke-width="5"><path d="M14 18 46 10l40 10-6 32H22ZM114 20l40-10 32 8-8 34h-58Z"/><path d="M86 26c10-6 18-6 28 0"/></svg>
         <h3>Statement</h3><p>Bold colours &amp; shapes</p>
       </a>
     </div>
@@ -628,14 +630,14 @@ footer a:hover{text-decoration:underline}
     <div>
       <div class="eyebrow">Book online</div>
       <h2>Your next eye test, <em>sorted</em> in a minute.</h2>
-      <p class="lede" style="color:#b8c6ca;margin-top:1.2rem">Choose your practice, pick a time that suits you and you’re done. Prefer to chat? Call either practice and we’ll find you a slot.</p>
+      <p class="lede" style="color:#bfcbe6;margin-top:1.2rem">Choose your practice, pick a time that suits you and you’re done. Prefer to chat? Call either practice and we’ll find you a slot.</p>
       <div class="cta" style="margin-top:1.8rem">
         <a href="tel:+441438314538" class="btn btn-amber">Stevenage 01438 314538</a>
         <a href="tel:+441438816306" class="btn btn-ghost" style="border-color:#fff;color:#fff">Knebworth 01438 816306</a>
       </div>
     </div>
     <div class="slot" aria-label="Online booking preview">
-      <div style="font-family:var(--serif);font-size:1.6rem">Choose a day</div>
+      <div style="font-family:var(--serif);font-size:1.25rem;font-weight:700">Choose a day</div>
       <div class="days" id="days"></div>
       <small>Live online booking will appear here</small>
     </div>
@@ -647,10 +649,7 @@ footer a:hover{text-decoration:underline}
   <div class="wrap">
     <div class="fgrid">
       <div>
-        <a href="#" class="logo" aria-label="Christopher’s Opticians">
-          <svg viewBox="0 0 64 28" fill="none" stroke="currentColor" stroke-width="3.2" aria-hidden="true" style="width:46px;color:var(--teal)"><circle cx="14" cy="14" r="11"/><circle cx="50" cy="14" r="11"/><path d="M25 12.5c2.2-2.4 11.8-2.4 14 0" stroke-linecap="round"/></svg>
-          <span><strong>Christopher’s</strong><small>Opticians</small></span>
-        </a>
+        <a href="#" class="logo" aria-label="Christopher’s Opticians"><img src="/logo.svg" alt="Christopher’s Opticians" width="153" height="72"></a>
         <p style="color:var(--muted);max-width:34ch;margin-top:1.2rem">Independent opticians serving Stevenage, Knebworth and the surrounding villages since 1996.</p>
       </div>
       <div>
