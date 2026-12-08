@@ -1,0 +1,12 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "brookers",
+  "compatibility_date": "2026-12-01",
+  // Concept preview for T. Brooker & Sons (tbrooker.co.uk). Old Squarespace URLs are mapped in public/_redirects.
+  "routes": [{ "pattern": "brookers.hitchin.build", "custom_domain": true }],
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
