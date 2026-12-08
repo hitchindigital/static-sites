@@ -219,7 +219,7 @@ def footer(path=''):
 <div class="cards-ok">{ic('card')}We accept all major UK cards</div></div>
 </div>
 <div class="f-bottom"><div>© {YEAR} J-Clean. VAT No. {BIZ['vat']} · Registered in England No. {BIZ['reg']} · Registered Office: {E(BIZ['addr'])}</div>
-<div class="legal"><a href="/terms/">Terms of use</a><a href="/privacy/">Privacy policy</a><span>Website by <a href="https://hitchin.digital" rel="noopener">Hitchin Digital</a></span></div></div>
+<div class="legal"><a href="/terms/">Terms of use</a><a href="/privacy/">Privacy policy</a><span>Website by <a href="https://hitchin.digital" target="_blank" rel="noopener">Hitchin Digital</a></span></div></div>
 </div></footer>
 <div class="mbar"><a class="btn btn-ghost" href="tel:{BIZ['phone_tel']}">{ic('phone')}Call</a><a class="btn" href="/contact/">{ic('send')}Free quote</a></div>'''
 
