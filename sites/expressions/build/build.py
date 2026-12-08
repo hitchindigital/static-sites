@@ -16,23 +16,38 @@ YEAR = date.today().year
 
 C = json.load(open(os.path.join(HERE, 'content.json')))
 DIMS = json.load(open(os.path.join(HERE, 'images.json')))
-GAL = C['galleries']
+ALL = C['galleries']                       # every photo on the old site (images kept for swapping in during review)
+CURATED = json.load(open(os.path.join(HERE, 'curated.json')))   # the slimmed-down selection shown on the site, in display order
+GAL = {k: [next(i for i in ALL[k] if i['slug'] == s) for s in CURATED[k]] for k in ALL}
 POSTS = C['posts']
 
 def slug(fn):
     return re.sub(r'-+', '-', re.sub(r'[^a-z0-9]+', '-', re.sub(r'\.\w+$', '', fn).lower())).strip('-')
-BY_SLUG = {i['slug']: (k, i) for k, g in GAL.items() for i in g}
+BY_SLUG = {i['slug']: (k, i) for k, g in ALL.items() for i in g}
+
+# Dennis's articles on Macfilos (third-party site). Listed and linked from the Journal; the full text can be brought
+# across once Dennis supplies it (keep a canonical link to Macfilos for any article that stays published there).
+ELSEWHERE = [
+    ('A Passion for Leica: Not a Leica photographer but a photographer with a Leica', 'https://www.macfilos.com/2025/03/18/a-passion-for-leica/', '2025-03-18', 'Why an engineer\u2019s eye keeps coming back to Leica.'),
+    ('National Tea Day: A visit to the home of Ceylon Tea', 'https://www.macfilos.com/2023/04/21/national-tea-day-a-visit-to-the-home-of-ceylon-tea/', '2023-04-21', 'From the British cuppa to the tea estates of Sri Lanka\u2019s Hill Country.'),
+    ('Mazarron Mines: A photographer\u2019s candy store on the Costa Calida', 'https://www.macfilos.com/2022/12/30/mazarron-mines-a-photographers-candy-shop-on-the-costa-calida/', '2022-12-30', 'The moonscape of an abandoned mine in Murcia.'),
+    ('Orford Ness Peninsula: A dark and brooding place on the Suffolk coast of England', 'https://www.macfilos.com/2022/12/19/orford-ness-peninsular-a-dark-and-brooding-place-on-the-suffolk-coast-of-england/', '2022-12-19', 'An eerie, hard-to-reach corner of the Suffolk coast.'),
+    ('Kolkata: City of Joy in pictures', 'https://www.macfilos.com/2021/02/05/kolkata-city-of-joy-in-pictures/', '2021-02-05', 'Looking back over several visits to Kolkata.'),
+    ('Under threat: Artisanal oil drilling in Myanmar', 'https://www.macfilos.com/2020/12/18/under-threat-artisanal-oil-drilling-in-myanmar/', '2020-12-18', 'Hand-dug oil wells along the Irrawaddy, and a way of life in decline.'),
+    ('Up, Up and Away: Hot air ballooning in Myanmar', 'https://www.macfilos.com/2020/11/13/up-up-and-away-hot-air-ballooning-in-myanmar/', '2020-11-13', 'Myanmar from the basket of a balloon.'),
+    ('Chile: One of the world\u2019s greatest destinations for photographers', 'https://www.macfilos.com/2020/10/23/chile-one-of-the-worlds-greatest-destinations-for-photographers/', '2020-10-23', 'Deserts, glaciers and Patagonia: the case for Chile.'),
+]
 
 COLLECTIONS = [
     dict(key='travels', name='Travels', path='/travels/', cover='myanmar-lake-inle-fisherman',
-         blurb='People and places from more than twenty countries, with a lifelong pull towards South and South East Asia and, more recently, South America.',
-         lede='Portraits, street scenes and landscapes from more than twenty countries, from the ghats of Kolkata and the markets of Old Dhaka to the Hunza Valley, Lake Inle and the Atacama Desert.'),
+         blurb='People and places across Asia, South America and beyond, with a lifelong pull towards South and South East Asia and, more recently, South America.',
+         lede='A selection of portraits, street scenes and landscapes, from the ghats of Kolkata and the ferries of Dhaka to the Hunza Valley, Lake Inle and the Atacama Desert.'),
     dict(key='jazz', name='Jazz', path='/jazz/', cover='mose-allison-brecon-jazz-festival',
          blurb='Musicians in the moment, on stage at festivals and clubs from Scarborough and Brecon to Funchal and the Azores.',
-         lede='Musicians in the moment at Love Supreme, Brecon, Scarborough, Funchal, Angrajazz and the clubs in between, from Pharoah Sanders and Hugh Masekela to the best of today’s British scene.'),
+         lede='A selection of musicians in the moment at Love Supreme, Brecon, Scarborough, Funchal, Angrajazz and the clubs in between, from Pharoah Sanders and Hugh Masekela to the best of today’s British scene.'),
     dict(key='more', name='Abstractions & More', path='/more/', cover='spike',
          blurb='Texture, form, light and colour: rust, rock, architecture and the details most people walk straight past.',
-         lede='Texture, form, light and colour. Rust and rock art, architecture and reflections, snowfields and shorelines: the details most people walk straight past.'),
+         lede='Texture, form, light and colour. Rock art and architecture, reflections, pattern and snowfields: the details most people walk straight past.'),
 ]
 COL = {c['key']: c for c in COLLECTIONS}
 NAV = [('Travels', '/travels/'), ('Jazz', '/jazz/'), ('Abstractions & More', '/more/'), ('Journal', '/journal/'), ('About', '/about/'), ('Get in Touch', '/contact/')]
@@ -161,8 +176,9 @@ def words(p):
 # ---------------------------------------------------------------- home
 def home():
     # (photo, collection page, focal point for narrow screens)
-    hero = [('myanmar-lake-inle-fishing', '/travels/', '68%'), ('gregory-porter-brecon-jazz-festival', '/jazz/', '42%'), ('pakistan-hunza-valley2', '/travels/', '50%'),
-            ('contour2', '/more/', '40%'), ('chile-patagonia-torres-del-paine', '/travels/', '55%'), ('india-kolkata-porter-mg-road', '/travels/', '58%')]
+    # Led by the abstracts, as promised in the quote, with one each from Travels and Jazz to show the range.
+    hero = [('contour2', '/more/', '40%'), ('parabola', '/more/', '50%'), ('torrent', '/more/', '45%'), ('myanmar-lake-inle-fishing', '/travels/', '68%'),
+            ('stride', '/more/', '60%'), ('bahia-1', '/more/', '50%'), ('gregory-porter-brecon-jazz-festival', '/jazz/', '42%'), ('majorelle3', '/more/', '50%')]
     slides, dots = '', ''
     for n, (s, u, fx) in enumerate(hero):
         k, i = BY_SLUG[s]
@@ -192,7 +208,7 @@ def home():
   <div class="hero-in"><div class="wrap">
     <div>
       <p class="eyebrow">The photography of Dennis Anguige FRPS</p>
-      <h1 class="lc">Travel, jazz &amp; the art in everyday things</h1>
+      <h1 class="lc">The art in everyday things, travel &amp; jazz</h1>
       <div class="hero-actions"><a class="btn light" href="#work">View the collections {ARROW}</a></div>
     </div>
     <div><div class="hero-cap"><span class="c"></span></div><div class="dots">{dots}</div></div>
@@ -207,7 +223,7 @@ def home():
       <p class="big">Expressions is the home of Dennis Anguige’s photography: <em>more than 45 years of looking closely</em> at people, music and the world’s quieter details.</p>
       <div class="stats">
         <div><b>45+</b><span>Years behind<br>the camera</span></div>
-        <div><b>{total}</b><span>Photographs<br>in the collections</span></div>
+        <div><b>{total}</b><span>Favourite<br>photographs</span></div>
         <div><b>{countries}</b><span>Countries in<br>Travels</span></div>
       </div>
       <a class="link" href="/about/">About Dennis {ARROW}</a>
@@ -243,6 +259,8 @@ def home():
   </div>
 </section>
 
+{instagram()}
+
 {cta('india-kolkata-hooghly-river')}'''
     ld = json.dumps({"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "name": "Expressions Photography", "url": SITE_URL + "/"},
@@ -252,6 +270,19 @@ def home():
     page('/', 'Expressions Photography by Dennis Anguige FRPS | Travel, Jazz & Abstract Photography',
          'The photography of Dennis Anguige FRPS: travel portraits and landscapes, live jazz, and abstract images from over 45 years behind the camera.',
          body, cls='home', extra=extra)
+
+def instagram():
+    # Live feed: site.js asks /api/instagram for the latest posts (needs IG_TOKEN set on the Worker, see README).
+    # Until it's connected, or if Instagram is down, these photos from the collections show, linking to his profile.
+    fallback = ['majorelle2', 'india-kolkata-flower-seller', 'joshua-redman2-funchal-jazz-festival', 'rust3', 'chile-atacama-desert-moon-valley', 'vimala-rowe-scarborough-jazz-festival']
+    tiles = ''.join(f'<a href="{SOCIAL[0][1]}" rel="noopener" target="_blank">{img(s, "s", BY_SLUG[s][1]["title"], sizes="(max-width:760px) 33vw, 220px")}</a>' for s in fallback)
+    return f'''<section class="sec tight ig">
+  <div class="wrap">
+    <div class="sec-head rv"><div><p class="eyebrow">On Instagram</p><h2 class="lc">@expressionsbyda</h2><p>New work, as it happens.</p></div>
+      <a class="link" href="{SOCIAL[0][1]}" rel="noopener" target="_blank">Follow on Instagram {ARROW}</a></div>
+    <div class="ig-grid rv" data-ig>{tiles}</div>
+  </div>
+</section>'''
 
 def cta(s):
     return f'''<section class="cta">
@@ -300,11 +331,16 @@ def gallery(c):
 # ---------------------------------------------------------------- journal
 def journal():
     cards = ''.join(post_card(p) for p in POSTS)
+    elsewhere = ''.join(f'<li><a href="{u}" rel="noopener" target="_blank"><time datetime="{d}">{fmt_date(d)}</time><b>{e(t)}</b><span>{e(s)}</span>{ARROW}</a></li>' for t, u, d, s in ELSEWHERE)
     body = f'''<section class="phead"><div class="wrap">
   <p class="eyebrow">Journal</p><h1>Journal</h1>
   <p class="lede">Festival reviews, travel stories and the occasional digression, written by Dennis to go with the photographs.</p>
 </div></section>
-<section style="padding-bottom:clamp(80px,10vw,140px)"><div class="wrap"><div class="posts list">{cards}</div></div></section>'''
+<section style="padding-bottom:clamp(60px,7vw,100px)"><div class="wrap"><div class="posts list">{cards}</div></div></section>
+<section class="sec stone" id="elsewhere"><div class="wrap">
+  <div class="sec-head rv"><div><p class="eyebrow">Elsewhere</p><h2 class="lc">Also published on Macfilos</h2><p>Dennis also writes for Macfilos. These articles are published there.</p></div></div>
+  <ul class="elsewhere rv">{elsewhere}</ul>
+</div></section>'''
     page('/journal/', 'Journal | Expressions Photography by Dennis Anguige', 'Jazz festival reviews and travel stories from photographer Dennis Anguige FRPS.', body)
 
 def figs(files, title):

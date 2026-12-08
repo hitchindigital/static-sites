@@ -1,6 +1,7 @@
 /*
  * Expressions Photography Worker
  *  - POST /api/enquiry : emails the contact form through Cloudflare Email Routing (send_email binding ENQUIRY).
+ *  - GET /api/instagram : latest Instagram posts for the home page (needs the IG_TOKEN secret; cached for an hour).
  *  - Old WordPress feed and category URLs : 301 to the journal.
  *  - Everything else: static files from ./public (the Worker only runs for the routes listed in wrangler.jsonc).
  *
@@ -81,13 +82,32 @@ async function enquiry(request, env) {
   return json({ ok: true });
 }
 
+async function instagram(request, env, ctx) {
+  const empty = json({ posts: [] });
+  if (!env.IG_TOKEN) return empty;
+  const cache = caches.default, key = new Request(new URL('/api/instagram', request.url).toString());
+  const hit = await cache.match(key);
+  if (hit) return hit;
+  try {
+    const r = await fetch(`https://graph.instagram.com/me/media?fields=id,media_type,media_url,thumbnail_url,permalink,caption&limit=12&access_token=${encodeURIComponent(env.IG_TOKEN)}`);
+    if (!r.ok) { console.log('instagram', r.status); return empty; }
+    const d = await r.json();
+    const posts = (d.data || []).map(p => ({ image: p.media_type === 'VIDEO' ? p.thumbnail_url : p.media_url, permalink: p.permalink, caption: p.caption || '' }))
+      .filter(p => p.image && /^https:\/\/[^/]+\.(cdninstagram\.com|fbcdn\.net)\//.test(p.image) && /^https:\/\/www\.instagram\.com\//.test(p.permalink));
+    const res = new Response(JSON.stringify({ posts }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
+    ctx.waitUntil(cache.put(key, res.clone()));
+    return res;
+  } catch (err) { console.log('instagram failed', err && err.message); return empty; }
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/api/enquiry') {
       if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
       return enquiry(request, env);
     }
+    if (url.pathname === '/api/instagram') return instagram(request, env, ctx);
     if (url.hostname === 'www.expressionsbyda.com') {
       url.hostname = 'expressionsbyda.com';
       return Response.redirect(url.toString(), 301);

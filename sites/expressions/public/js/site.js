@@ -113,6 +113,17 @@
     if (location.hash.length > 1) { const a = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (a && a.matches('[data-lb]')) open(a); }
   }
 
+  /* Instagram feed: swap the fallback tiles for his latest posts when the Worker has a token */
+  const ig = $('[data-ig]');
+  if (ig) {
+    fetch('/api/instagram').then(r => r.ok ? r.json() : null).then(d => {
+      const posts = d && Array.isArray(d.posts) ? d.posts.slice(0, 6) : [];
+      if (posts.length < 6) return;
+      const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      ig.innerHTML = posts.map(p => `<a href="${esc(p.permalink)}" rel="noopener" target="_blank"><img src="${esc(p.image)}" alt="${esc((p.caption || 'Instagram post').slice(0, 120))}" loading="lazy" decoding="async"></a>`).join('');
+    }).catch(() => {});
+  }
+
   /* contact form */
   const form = $('#cform');
   if (form) {
