@@ -5,7 +5,17 @@
 
   /* Sticky header shadow */
   const hdr = $('.header');
-  const onScroll = () => hdr && hdr.classList.toggle('scrolled', window.scrollY > 10);
+  // Header height never changes (no layout shift), and on/off thresholds differ so it can't flicker at the boundary.
+  let scrolled = false, ticking = false;
+  const onScroll = () => {
+    if (ticking || !hdr) return; ticking = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY;
+      const next = scrolled ? y > 4 : y > 48;
+      if (next !== scrolled) { scrolled = next; hdr.classList.toggle('scrolled', scrolled); }
+      ticking = false;
+    });
+  };
   onScroll(); addEventListener('scroll', onScroll, { passive: true });
 
   /* Mobile drawer */

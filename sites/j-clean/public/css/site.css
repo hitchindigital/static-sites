@@ -78,11 +78,10 @@ em.accent,h1 em,h2 em{font-style:italic;color:var(--brand);font-weight:500}
 .stars svg{width:14px;height:14px}
 .header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.9);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid transparent;transition:border-color .25s,box-shadow .25s}
 .header.scrolled{border-color:var(--line);box-shadow:0 6px 24px rgba(36,31,66,.06)}
-.header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:84px;transition:height .25s var(--ease)}
-.header.scrolled .wrap{height:70px}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:84px}
 .brand{display:block;flex:none}
-.brand img{width:178px;height:auto;transition:width .25s var(--ease)}
-.header.scrolled .brand img{width:154px}
+.brand img{width:178px;height:auto;transform-origin:left center;transition:transform .25s var(--ease)}
+.header.scrolled .brand img{transform:scale(.88)}
 .nav{display:flex;align-items:center;gap:4px}
 .nav>ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
 .nav a.nl,.nav button.nl{display:inline-flex;align-items:center;gap:4px;padding:10px 13px;border-radius:10px;font:600 .98rem/1 var(--sans);color:var(--ink);text-decoration:none;background:none;border:0;cursor:pointer}
@@ -125,7 +124,7 @@ em.accent,h1 em,h2 em{font-style:italic;color:var(--brand);font-weight:500}
 @media (max-width:1120px){.nav>ul{display:none}.burger{display:inline-flex}.hdr-phone{display:none}}
 @media (max-width:640px){
   .topbar .tb-l{display:none}.topbar .wrap{justify-content:center}.topbar .tb-r{gap:16px}.topbar .tb-email{display:none}
-  .header .wrap{height:68px}.brand img{width:140px}.header.scrolled .brand img{width:132px}.header.scrolled .wrap{height:62px}
+  .header .wrap{height:68px}.brand img{width:140px}
   .hdr-cta .btn{display:none}
   .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:90;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(36,31,66,.08)}
   .mbar .btn{padding:.85em 1em}
