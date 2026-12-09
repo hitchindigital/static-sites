@@ -169,13 +169,13 @@ em.accent,h1 em,h2 em{font-style:italic;color:var(--brand);font-weight:500}
 @media (max-width:860px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
 
 /* Feature grid (why choose) */
-.why{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,90px);align-items:start}
+.why{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,90px);align-items:center}
 .why-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;list-style:none;padding:0;margin:0}
 .why-list li{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 18px;font-weight:600;color:var(--ink);line-height:1.4;transition:transform .2s var(--ease),box-shadow .2s,border-color .2s}
 .why-list li:hover{transform:translateY(-3px);box-shadow:var(--sh-2);border-color:var(--tint-2)}
 .why-list .ic{width:42px;height:42px;border-radius:12px;background:var(--tint);color:var(--brand-700);display:grid;place-items:center;flex:none}
 .why-list .ic svg{width:22px;height:22px}
-.why-aside{position:sticky;top:120px}
+.why-aside{position:static}
 .why-aside .img{border-radius:var(--r-lg);overflow:hidden;margin-top:28px;box-shadow:var(--sh-2);aspect-ratio:16/11}
 .why-aside .img img{width:100%;height:100%;object-fit:cover}
 @media (max-width:960px){.why{grid-template-columns:1fr}.why-aside{position:static}}
