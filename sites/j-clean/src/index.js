@@ -16,18 +16,18 @@ const FALLBACK = 'Sorry, your message could not be sent.';
 const ALLOWED_ORIGIN = /^https:\/\/((www\.)?j-clean\.co\.uk|jclean\.hitchin\.build|j-clean\.hitchindigital\.workers\.dev)$/;
 
 const SERVICES = {
-  'carpet-cleaning': 'Carpet cleaning (hot water extraction)', 'carpet-dry-cleaning': 'Carpet dry cleaning',
+  'carpet-cleaning': 'Carpet cleaning (hot water extraction)',
   'rug-cleaning': 'Rug cleaning', 'upholstery-cleaning': 'Upholstery cleaning', 'leather-cleaning': 'Leather cleaning & reconditioning',
-  'spot-stain-removal': 'Spot & stain removal', 'scotchgard-protection': 'Scotchgard protection', 'care-kit': 'Care Kit order', other: 'Something else',
+  'spot-stain-removal': 'Spot & stain removal', 'scotchgard-protection': 'Scotchgard protection', other: 'Something else',
 };
 
 const LEGACY = {
   '/index.php': '/', '/index.html': '/', '/about.php': '/about/', '/services.php': '/services/', '/gallery.php': '/gallery/',
   '/news.php': '/news/', '/testimonials.php': '/testimonials/', '/contact.php': '/contact/', '/carpet-cleaning-herts.php': '/areas/',
-  '/jclean-care-kit.php': '/care-kit/', '/terms.php': '/terms/', '/privacy.php': '/privacy/',
+  '/jclean-care-kit.php': '/services/', '/terms.php': '/terms/', '/privacy.php': '/privacy/',
 };
 const LEGACY_SERVICES = {
-  service10: 'carpet-cleaning', service11: 'carpet-dry-cleaning', service12: 'rug-cleaning', service13: 'upholstery-cleaning',
+  service10: 'carpet-cleaning', service11: 'carpet-cleaning', service12: 'rug-cleaning', service13: 'upholstery-cleaning',
   service14: 'leather-cleaning', service15: 'spot-stain-removal', service16: 'scotchgard-protection',
 };
 const LEGACY_GALLERY = { 1: 'before-after', 2: 'at-work', 3: 'general', 4: 'history' };

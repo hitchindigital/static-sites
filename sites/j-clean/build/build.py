@@ -62,12 +62,6 @@ SERVICES = [
             'Cleaning your carpets will leave your home feeling fresh, clean and deodorised, but you will also have extended the life and improved the appearance of your soft furnishings.'],
       points=['Recommended by leading carpet manufacturers', 'Removes embedded grit at the base of the pile', 'No sticky residue, so no fast re-soiling', 'Fast drying – walk on it almost straight away'],
       kw=['carpet', 'dried']),
- dict(slug='carpet-dry-cleaning', name='Carpet Cleaning – Dry Cleaning', short='Carpet dry cleaning', img='svc-dry', w=800, h=600,
-      alt='Rotary dry cleaning machine on a commercial carpet', icon='wind',
-      blurb='A dry method for carpets and rugs whose make-up is unsuitable for hot water extraction.',
-      body=['We also offer a dry carpet cleaning method which is used for carpets and rugs which, due to their make-up, are unsuitable for hot water extraction cleaning.',
-            'Cleaning your carpets will leave your home feeling fresh, clean and deodorised, but you will also have extended the life and improved the appearance of your soft furnishings.'],
-      points=['Ideal for moisture-sensitive carpets and rugs', 'Fresh, clean and deodorised results', 'Extends the life of your carpets'], kw=['carpet']),
  dict(slug='rug-cleaning', name='Rug Cleaning', short='Rug cleaning', img='svc-rug', w=1024, h=680,
       alt='Patterned rug after cleaning by J-Clean', icon='sparkle',
       blurb='Every rug is inspected first so the right method and solutions care for your investment.',
@@ -185,7 +179,7 @@ def header(path):
         cur = ' aria-current="page"' if href == path else ''
         dnav.append(f'<a href="{href}"{cur}>{label}</a>')
         if href == '/services/':
-            dnav.append('<div class="d-sub">' + ''.join(f'<a href="/services/{s["slug"]}/">{E(s["short"].capitalize())}</a>' for s in SERVICES) + '<a href="/care-kit/">Care Kit</a></div>')
+            dnav.append('<div class="d-sub">' + ''.join(f'<a href="/services/{s["slug"]}/">{E(s["short"].capitalize())}</a>' for s in SERVICES) + '</div>')
     return f'''<a class="skip" href="#main">Skip to content</a>
 <div class="topbar"><div class="wrap"><div class="tb-l">{stars()} &nbsp;Family-run carpet &amp; upholstery cleaners in Hitchin since 1984</div>
 <div class="tb-r"><a href="tel:{BIZ['phone_tel']}">{ic('phone')}{BIZ['phone']}</a><a class="tb-email" href="mailto:{BIZ['email']}">{ic('mail')}{BIZ['email']}</a></div></div></div>
@@ -210,7 +204,7 @@ def footer(path=''):
 <div class="f-brand"><img src="/img/logo-white.svg" alt="J-Clean" width="300" height="95" loading="lazy">
 <p>Hertfordshire and Bedfordshire’s premier carpet and upholstery cleaning specialists. Family-run from Hitchin since 1984.</p>
 <div class="social"><a href="{BIZ['facebook']}" rel="noopener" target="_blank" aria-label="J-Clean on Facebook">{ic('facebook')}</a><a href="{BIZ['x']}" rel="noopener" target="_blank" aria-label="J-Clean on X (Twitter)">{ic('xlogo')}</a></div></div>
-<div><h4>Services</h4><ul>{svc}<li><a href="/care-kit/">J-Clean Care Kit</a></li></ul></div>
+<div><h4>Services</h4><ul>{svc}</ul></div>
 <div><h4>J-Clean</h4><ul><li><a href="/about/">About us</a></li><li><a href="/gallery/">Gallery</a></li><li><a href="/testimonials/">Testimonials</a></li><li><a href="/areas/">Areas we cover</a></li><li><a href="/news/">News</a></li><li><a href="/contact/">Contact &amp; quotes</a></li></ul></div>
 <div><h4>Get in touch</h4><ul class="f-contact">
 <li>{ic('phone')}<span><a href="tel:{BIZ['phone_tel']}">{BIZ['phone']}</a><br><small>Office – ask for Jill</small></span></li>
@@ -304,9 +298,6 @@ def svc_cards(limit=None, feature=True):
     for s in SERVICES[:limit]:
         cards.append(f'''<a class="svc-card rv" href="/services/{s['slug']}/"><div class="img"><img src="/img/{s['img']}-sm.webp" alt="{E(s['alt'])}" width="720" height="{round(720*s['h']/s['w'])}" loading="lazy" decoding="async"></div>
 <div class="body"><h3>{E(s['name'])}</h3><p>{E(s['blurb'])}</p><span class="link-arrow">Find out more {ic('arrow')}</span></div></a>''')
-    if feature:
-        cards.append(f'''<a class="svc-card feature rv" href="/care-kit/"><div class="body"><span class="eyebrow">Look after it yourself</span><h3>J-Clean Care Kit</h3>
-<p>Everything you need to care for and maintain your carpets and fabric upholstery between cleans – including our spot stain remover.</p><span class="link-arrow">See what’s in the kit {ic('arrow')}</span></div></a>''')
     return '<div class="svc-grid">' + ''.join(cards) + '</div>'
 
 def town_chips(towns):
@@ -410,7 +401,7 @@ def services_index():
 <div class="callout rv">{ic('info')}<p>With most of our customers coming through recommendation, our service levels and standards speak for themselves. If you ask anyone in Hertfordshire or Bedfordshire for a carpet cleaning or upholstery cleaning recommendation – the chances are they’ll tell you the name of J-Clean. <a href="/testimonials/">Read our testimonials</a> to see why.</p></div>
 {svc_cards()}</div></section>'''
     write('/services/', page('/services/', 'Carpet & Upholstery Cleaning Services in Herts & Beds',
-                             'Hot water extraction and dry carpet cleaning, rug cleaning, upholstery and leather cleaning, spot and stain removal and Scotchgard protection from J-Clean of Hitchin.', m))
+                             'Hot water extraction carpet cleaning, rug cleaning, upholstery and leather cleaning, spot and stain removal and Scotchgard protection from J-Clean of Hitchin.', m))
 
 def service_page(s):
     used = set()
@@ -424,7 +415,7 @@ def service_page(s):
         extra = f'''<h2>Help and advice</h2>
 <div class="dodont"><div class="do"><h4>{ic('check-circle')}Do</h4><ul>{''.join(f"<li>{E(x)}</li>" for x in STAIN_ADVICE['do'])}</ul></div>
 <div class="dont"><h4>{ic('x-circle')}Don’t</h4><ul>{''.join(f"<li>{E(x)}</li>" for x in STAIN_ADVICE['dont'])}</ul></div></div>
-<div class="callout">{ic('bottle')}<p>If you prefer to tackle a stain yourself, or would like to spot clean marks on your carpets and upholstery, we recommend the products in our <a href="/care-kit/">J-Clean Care Kit</a>, which you can order from us.</p></div>'''
+'''
     if s['slug'] in ('carpet-cleaning', 'upholstery-cleaning', 'leather-cleaning'):
         extra += '<div class="callout">' + ic('sparkle') + '<p>Ask about <a href="/services/scotchgard-protection/">Scotchgard protection</a> – it can be applied to freshly cleaned carpets and upholstery to help them resist soiling and spills.</p></div>'
     m = f'''<section class="phero"><div class="wrap phero-split"><div>{crumbs(('/services/', 'Services'), (f"/services/{s['slug']}/", s['short'].capitalize()))}
@@ -436,30 +427,10 @@ def service_page(s):
 <aside class="aside">
 <div class="card deep"><h3>Free, fixed-price quote</h3><p>No hidden costs – the price we quote is the price you pay.</p><a class="btn btn-light" href="/contact/?service={s['slug']}">Request a quote</a></div>
 {tcard(t)}
-<div class="card"><h3>All services</h3><ul class="side-links">{others}<li><a href="/care-kit/">J-Clean Care Kit{ic('chev-r')}</a></li></ul></div>
+<div class="card"><h3>All services</h3><ul class="side-links">{others}</ul></div>
 </aside></div></section>'''
     write(f"/services/{s['slug']}/", page(f"/services/{s['slug']}/", f"{s['name']} in Hertfordshire & Bedfordshire",
                                           f"{s['blurb']} {s['short'].capitalize()} from J-Clean, family-run in Hitchin since 1984. Free quotes across Herts and Beds.", m))
-
-# ---------------------------------------------------------------- CARE KIT
-def care_kit():
-    items = [('bottle', 'Carpet & Upholstery Foaming Shampoo', 'Used to remove areas of general soiling.'),
-             ('droplet', 'Dried in Stain Remover', 'For the removal of stubborn stains such as dried in tea, coffee, blood etc.'),
-             ('target', 'Spot Stain Remover', 'Used to remove a variety of stains.'),
-             ('cloth', 'Quality Cleaning Cloth', 'Excellent at cleaning carpets & upholstery to a lint free finish.'),
-             ('wipe', 'Oil, Ink & Shoe Polish Spotting Wipes', 'Used to remove fresh ink stains, oil and shoe polish.')]
-    kit = ''.join(f'<li class="rv"><span class="ic">{ic(i)}</span><h3>{E(n)}</h3><p>{E(d)}</p></li>' for i, n, d in items)
-    m = f'''<section class="phero"><div class="wrap phero-split"><div>{crumbs(('/care-kit/', 'Care Kit'))}<span class="eyebrow">J-Clean Care Kit</span>
-<h1>Carpet &amp; Upholstery <em>Care Kit</em></h1><p class="lead">This Carpet &amp; Upholstery Care Kit provides the cleaning products you need to care for and maintain the appearance of your carpet and fabric upholstery.</p>
-<div class="hero-ctas" style="margin:1.6rem 0 0"><a class="btn" href="/contact/?service=care-kit">Order a Care Kit {ic('arrow')}</a><a class="btn btn-ghost" href="tel:{BIZ['phone_tel']}">{ic('phone')}{BIZ['phone']}</a></div></div>
-<div class="img" style="aspect-ratio:3/4;max-width:380px;margin:0 auto;background:#fff">{img('care-kit', 'The J-Clean Care Kit', 300, 500, eager=True, sm=False)}</div></div></section>
-<section class="section-sm"><div class="wrap"><div class="sec-head"><span class="eyebrow">What’s in the kit</span><h2>Five products for everyday spills and soiling</h2></div>
-<ul class="kit">{kit}</ul></div></section>
-<section class="section-sm bg-tint"><div class="wrap wrap-narrow"><h2>Useful tips for caring for your upholstered furniture and carpets</h2>
-<ul class="tick-list"><li>{ic('check-circle')}Regularly vacuum upholstery, as this will help to prevent the build-up of general soiling.</li>
-<li>{ic('check-circle')}Do not attempt to use any other cleaning materials on your carpet and upholstery other than those provided in this kit.</li></ul>
-<p>Need more help with a stain? Read our <a href="/services/spot-stain-removal/">spot &amp; stain removal advice</a> – or call us straight away for free advice.</p></div></section>'''
-    write('/care-kit/', page('/care-kit/', 'J-Clean Carpet & Upholstery Care Kit', 'The J-Clean Care Kit: foaming shampoo, dried-in stain remover, spot stain remover, cleaning cloth and spotting wipes to keep carpets and upholstery looking their best.', m))
 
 # ---------------------------------------------------------------- ABOUT
 def about():
@@ -585,7 +556,7 @@ def news():
 
 # ---------------------------------------------------------------- CONTACT
 def contact():
-    opts = [(s['slug'], s['short'].capitalize()) for s in SERVICES] + [('care-kit', 'Care Kit order'), ('other', 'Something else')]
+    opts = [(s['slug'], s['short'].capitalize()) for s in SERVICES] + [('other', 'Something else')]
     pills = ''.join(f'<label class="pill"><input type="checkbox" name="services" value="{v}"><span>{ic("check")}{E(l)}</span></label>' for v, l in opts)
     def radios(name, vals):
         return ''.join(f'<label class="pill"><input type="radio" name="{name}" value="{E(v)}"{" checked" if i == 0 else ""}><span>{ic("check")}{E(v)}</span></label>' for i, v in enumerate(vals))
@@ -659,5 +630,5 @@ def sitemap():
     open(os.path.join(HERE, '..', 'src', 'legacy-news.json'), 'w').write(json.dumps(legacy['news'], indent=0))
 
 if __name__ == '__main__':
-    home(); services_index(); [service_page(s) for s in SERVICES]; care_kit(); about(); gallery(); testimonials(); areas(); news(); contact(); legal_pages(); not_found(); sitemap()
+    home(); services_index(); [service_page(s) for s in SERVICES]; about(); gallery(); testimonials(); areas(); news(); contact(); legal_pages(); not_found(); sitemap()
     print(f'Built {len(PAGES)} pages into {PUB}')
