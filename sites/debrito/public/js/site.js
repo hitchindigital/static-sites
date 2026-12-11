@@ -7,7 +7,6 @@
   setTimeout(() => root.classList.add('loaded'), 1800);
 
   // shell path lengths
-  d.querySelectorAll('.shell .outline').forEach(p => { try { p.style.setProperty('--len', Math.ceil(p.getTotalLength())); } catch (e) {} });
 
   // header
   const header = d.querySelector('.site-header');
@@ -188,7 +187,6 @@
         form.querySelector('.form-body').hidden = true;
         const done = form.querySelector('.form-done');
         done.classList.add('on');
-        done.querySelectorAll('.shell .outline').forEach(p => { try { p.style.setProperty('--len', Math.ceil(p.getTotalLength())); } catch (e) {} });
         requestAnimationFrame(() => requestAnimationFrame(() => done.classList.add('in')));
         form.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       } catch (err) {
