@@ -4,13 +4,18 @@
  *  - Old j-clean.co.uk .php URLs : 301 to their new pages (keeps links and search rankings at launch).
  *  - Everything else: static files from ./public (the Worker only runs for the routes listed in wrangler.jsonc).
  *
- * PREVIEW: enquiries go to hello@hitchin.group. At launch, set TO to the client's verified address.
+ * Enquiries from j-clean.co.uk go to info@j-clean.co.uk; from the preview address they go to hello@hitchin.group.
+ * Both must be verified Email Routing destination addresses in the Cloudflare account.
+ * Do NOT enable Email Routing on the j-clean.co.uk zone itself: it would replace the Google Workspace MX records.
  */
 import { EmailMessage } from 'cloudflare:email';
 import NEWS from './legacy-news.json';
+import IMAGES from './legacy-images.json';
 
 const FROM = 'website@hitchin.ai';           // an address on a domain with Email Routing enabled in this account
-const TO = 'hello@hitchin.group';            // must be a verified Email Routing destination
+const TO_LIVE = 'info@j-clean.co.uk';        // must be a verified Email Routing destination
+const TO_PREVIEW = 'hello@hitchin.group';
+const recipient = host => (/(^|\.)j-clean\.co\.uk$/.test(host) ? TO_LIVE : TO_PREVIEW);
 const SITE = 'J-Clean';
 const FALLBACK = 'Sorry, your message could not be sent.';
 const ALLOWED_ORIGIN = /^https:\/\/((www\.)?j-clean\.co\.uk|jclean\.hitchin\.build|j-clean\.hitchindigital\.workers\.dev)$/;
@@ -23,7 +28,7 @@ const SERVICES = {
 
 const LEGACY = {
   '/index.php': '/', '/index.html': '/', '/about.php': '/about/', '/services.php': '/services/', '/gallery.php': '/gallery/',
-  '/news.php': '/news/', '/testimonials.php': '/testimonials/', '/contact.php': '/contact/', '/carpet-cleaning-herts.php': '/areas/',
+  '/news.php': '/news/', '/testimonials.php': '/testimonials/', '/contact.php': '/contact/', '/carpet-cleaning-herts.php': '/carpet-cleaning-herts/',
   '/jclean-care-kit.php': '/services/', '/terms.php': '/terms/', '/privacy.php': '/privacy/',
 };
 const LEGACY_SERVICES = {
@@ -39,6 +44,11 @@ function legacyRedirect(url) {
   if (p === '/services-detail.php') to = LEGACY_SERVICES[id] ? `/services/${LEGACY_SERVICES[id]}/` : '/services/';
   if (p === '/gallery-view.php') to = '/gallery/' + (LEGACY_GALLERY[id] ? '#' + LEGACY_GALLERY[id] : '');
   if (p === '/news-story.php') to = NEWS[id] || '/news/';
+  if (p.startsWith('/images/')) {
+    let key = p;
+    try { key = decodeURIComponent(p).toLowerCase(); } catch {}
+    to = IMAGES[key] || IMAGES[key.replace(/\+/g, ' ')];
+  }
   if (!to) return null;
   return Response.redirect(new URL(to, url.origin).toString(), 301);
 }
@@ -49,7 +59,7 @@ const oneLine = (v, max) => String(v ?? '').replace(/[\r\n\t]+/g, ' ').replace(/
 const multiLine = (v, max) => String(v ?? '').replace(/\r\n?/g, '\n').trim().slice(0, max);
 const b64 = s => { const b = new TextEncoder().encode(s); let bin = ''; for (const x of b) bin += String.fromCharCode(x); return btoa(bin); };
 
-function mime(f) {
+function mime(f, TO) {
   const subject = `${SITE} website enquiry: ${f.name}${f.town ? ` (${f.town})` : ''}`;
   const body = [
     `New quote / enquiry from the ${SITE} website.`,
@@ -86,6 +96,7 @@ function mime(f) {
 }
 
 async function enquiry(request, env) {
+  const TO = recipient(new URL(request.url).hostname);
   const origin = request.headers.get('origin');
   if (origin && !ALLOWED_ORIGIN.test(origin)) return json({ error: FALLBACK }, 403);
   if (env.ENQUIRY_LIMIT) {
@@ -110,7 +121,7 @@ async function enquiry(request, env) {
 
   if (!env.ENQUIRY) return json({ error: FALLBACK }, 503);
   try {
-    await env.ENQUIRY.send(new EmailMessage(FROM, TO, mime(f)));
+    await env.ENQUIRY.send(new EmailMessage(FROM, TO, mime(f, TO)));
   } catch (err) {
     console.log('send failed:', err && err.message);
     return json({ error: FALLBACK }, 502);

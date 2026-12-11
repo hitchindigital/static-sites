@@ -498,3 +498,9 @@ legend{font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--in
 .member a svg,.info a svg{width:16px;height:16px}
 /* Eyebrows on dark panels, wherever the panel sits */
 .svc-card.feature .eyebrow,.card.deep .eyebrow,.bg-deep .eyebrow,.cta-band .eyebrow{color:#cbc4f4}
+/* Home hero: keyword H1 styled as the eyebrow; big headline is a display paragraph */
+h1.eyebrow{font-family:var(--sans);font-size:.8rem;line-height:1.4;letter-spacing:.14em;font-variation-settings:normal;color:var(--brand-600)}
+.display{font-family:var(--serif);color:var(--ink);line-height:1.12;font-weight:600;font-variation-settings:"opsz" 96,"SOFT" 50;letter-spacing:-.015em;font-size:clamp(2.3rem,4.6vw,4rem);margin:0 0 .4em}
+.display em{font-style:italic;color:var(--brand);font-weight:500}
+h1.eyebrow{align-items:flex-start;max-width:560px}
+h1.eyebrow::before{flex:none;margin-top:.62em}

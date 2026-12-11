@@ -53,7 +53,7 @@ def img(name, alt, w, h, cls='', eager=False, sizes='(max-width: 800px) 100vw, 5
 
 # ---------------------------------------------------------------- services
 SERVICES = [
- dict(slug='carpet-cleaning', name='Carpet Cleaning – Hot Water Extraction', short='Carpet cleaning', img='svc-hot-water', w=1024, h=680,
+ dict(slug='carpet-cleaning', seo='Carpet Cleaning Herts – Hot Water Extraction | J-Clean', name='Carpet Cleaning – Hot Water Extraction', short='Carpet cleaning', img='svc-hot-water', w=1024, h=680,
       alt='J-Clean technician cleaning carpets at a furniture store in Letchworth', icon='droplet',
       blurb='A deep-down clean that lifts embedded grit, leaves no sticky residue and dries fast.',
       body=['Did you know that it is important not to wait until your carpets and rugs look dirty but to maintain them by cleaning them regularly, which will prolong their life?',
@@ -62,30 +62,30 @@ SERVICES = [
             'Cleaning your carpets will leave your home feeling fresh, clean and deodorised, but you will also have extended the life and improved the appearance of your soft furnishings.'],
       points=['Recommended by leading carpet manufacturers', 'Removes embedded grit at the base of the pile', 'No sticky residue, so no fast re-soiling', 'Fast drying – walk on it almost straight away'],
       kw=['carpet', 'dried']),
- dict(slug='rug-cleaning', name='Rug Cleaning', short='Rug cleaning', img='svc-rug', w=1024, h=680,
+ dict(slug='rug-cleaning', seo='Rug Cleaning Herts & Beds | J-Clean Carpet Cleaners', name='Rug Cleaning', short='Rug cleaning', img='svc-rug', w=1024, h=680,
       alt='Patterned rug after cleaning by J-Clean', icon='sparkle',
       blurb='Every rug is inspected first so the right method and solutions care for your investment.',
       body=['We are proud to offer a specialist rug cleaning service of a very high standard. All rugs are inspected before cleaning to ensure that the right methods and solutions are used when caring for your valuable investment.',
             f'With over {YEARS} years’ experience of rug cleaning in Hertfordshire and Bedfordshire you can be assured that they are in safe hands and will be treated with the utmost care and attention.'],
       points=['Every rug inspected before cleaning', 'Method and solutions matched to the rug', 'Utmost care for valuable rugs'], kw=['rug']),
- dict(slug='upholstery-cleaning', name='Upholstery Cleaning', short='Upholstery cleaning', img='svc-upholstery', w=1400, h=1046,
+ dict(slug='upholstery-cleaning', seo='Upholstery Cleaning Herts | J-Clean Upholstery Cleaners', name='Upholstery Cleaning', short='Upholstery cleaning', img='svc-upholstery', w=1400, h=1046,
       alt='Richard cleaning a light coloured settee', icon='home',
       blurb='Tried and tested methods for every type of fabric – suites, chairs, settees and more.',
       body=['We believe that our standards for cleaning upholstery are unrivalled. Our tried and tested methods are the result of over ' + str(YEARS) + ' years’ experience of cleaning all types of fabric and upholstery. On average we would spend at least 3–4 hours cleaning a three piece suite; however, sometimes further time may be needed to ensure the best results possible are achieved.',
             'We are sure you will be delighted how clean and fresh your upholstery will look.'],
       points=['All types of fabric upholstery', 'At least 3–4 hours on a three piece suite', 'Recommended by top furniture retailers'], kw=['suite', 'sofa', 'settee', 'upholstery']),
- dict(slug='leather-cleaning', name='Leather Cleaning & Reconditioning', short='Leather cleaning', img='svc-leather', w=1024, h=768,
+ dict(slug='leather-cleaning', seo='Leather Cleaning & Reconditioning Herts | J-Clean', name='Leather Cleaning & Reconditioning', short='Leather cleaning', img='svc-leather', w=1024, h=768,
       alt='Adding a leather conditioner to freshly cleaned leather upholstery', icon='shield',
       blurb='Specialist cleaning mousse and conditioning cream keep leather soft, supple and protected.',
       body=['To bring out the best in your leather upholstery and maintain its soft supple feel, a specialised leather cleaning mousse and conditioning/protecting cream are part of our leather cleaning system.',
             'Regular cleaning and conditioning are essential in keeping the leather from drying out, cracking and peeling, especially as a result of leather upholstery sitting in direct sunlight or close to central heating radiators.'],
       points=['Specialised leather cleaning mousse', 'Conditioning and protecting cream', 'Helps prevent drying, cracking and peeling'], kw=['leather']),
- dict(slug='spot-stain-removal', name='Spot & Stain Removal', short='Spot & stain removal', img='svc-stain', w=1024, h=768,
+ dict(slug='spot-stain-removal', seo='Carpet Stain Removal Herts | Spot & Stain Removal | J-Clean', name='Spot & Stain Removal', short='Spot & stain removal', img='svc-stain', w=1024, h=768,
       alt='Tricky cosmetic stain removed from a brand new carpet', icon='target',
       blurb='Specialist products and years of know-how – call us straight away for the best result.',
       body=['If you have accidentally stained your carpet or upholstery we have a range of specialist products and years of technical experience for removing spots and stains. Contacting us straight away and allowing us to work on the stain quickly will in most cases achieve an excellent result.'],
       points=['Specialist spot and stain products', 'Free advice – call us straight away', 'Red wine, blood, nail varnish, grease and more'], kw=['stain', 'wine']),
- dict(slug='scotchgard-protection', name='Scotchgard Protection', short='Scotchgard protection', img='svc-scotchgard', w=460, h=360,
+ dict(slug='scotchgard-protection', seo='Scotchgard Protection Herts | Carpet & Upholstery | J-Clean', name='Scotchgard Protection', short='Scotchgard protection', img='svc-scotchgard', w=460, h=360,
       alt='Red wine spill beading on a Scotchgard protected fabric', icon='award',
       blurb='Long-lasting protection for new or freshly cleaned carpets and upholstery.',
       body=['We provide a Scotchgard protection service for your carpets and upholstery. This can be applied to new or freshly cleaned carpets and upholstery.'],
@@ -159,7 +159,7 @@ for s in D['news']:
 
 # ---------------------------------------------------------------- layout
 NAV = [('/', 'Home'), ('/about/', 'About'), ('/services/', 'Services'), ('/gallery/', 'Gallery'),
-       ('/testimonials/', 'Testimonials'), ('/areas/', 'Areas'), ('/news/', 'News'), ('/contact/', 'Contact')]
+       ('/testimonials/', 'Testimonials'), ('/carpet-cleaning-herts/', 'Areas'), ('/news/', 'News'), ('/contact/', 'Contact')]
 
 def header(path):
     items = []
@@ -205,7 +205,7 @@ def footer(path=''):
 <p>Hertfordshire and Bedfordshire’s premier carpet and upholstery cleaning specialists. Family-run from Hitchin since 1984.</p>
 <div class="social"><a href="{BIZ['facebook']}" rel="noopener" target="_blank" aria-label="J-Clean on Facebook">{ic('facebook')}</a><a href="{BIZ['x']}" rel="noopener" target="_blank" aria-label="J-Clean on X (Twitter)">{ic('xlogo')}</a></div></div>
 <div><h4>Services</h4><ul>{svc}</ul></div>
-<div><h4>J-Clean</h4><ul><li><a href="/about/">About us</a></li><li><a href="/gallery/">Gallery</a></li><li><a href="/testimonials/">Testimonials</a></li><li><a href="/areas/">Areas we cover</a></li><li><a href="/news/">News</a></li><li><a href="/contact/">Contact &amp; quotes</a></li></ul></div>
+<div><h4>J-Clean</h4><ul><li><a href="/about/">About us</a></li><li><a href="/gallery/">Gallery</a></li><li><a href="/testimonials/">Testimonials</a></li><li><a href="/carpet-cleaning-herts/">Areas we cover</a></li><li><a href="/news/">News</a></li><li><a href="/contact/">Contact &amp; quotes</a></li></ul></div>
 <div><h4>Get in touch</h4><ul class="f-contact">
 <li>{ic('phone')}<span><a href="tel:{BIZ['phone_tel']}">{BIZ['phone']}</a><br><small>Office – ask for Jill</small></span></li>
 <li>{ic('mail')}<a href="mailto:{BIZ['email']}">{BIZ['email']}</a></li>
@@ -310,8 +310,8 @@ def home():
     m = f'''
 <section class="hero"><div class="wrap">
 <div class="hero-copy">
-<span class="eyebrow">Carpet &amp; upholstery cleaning · Herts &amp; Beds</span>
-<h1>Cleaner, fresher, <em>healthier</em> carpets – at home or at work.</h1>
+<h1 class="eyebrow">Carpet &amp; Upholstery Cleaning in Hertfordshire &amp; Bedfordshire</h1>
+<p class="display" role="presentation">Cleaner, fresher, <em>healthier</em> carpets – at home or at work.</p>
 <p class="lead">As your local premier carpet and upholstery cleaning specialists, we offer the very latest in cleaning equipment and materials. Family-run from Hitchin since 1984.</p>
 <div class="hero-ctas"><a class="btn btn-lg" href="/contact/">Get a free quote {ic('arrow')}</a><a class="btn btn-ghost btn-lg" href="tel:{BIZ['phone_tel']}">{ic('phone')}{BIZ['phone']}</a></div>
 <ul class="chips"><li>{ic('check-circle')}Trained, insured &amp; uniformed</li><li>{ic('check-circle')}Fixed quotes, no hidden costs</li><li>{ic('check-circle')}Quick drying</li></ul>
@@ -377,7 +377,7 @@ def home():
 <section class="section bg-deep"><div class="wrap areas">
 <div><span class="eyebrow">Areas we cover</span><h2>Carpet cleaning across Hertfordshire &amp; Bedfordshire</h2>
 <p>We provide our expert carpet and upholstery cleaning services in your home or offices in Hitchin, Baldock, Bedford, Letchworth, Stevenage, Luton, Dunstable, Biggleswade, Royston and all the surrounding towns and villages in Herts and Beds.</p>
-<a class="btn btn-light" href="/areas/">See all {len(HERTS) + len(BEDS)} towns &amp; villages {ic('arrow')}</a></div>
+<a class="btn btn-light" href="/carpet-cleaning-herts/">See all {len(HERTS) + len(BEDS)} towns &amp; villages {ic('arrow')}</a></div>
 <div>{town_chips(KEY_TOWNS + ['+ surrounding villages'])}</div>
 </div></section>
 
@@ -389,7 +389,7 @@ def home():
 <a class="link-arrow" href="/news/{NEWS[0]['slug']}/">Read the full story {ic('arrow')}</a></div>
 </div></section>
 '''
-    write('/', page('/', 'J-Clean | Carpet & Upholstery Cleaning in Hitchin, Hertfordshire & Bedfordshire',
+    write('/', page('/', 'J-Clean | Carpet Cleaning Herts | Hertfordshire Carpet & Upholstery Cleaners',
                     f'Family-run carpet, rug, upholstery and leather cleaning specialists based in Hitchin since 1984. Covering Hertfordshire and Bedfordshire. {T_COUNT} testimonials. Free quotes.',
                     m, schema=True))
 
@@ -400,7 +400,7 @@ def services_index():
     m += f'''<section class="section-sm"><div class="wrap">
 <div class="callout rv">{ic('info')}<p>With most of our customers coming through recommendation, our service levels and standards speak for themselves. If you ask anyone in Hertfordshire or Bedfordshire for a carpet cleaning or upholstery cleaning recommendation – the chances are they’ll tell you the name of J-Clean. <a href="/testimonials/">Read our testimonials</a> to see why.</p></div>
 {svc_cards()}</div></section>'''
-    write('/services/', page('/services/', 'Carpet & Upholstery Cleaning Services in Herts & Beds',
+    write('/services/', page('/services/', 'Carpet Cleaners Herts | J-Clean’s Carpet & Upholstery Cleaning Services',
                              'Hot water extraction carpet cleaning, rug cleaning, upholstery and leather cleaning, spot and stain removal and Scotchgard protection from J-Clean of Hitchin.', m))
 
 def service_page(s):
@@ -429,7 +429,7 @@ def service_page(s):
 {tcard(t)}
 <div class="card"><h3>All services</h3><ul class="side-links">{others}</ul></div>
 </aside></div></section>'''
-    write(f"/services/{s['slug']}/", page(f"/services/{s['slug']}/", f"{s['name']} in Hertfordshire & Bedfordshire",
+    write(f"/services/{s['slug']}/", page(f"/services/{s['slug']}/", s['seo'],
                                           f"{s['blurb']} {s['short'].capitalize()} from J-Clean, family-run in Hitchin since 1984. Free quotes across Herts and Beds.", m))
 
 # ---------------------------------------------------------------- ABOUT
@@ -469,7 +469,7 @@ def about():
 </div></div></section>
 <section class="section"><div class="wrap wrap-narrow"><div class="sec-head"><span class="eyebrow">Our history</span><h2>Four decades of J-Clean</h2><p class="lead">Images from our <a href="/gallery/#history">history gallery</a>, dating from 1984 to the present day.</p></div>
 <ol class="timeline">{tli}</ol></div></section>'''
-    write('/about/', page('/about/', 'About J-Clean – Family-Run Carpet Cleaners Since 1984',
+    write('/about/', page('/about/', 'Carpet Cleaning Herts | About J-Clean – Family-Run Since 1984',
                           'J-Clean was started by Jerry Lucas in 1984, joined by his brother Richard in 1991, with Jill running the office. Hertfordshire and Bedfordshire’s premier carpet cleaners.', m))
 
 # ---------------------------------------------------------------- GALLERY
@@ -494,7 +494,7 @@ def gallery():
               'As a testament to our work, and to support our clients’ testimonials, here are galleries of our work and staff – from before-and-after results to our very first van in 1984.', 'Gallery')
     m += f'''<section class="section-sm"><div class="wrap"><div class="tabs" role="tablist" aria-label="Gallery albums">{''.join(tabs)}</div>{''.join(albums)}</div></section>
 <div class="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><button class="x" type="button" aria-label="Close">{ic('x')}</button><button class="prev" type="button" aria-label="Previous image">{ic('arrow-l')}</button><button class="next" type="button" aria-label="Next image">{ic('arrow')}</button><img alt=""><p></p><span class="count"></span></div>'''
-    write('/gallery/', page('/gallery/', 'Gallery – Before & After Carpet and Upholstery Cleaning',
+    write('/gallery/', page('/gallery/', 'Gallery | J-Clean Carpet & Upholstery Cleaning Herts – Before & After',
                             'Before and after photos of J-Clean’s carpet, upholstery and leather cleaning, our team at work, and our history since 1984.', m))
 
 # ---------------------------------------------------------------- TESTIMONIALS
@@ -508,18 +508,18 @@ def testimonials():
 <div class="t-masonry" id="tlist">{cards}</div>
 <div class="more-wrap"><button class="btn btn-ghost" type="button" id="tmore" hidden>Show more testimonials</button></div>
 </div></section>'''
-    write('/testimonials/', page('/testimonials/', 'Customer Testimonials',
+    write('/testimonials/', page('/testimonials/', 'Recommended Carpet Cleaners Herts | J-Clean Customer Testimonials',
                                  f'Read {N_TESTIMONIALS} genuine testimonials from J-Clean customers across Hertfordshire and Bedfordshire – carpet, upholstery and leather cleaning reviews.', m))
 
 # ---------------------------------------------------------------- AREAS
 def areas():
     def county(name, towns):
         return f'<div class="county rv"><h2>Carpet cleaning {name}</h2><p>Below is a more complete list of towns and villages that J-Clean cover in {name}.</p><ul>' + ''.join(f'<li>{ic("pin")}{E(t)}</li>' for t in towns) + '</ul></div>'
-    m = phero(crumbs(('/areas/', 'Areas we cover')), 'Carpet cleaning in <em>Hertfordshire</em> &amp; <em>Bedfordshire</em>',
+    m = phero(crumbs(('/carpet-cleaning-herts/', 'Areas we cover')), 'Carpet Cleaning <em>Hertfordshire</em> &amp; <em>Bedfordshire</em>',
               'J-Clean offer our expert carpet and upholstery cleaning services throughout Hertfordshire and Bedfordshire – in your home or offices in Hitchin, Baldock, Bedford, Letchworth, Stevenage, Luton, Dunstable, Biggleswade, Royston and all the surrounding towns and villages.', 'Areas we cover')
     m += f'''<section class="section-sm"><div class="wrap" style="display:grid;gap:24px">{county('Hertfordshire', HERTS)}{county('Bedfordshire', BEDS)}
 <div class="callout">{ic('info')}<p>Don’t see your town or village? We cover all the surrounding towns and villages in Herts and Beds – <a href="/contact/">get in touch</a> or call Jill on <a href="tel:{BIZ['phone_tel']}">{BIZ['phone']}</a>.</p></div></div></section>'''
-    write('/areas/', page('/areas/', 'Areas We Cover – Carpet Cleaning Herts & Beds',
+    write('/carpet-cleaning-herts/', page('/carpet-cleaning-herts/', 'Carpet Cleaning Herts | J-Clean Professional Carpet Cleaning in Herts & Beds',
                           'J-Clean cover Hitchin, Stevenage, Letchworth, Baldock, Royston, Luton, Bedford, Dunstable, Biggleswade and the surrounding towns and villages of Hertfordshire and Bedfordshire.', m))
 
 # ---------------------------------------------------------------- NEWS
@@ -537,7 +537,7 @@ def news():
         cards.append(f'<a class="n-card rv{cls}" href="/news/{n["slug"]}/">{pic}<div class="body"><h3>{E(n["title"])}</h3><p>{E(n["excerpt"])}</p><span class="link-arrow">Read story {ic("arrow")}</span></div></a>')
     m = phero(crumbs(('/news/', 'News')), 'News &amp; <em>advice</em>', 'Stories, tips and the latest testimonials from the J-Clean team.', 'News')
     m += f'<section class="section-sm"><div class="wrap"><div class="news-grid">{"".join(cards)}</div></div></section>'
-    write('/news/', page('/news/', 'News & Advice', 'News, carpet care advice and customer stories from J-Clean, carpet and upholstery cleaners in Hitchin.', m))
+    write('/news/', page('/news/', 'J-Clean News | Herts Carpet Cleaning News & Advice', 'News, carpet care advice and customer stories from J-Clean, carpet and upholstery cleaners in Hitchin.', m))
     for i, n in enumerate(NEWS):
         fig = ''
         for im in n['imgs']:
@@ -599,7 +599,7 @@ def contact():
 <div class="card deep"><h3>Fixed quotes</h3><p style="margin:0">No hidden costs – the price we quote is the price you pay. We accept all major UK cards.</p></div>
 <p style="font-size:.88rem;color:var(--muted)">VAT No. {BIZ['vat']} · Registered in England No. {BIZ['reg']}</p>
 </aside></div></section>'''
-    write('/contact/', page('/contact/', 'Contact J-Clean – Free Carpet Cleaning Quotes',
+    write('/contact/', page('/contact/', 'J-Clean | Contact Us for Your Free Carpet Cleaning Quote in Herts',
                             f'Request a free, fixed-price quote for carpet, rug, upholstery or leather cleaning in Herts and Beds. Call Jill on {BIZ["phone"]} or send an enquiry online.', m))
 
 # ---------------------------------------------------------------- LEGAL

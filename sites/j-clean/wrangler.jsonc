@@ -13,13 +13,13 @@
     "html_handling": "auto-trailing-slash",
     // The Worker only runs for the form endpoint and the old site's URLs; every other request is a free static asset.
     "run_worker_first": [
-      "/api/*", "/index.php", "/index.html", "/about.php", "/services.php", "/services-detail.php", "/gallery.php",
+      "/api/*", "/images/*", "/index.php", "/index.html", "/about.php", "/services.php", "/services-detail.php", "/gallery.php",
       "/gallery-view.php", "/news.php", "/news-story.php", "/testimonials.php", "/contact.php",
       "/carpet-cleaning-herts.php", "/jclean-care-kit.php", "/terms.php", "/privacy.php"
     ]
   },
   // Enquiry form: sends through Cloudflare Email Routing to a verified destination address
-  "send_email": [{ "name": "ENQUIRY", "destination_address": "hello@hitchin.group" }],
+  "send_email": [{ "name": "ENQUIRY", "allowed_destination_addresses": ["info@j-clean.co.uk", "hello@hitchin.group"] }],
   "ratelimits": [
     { "name": "ENQUIRY_LIMIT", "namespace_id": "4202", "simple": { "limit": 5, "period": 60 } }
   ]
