@@ -530,3 +530,5 @@ fieldset{margin-bottom:22px}
 @media (prefers-reduced-motion:reduce){.done-tick circle,.done-tick path{animation:none;stroke-dashoffset:0}}
 .field{align-content:start}
 .row-2{align-items:start}
+/* Phone numbers and emails never break across lines */
+a[href^="tel:"]{white-space:nowrap}
