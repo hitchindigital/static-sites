@@ -1,6 +1,8 @@
 /*
  * J-Clean Worker
- *  - POST /api/enquiry : emails the quote/enquiry form through Cloudflare Email Routing (send_email binding ENQUIRY).
+ *  - POST /api/enquiry : emails the quote/enquiry form. Sent through Postmark as website@j-clean.co.uk when the
+ *    POSTMARK_TOKEN secret is set (Hitchin Digital's Postmark account); otherwise, or if Postmark fails, through
+ *    Cloudflare Email Routing (send_email binding ENQUIRY) as website@hitchin.ai.
  *  - Old j-clean.co.uk .php URLs : 301 to their new pages (keeps links and search rankings at launch).
  *  - Everything else: static files from ./public (the Worker only runs for the routes listed in wrangler.jsonc).
  *
@@ -12,7 +14,8 @@ import { EmailMessage } from 'cloudflare:email';
 import NEWS from './legacy-news.json';
 import IMAGES from './legacy-images.json';
 
-const FROM = 'website@hitchin.ai';           // an address on a domain with Email Routing enabled in this account
+const FROM = 'website@hitchin.ai';           // fallback sender: a domain with Email Routing enabled in this account
+const PM_FROM = 'J-Clean website <website@j-clean.co.uk>';   // Postmark sender (j-clean.co.uk verified in Postmark)
 const TO_LIVE = 'info@j-clean.co.uk';        // must be a verified Email Routing destination
 const TO_PREVIEW = 'hello@hitchin.group';
 const recipient = host => (/(^|\.)j-clean\.co\.uk$/.test(host) ? TO_LIVE : TO_PREVIEW);
@@ -59,9 +62,9 @@ const oneLine = (v, max) => String(v ?? '').replace(/[\r\n\t]+/g, ' ').replace(/
 const multiLine = (v, max) => String(v ?? '').replace(/\r\n?/g, '\n').trim().slice(0, max);
 const b64 = s => { const b = new TextEncoder().encode(s); let bin = ''; for (const x of b) bin += String.fromCharCode(x); return btoa(bin); };
 
-function mime(f, TO) {
+function content(f) {
   const subject = `${SITE} website enquiry: ${f.name}${f.town ? ` (${f.town})` : ''}`;
-  const body = [
+  const text = [
     `New quote / enquiry from the ${SITE} website.`,
     '',
     `Name:        ${f.name}`,
@@ -79,7 +82,13 @@ function mime(f, TO) {
     '',
     '-- ',
     'Reply to this email to answer them directly.',
-  ].join('\n').replace(/\n/g, '\r\n');
+  ].join('\n');
+  return { subject, text };
+}
+
+function mime(f, TO) {
+  const { subject, text } = content(f);
+  const body = text.replace(/\n/g, '\r\n');
   return [
     `From: "${SITE} website" <${FROM}>`,
     `To: ${TO}`,
@@ -119,6 +128,21 @@ async function enquiry(request, env) {
   if (f.phone.replace(/\D/g, '').length < 10) return json({ error: 'Please check your phone number.' }, 400);
   if (!/^[^@\s<>"]+@[^@\s<>"]+\.[^@\s<>"]+$/.test(f.email)) return json({ error: 'Please check your email address.' }, 400);
 
+  if (env.POSTMARK_TOKEN) {
+    try {
+      const { subject, text } = content(f);
+      const r = await fetch('https://api.postmarkapp.com/email', {
+        method: 'POST',
+        headers: { accept: 'application/json', 'content-type': 'application/json', 'X-Postmark-Server-Token': env.POSTMARK_TOKEN },
+        body: JSON.stringify({ From: PM_FROM, To: TO, ReplyTo: `${f.name.replace(/[",<>]/g, '')} <${f.email}>`, Subject: subject,
+          TextBody: text, MessageStream: 'outbound', Tag: 'enquiry' }),
+      });
+      if (r.ok) return json({ ok: true });
+      console.log('postmark failed:', r.status, (await r.text()).slice(0, 300));
+    } catch (err) {
+      console.log('postmark error:', err && err.message);
+    }
+  }
   if (!env.ENQUIRY) return json({ error: FALLBACK }, 503);
   try {
     await env.ENQUIRY.send(new EmailMessage(FROM, TO, mime(f, TO)));
