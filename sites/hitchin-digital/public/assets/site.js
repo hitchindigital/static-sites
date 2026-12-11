@@ -1,4 +1,8 @@
 (function () {
+  // Button fill-on-hover needs each label copied into data-label
+  document.documentElement.classList.add('fx');
+  var setLabel = function (b) { b.dataset.label = b.textContent.trim(); };
+  document.querySelectorAll('.btn').forEach(setLabel);
   // Old one-page site links (hitchin.digital/#seo etc.) go to the new pages
   var old = {
     '#websites': '/websites/', '#google-ads': '/google-ads/', '#seo': '/seo/',
@@ -69,7 +73,7 @@
       if (!form.reportValidity()) return;
       var fd = new FormData(form), data = {};
       fd.forEach(function (v, k) { data[k] = data[k] ? data[k] + ', ' + v : v; });
-      btn.disabled = true; btn.textContent = 'Sending…';
+      btn.disabled = true; btn.textContent = 'Sending…'; setLabel(btn);
       status.textContent = ''; status.className = 'form-status';
       fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
@@ -82,7 +86,7 @@
         .catch(function (err) {
           status.className = 'form-status error';
           status.textContent = err.message + ' Please email ' + form.dataset.email + ' or call ' + form.dataset.phone + ' instead.';
-          btn.disabled = false; btn.textContent = label;
+          btn.disabled = false; btn.textContent = label; setLabel(btn);
         });
     });
   }
