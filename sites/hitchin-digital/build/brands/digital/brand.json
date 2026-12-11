@@ -26,7 +26,7 @@
     -0.2794903
   ],
   "maps": "https://www.google.com/maps/place/Hitchin+Digital/@51.9492385,-0.2794903,15z/data=!4m6!3m5!1s0x48762dd2d6965341:0x61ba64e4c247002!8m2!3d51.9492385!4d-0.2794903",
-  "reviews": "https://www.google.com/search?q=theDCC#lrd=0x48762dd2d6965341:0x61ba64e4c247002,1,,,,",
+  "reviews": "https://search.google.com/local/reviews?placeid=ChIJQVOW1tItdkgRAnAkTE6mGwY",
   "cal_link": "hitchin.digital/30min",
   "founded": 2007,
   "socials": [
@@ -145,5 +145,6 @@
     "privacy": "https://hitchin.group/#privacy",
     "group_url": "https://hitchin.group"
   },
-  "logo_raster": "logo.png"
+  "logo_raster": "logo.png",
+  "google_place_id": "ChIJQVOW1tItdkgRAnAkTE6mGwY"
 }
