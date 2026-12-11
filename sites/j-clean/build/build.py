@@ -11,7 +11,7 @@ CREDIT = "<!--\n\n   _   _ _ _       _     _         ____  _       _ _        _\
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PUB = os.path.normpath(os.path.join(HERE, '..', 'public'))
-SITE_URL = 'https://jclean.hitchin.build'   # change to https://j-clean.co.uk at launch (and remove the noindex rule in public/_headers)
+SITE_URL = 'https://j-clean.co.uk'
 D = json.load(open(os.path.join(HERE, 'content.json'), encoding='utf-8'))
 E = html.escape
 YEAR = datetime.date.today().year

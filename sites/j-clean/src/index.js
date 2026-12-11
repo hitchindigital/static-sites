@@ -166,13 +166,14 @@ async function enquiry(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const LIVE = 'j-clean.co.uk';
+    // One canonical address: https://j-clean.co.uk (www, the preview address and http all 301 there)
+    if (!url.pathname.startsWith('/api/') && (url.hostname !== LIVE || url.protocol === 'http:')) {
+      return Response.redirect(`https://${LIVE}${url.pathname}${url.search}`, 301);
+    }
     if (url.pathname === '/api/enquiry') {
       if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
       return enquiry(request, env);
-    }
-    if (url.hostname === 'www.j-clean.co.uk') {
-      url.hostname = 'j-clean.co.uk';
-      return Response.redirect(url.toString(), 301);
     }
     return legacyRedirect(url) || env.ASSETS.fetch(request);
   },

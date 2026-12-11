@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jclean.hitchin.build/sitemap.xml
+Sitemap: https://j-clean.co.uk/sitemap.xml
