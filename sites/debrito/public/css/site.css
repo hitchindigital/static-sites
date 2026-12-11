@@ -357,7 +357,7 @@ form.apply fieldset+fieldset{margin-top:30px}
 p,li,blockquote,.lead{text-wrap:pretty}
 h1,h2,h3{text-wrap:balance}
 .nav-links a.btn{display:inline-flex}
-.btn svg{flex:none;display:block}
+.btn svg{flex:none;display:block;position:relative;top:.09em}
 
 /* traced logo shell: segments fan open from the hinge */
 .shell{display:block;overflow:visible}
