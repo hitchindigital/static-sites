@@ -504,3 +504,11 @@ h1.eyebrow{font-family:var(--sans);font-size:.8rem;line-height:1.4;letter-spacin
 .display em{font-style:italic;color:var(--brand);font-weight:500}
 h1.eyebrow{align-items:flex-start;max-width:560px}
 h1.eyebrow::before{flex:none;margin-top:.62em}
+/* Header: menu text, phone and button text share one baseline */
+.hdr-cta .btn{font-size:.98rem;line-height:1}
+.hdr-phone{flex-direction:row;align-items:baseline;gap:8px;line-height:1}
+.hdr-phone small{font-size:.74rem;line-height:1}
+.hdr-phone strong{font-size:.98rem;line-height:1}
+.nav a.nl,.nav button.nl{line-height:1}
+.hdr-cta{align-items:baseline}
+@media (max-width:1120px){.hdr-cta{align-items:center}}
