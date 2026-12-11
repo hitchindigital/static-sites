@@ -21,6 +21,39 @@
     document.body.style.overflow = open ? 'hidden' : '';
   });
 
+  // Services mega menu: hover on desktop, click/tap everywhere, Escape or click outside closes
+  var megaBtn = document.querySelector('.mega-toggle'), mega = document.getElementById('mega-services');
+  if (megaBtn) {
+    var li = megaBtn.parentNode, timer;
+    var setMega = function (open) { megaBtn.setAttribute('aria-expanded', String(open)); mega.classList.toggle('open', open); };
+    var desktop = function () { return window.matchMedia('(min-width: 981px) and (hover: hover)').matches; };
+    megaBtn.addEventListener('click', function () { setMega(megaBtn.getAttribute('aria-expanded') !== 'true'); });
+    li.addEventListener('mouseenter', function () { if (desktop()) { clearTimeout(timer); setMega(true); } });
+    li.addEventListener('mouseleave', function () { if (desktop()) { timer = setTimeout(function () { setMega(false); }, 180); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && megaBtn.getAttribute('aria-expanded') === 'true') { setMega(false); megaBtn.focus(); } });
+    document.addEventListener('click', function (e) { if (desktop() && !li.contains(e.target)) setMega(false); });
+    li.addEventListener('focusout', function (e) { if (desktop() && !li.contains(e.relatedTarget)) setMega(false); });
+  }
+
+  // FAQ: slide open and closed
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.faq details').forEach(function (d) {
+    var sum = d.querySelector('summary'), body = d.querySelector('summary + div'), anim;
+    if (d.open) d.classList.add('is-open');
+    sum.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (anim) anim.cancel();
+      var opening = !d.open || !d.classList.contains('is-open');
+      if (opening) { d.open = true; d.classList.add('is-open'); } else { d.classList.remove('is-open'); }
+      if (reduce) { if (!opening) d.open = false; return; }
+      var h = body.scrollHeight;
+      anim = body.animate(
+        opening ? [{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }] : [{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
+        { duration: opening ? 340 : 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      anim.onfinish = function () { if (!opening) d.open = false; anim = null; };
+    });
+  });
+
   // Enquiry form: posts JSON to the Worker, which emails it on
   var form = document.getElementById('enquiry');
   if (form) {

@@ -4,7 +4,7 @@
 <section class="page-hero">
   <div class="wrap">
     <p class="crumbs"><a href="/">Home</a> / About</p>
-    <h1>Hello, we’re Hitchin Digital<span style="color:var(--cream)">.</span></h1>
+    <h1>Hello, we’re Hitchin Digital<span class="dot">.</span></h1>
     <p class="lede">A small, award-winning web and marketing agency on Brand Street, helping local businesses since {{ b.founded }}. We used to be called thedcc.</p>
   </div>
 </section>
@@ -83,9 +83,7 @@
       <h2>The Hitchin Group</h2>
       <p>We are part of The Hitchin Group, which provides a range of services to small and medium-sized businesses in and around Hitchin. Say hello to our brands:</p>
     </div>
-    <ul class="group-grid">
-      {% for g in b.group %}<li><a href="{{ g.url }}"><img src="/assets/img/brand-{{ g.key }}.png" alt="{{ g.name }}" height="30" loading="lazy"><span>{{ g.does }}</span></a></li>{% endfor %}
-    </ul>
+    {{ m.group_grid(b) }}
     <p style="margin-top:28px"><a class="pill-link" href="{{ b.company.group_url }}">Find out more about The Hitchin Group</a></p>
   </div>
 </section>

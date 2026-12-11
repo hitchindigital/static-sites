@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=ac4fef3c">
+<link rel="stylesheet" href="/assets/site.css?v=cf51c460">
 <style>:root{--brand:#6EAFE0;--brand-deep:#2B6A9B;--brand-tint:#E3F0FA}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://hitchin.digital/#business", "name": "Hitchin Digital", "url": "https://hitchin.digital", "logo": "https://hitchin.digital/assets/img/logo.png", "image": "https://hitchin.digital/assets/img/share.jpg", "description": "Award-winning web design, Google Ads, SEO and email marketing for small and medium-sized businesses in Hitchin, Letchworth, Baldock and across Hertfordshire.", "email": "hello@hitchin.digital", "telephone": "+441462888444", "foundingDate": "2007", "address": {"@type": "PostalAddress", "streetAddress": "16b Brand Street", "addressLocality": "Hitchin", "postalCode": "SG5 1JE", "addressCountry": "GB"}, "geo": {"@type": "GeoCoordinates", "latitude": 51.9492385, "longitude": -0.2794903}, "areaServed": ["Hitchin", "Letchworth", "Baldock", "Hertfordshire"], "parentOrganization": {"@type": "Organization", "name": "The Hitchin Group Ltd", "url": "https://hitchin.group"}, "sameAs": ["https://instagram.com/hitchindigital", "https://x.com/hitchindigital", "https://facebook.com/wearehitchindigital"]}</script>
 </head>
@@ -32,14 +32,44 @@
     <a class="logo" href="/" aria-label="Hitchin Digital home"><img src="/assets/img/logo.png" alt="Hitchin Digital" width="1087" height="156"></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav"><span class="menu-bars" aria-hidden="true"></span><span class="menu-label">Menu</span></button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
-      <ul>
-<li><a href="/websites/">Websites</a></li>
-<li><a href="/google-ads/">Google Ads</a></li>
-<li><a href="/seo/">SEO</a></li>
-<li><a href="/email-marketing/">Email marketing</a></li>
-<li><a href="/about/">About</a></li>
+      <ul class="nav-list">
+        <li class="has-mega">
+          <button class="nav-link mega-toggle" aria-expanded="false" aria-controls="mega-services">Services<svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="mega" id="mega-services">
+            <ul class="mega-grid">
+              <li><a href="/websites/" class="mega-card">
+                <span class="mega-img"><img src="/assets/img/photo-websites-800.webp" alt="" width="800" height="533" loading="lazy" decoding="async"></span>
+                <strong>Websites</strong>
+                <span class="mega-blurb">Fresh, fast websites for businesses of all sizes, from one-pagers to big ecommerce systems.</span>
+                <span class="mega-price">From £40 a month, nothing up front</span>
+              </a></li>
+              <li><a href="/google-ads/" class="mega-card">
+                <span class="mega-img"><img src="/assets/img/photo-google-ads-800.webp" alt="" width="800" height="533" loading="lazy" decoding="async"></span>
+                <strong>Google Ads</strong>
+                <span class="mega-blurb">Pay-per-click campaigns run by official Google Partners, bringing in leads from day one.</span>
+                <span class="mega-price">From £100 a month</span>
+              </a></li>
+              <li><a href="/seo/" class="mega-card">
+                <span class="mega-img"><img src="/assets/img/photo-seo-800.webp" alt="" width="800" height="533" loading="lazy" decoding="async"></span>
+                <strong>SEO</strong>
+                <span class="mega-blurb">Ethical, proven search engine optimisation that gets the right people to your site.</span>
+                <span class="mega-price">From £150 a month</span>
+              </a></li>
+              <li><a href="/email-marketing/" class="mega-card">
+                <span class="mega-img"><img src="/assets/img/photo-email-800.webp" alt="" width="800" height="533" loading="lazy" decoding="async"></span>
+                <strong>Email marketing</strong>
+                <span class="mega-blurb">Targeted, personal email campaigns that keep customers coming back and win new ones.</span>
+                <span class="mega-price">From £80 a campaign</span>
+              </a></li>
+            </ul>
+          </div>
+        </li>
+<li><a class="nav-link" href="/#work">Our work</a></li>
+<li><a class="nav-link" href="/about/">About</a></li>
+<li><a class="nav-link" href="/contact/">Contact</a></li>
       </ul>
-      <a class="btn btn-ink btn-sm" href="/contact/">Get a free quote</a>
+      <a class="nav-phone" href="tel:+441462888444"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg><span>01462 888 444</span></a>
+      <a class="btn btn-ink btn-sm nav-cta" href="/contact/">Get a free quote</a>
     </nav>
   </div>
 </header>
@@ -47,7 +77,7 @@
 <section class="page-hero">
   <div class="wrap">
     <h1>Looking for thedcc?</h1>
-    <p class="lede">You’re in the right place. We’ve had a freshen up and a rebrand: we are now Hitchin Digital, part of <a href="https://hitchin.group" style="color:var(--ink-deep)">The Hitchin Group</a>. Same people, same great service.</p>
+    <p class="lede">You’re in the right place. We’ve had a freshen up and a rebrand: we are now Hitchin Digital, part of <a href="https://hitchin.group" class="on-brand-link">The Hitchin Group</a>. Same people, same great service.</p>
     <div class="hero-actions"><a class="btn btn-ink" href="/">Continue to Hitchin Digital</a></div>
   </div>
 </section>
@@ -82,7 +112,7 @@
       <a href="/" class="footer-logo"><img src="/assets/img/logo-light.png" alt="Hitchin Digital" width="1087" height="156" loading="lazy"></a>
       <p>Websites that work, and the marketing to go with them. Helping businesses in Hitchin and across Hertfordshire since 2007.</p>
       <ul class="socials">
-<li><a href="https://instagram.com/hitchindigital" rel="noopener" aria-label="Hitchin Digital on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a></li><li><a href="https://x.com/hitchindigital" rel="noopener" aria-label="Hitchin Digital on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a></li><li><a href="https://facebook.com/wearehitchindigital" rel="noopener" aria-label="Hitchin Digital on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3z"/></svg></a></li>      </ul>
+<li><a href="https://instagram.com/hitchindigital" target="_blank" rel="noopener" aria-label="Hitchin Digital on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a></li><li><a href="https://x.com/hitchindigital" target="_blank" rel="noopener" aria-label="Hitchin Digital on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a></li><li><a href="https://facebook.com/wearehitchindigital" target="_blank" rel="noopener" aria-label="Hitchin Digital on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3z"/></svg></a></li>      </ul>
     </div>
     <div>
       <h2 class="footer-h">Services</h2>
@@ -110,15 +140,15 @@
     </div>
   </div>
   <div class="wrap footer-group">
-    <p>Hitchin Digital is part of <a href="https://hitchin.group">The Hitchin Group</a>:</p>
+    <p>Hitchin Digital is part of <a href="https://hitchin.group" target="_blank" rel="noopener">The Hitchin Group</a>:</p>
     <ul>
-<li><a href="https://hitchin.it">Hitchin IT</a></li><li><a href="https://hitchin.cloud">Hitchin Cloud</a></li><li><a href="https://hitchin.host">Hitchin Host</a></li><li><a href="https://hitchin.domains">Hitchin Domains</a></li><li><a href="https://hitchin.online">Hitchin Online</a></li><li><a href="https://hitchin.ai">Hitchin AI</a></li>    </ul>
+<li><a href="https://hitchin.it" target="_blank" rel="noopener">Hitchin IT</a></li><li><a href="https://hitchin.cloud" target="_blank" rel="noopener">Hitchin Cloud</a></li><li><a href="https://hitchin.host" target="_blank" rel="noopener">Hitchin Host</a></li><li><a href="https://hitchin.domains" target="_blank" rel="noopener">Hitchin Domains</a></li><li><a href="https://hitchin.online" target="_blank" rel="noopener">Hitchin Online</a></li><li><a href="https://hitchin.ai" target="_blank" rel="noopener">Hitchin AI</a></li>    </ul>
   </div>
   <div class="wrap footer-legal">
     <p>Hitchin Digital is part of The Hitchin Group Ltd. Registered in England No. 06065709. VAT No. 898 4752 49.</p>
     <p><a href="https://hitchin.group/#privacy">Privacy policy</a> <a href="#top" class="to-top">Back to top</a></p>
   </div>
 </footer>
-<script src="/assets/site.js?v=ac4fef3c" defer></script>
+<script src="/assets/site.js?v=cf51c460" defer></script>
 </body>
 </html>

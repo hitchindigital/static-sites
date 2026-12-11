@@ -12,9 +12,9 @@
 {% macro work_grid(items) -%}
 <ul class="work-grid">
   {% for w in items %}
-  <li class="work-item"><a href="{{ w.url }}" rel="noopener">
+  <li class="work-item"><a href="{{ w.url }}" target="_blank" rel="noopener">
     {{ browser(w, sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw") }}
-    <h3>{{ w.name }}</h3>
+    <h3>{{ w.name }}<span class="visually-hidden"> (opens in a new tab)</span></h3>
     <p>{{ w.what }}</p>
   </a></li>
   {% endfor %}
@@ -38,3 +38,10 @@
 {%- endmacro %}
 
 {% macro arrow() -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>{%- endmacro %}
+
+{% macro group_grid(b) -%}
+<ul class="group-grid">
+  <li><a class="group-parent" href="{{ b.company.group_url }}" target="_blank" rel="noopener"><strong>The Hitchin Group</strong><span>The whole family, under one roof</span></a></li>
+  {% for g in b.group %}<li><a href="{{ g.url }}" target="_blank" rel="noopener"><img src="/assets/img/brand-{{ g.key }}.png" alt="{{ g.name }} (opens in a new tab)" height="30" loading="lazy"><span>{{ g.does }}</span></a></li>{% endfor %}
+</ul>
+{%- endmacro %}

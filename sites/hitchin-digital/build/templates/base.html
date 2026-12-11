@@ -33,11 +33,27 @@
     <a class="logo" href="/" aria-label="{{ b.name }} home"><img src="/assets/img/{{ b.logo }}" alt="{{ b.name }}" width="{{ b.logo_width }}" height="{{ b.logo_height }}"></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav"><span class="menu-bars" aria-hidden="true"></span><span class="menu-label">Menu</span></button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
-      <ul>
-        {% for n in b.nav %}<li><a href="{{ n.href }}"{% if page.path == n.href %} aria-current="page"{% endif %}>{{ n.label }}</a></li>
+      <ul class="nav-list">
+        <li class="has-mega">
+          <button class="nav-link mega-toggle" aria-expanded="false" aria-controls="mega-services"{% if page.service %} aria-current="page"{% endif %}>Services<svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="mega" id="mega-services">
+            <ul class="mega-grid">
+              {% for s in b.services %}
+              <li><a href="/{{ s.slug }}/" class="mega-card"{% if page.service == s.slug %} aria-current="page"{% endif %}>
+                <span class="mega-img"><img src="/assets/img/photo-{{ s.photo }}-800.webp" alt="" width="800" height="533" loading="lazy" decoding="async"></span>
+                <strong>{{ s.title }}</strong>
+                <span class="mega-blurb">{{ s.blurb }}</span>
+                <span class="mega-price">{{ s.price }}</span>
+              </a></li>
+              {% endfor %}
+            </ul>
+          </div>
+        </li>
+        {% for n in b.nav %}<li><a class="nav-link" href="{{ n.href }}"{% if page.path == n.href %} aria-current="page"{% endif %}>{{ n.label }}</a></li>
         {% endfor %}
       </ul>
-      <a class="btn btn-ink btn-sm" href="/contact/">Get a free quote</a>
+      <a class="nav-phone" href="tel:{{ b.phone_tel }}">{{ icons.phone | safe }}<span>{{ b.phone }}</span></a>
+      <a class="btn btn-ink btn-sm nav-cta" href="/contact/">Get a free quote</a>
     </nav>
   </div>
 </header>
@@ -65,7 +81,7 @@
       <a href="/" class="footer-logo"><img src="/assets/img/{{ b.logo_light }}" alt="{{ b.name }}" width="{{ b.logo_width }}" height="{{ b.logo_height }}" loading="lazy"></a>
       <p>{{ b.footer_line }}</p>
       <ul class="socials">
-        {% for s in b.socials %}<li><a href="{{ s.url }}" rel="noopener" aria-label="{{ b.name }} on {{ s.name }}">{{ icons[s.name] | safe }}</a></li>{% endfor %}
+        {% for s in b.socials %}<li><a href="{{ s.url }}" target="_blank" rel="noopener" aria-label="{{ b.name }} on {{ s.name }}">{{ icons[s.name] | safe }}</a></li>{% endfor %}
       </ul>
     </div>
     <div>
@@ -95,9 +111,9 @@
     </div>
   </div>
   <div class="wrap footer-group">
-    <p>{{ b.name }} is part of <a href="{{ b.company.group_url }}">The Hitchin Group</a>:</p>
+    <p>{{ b.name }} is part of <a href="{{ b.company.group_url }}" target="_blank" rel="noopener">The Hitchin Group</a>:</p>
     <ul>
-      {% for g in b.group if g.key != b.key %}<li><a href="{{ g.url }}">{{ g.name }}</a></li>{% endfor %}
+      {% for g in b.group if g.key != b.key %}<li><a href="{{ g.url }}" target="_blank" rel="noopener">{{ g.name }}</a></li>{% endfor %}
     </ul>
   </div>
   <div class="wrap footer-legal">

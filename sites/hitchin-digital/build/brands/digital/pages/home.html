@@ -42,7 +42,7 @@
   <div class="wrap">
     <div class="section-head">
       <h2>What we do</h2>
-      <p>Four services that work best together: a great website, and the marketing to bring people to it.</p>
+      <p>Four services that work best together: a&nbsp;great website, and the marketing to bring people to&nbsp;it.</p>
     </div>
     <div class="service-list">
       {% for s in b.services %}
@@ -56,7 +56,7 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="work">
   <div class="wrap">
     <div class="section-head">
       <h2>Some of our recent projects</h2>
@@ -109,9 +109,7 @@
       <h2>Part of The Hitchin Group</h2>
       <p>The Hitchin Group looks after small and medium-sized businesses in and around Hitchin. Say hello to the family.</p>
     </div>
-    <ul class="group-grid">
-      {% for g in b.group %}<li><a href="{{ g.url }}"><img src="/assets/img/brand-{{ g.key }}.png" alt="{{ g.name }}" height="30" loading="lazy"><span>{{ g.does }}</span></a></li>{% endfor %}
-    </ul>
+    {{ m.group_grid(b) }}
   </div>
 </section>
 {% endblock %}
