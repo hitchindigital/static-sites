@@ -21,6 +21,11 @@
   };
   if (location.pathname === '/' && old[location.hash]) { location.replace(old[location.hash]); return; }
 
+  // Back to top: scroll the window itself (the sticky header can't be scrolled to)
+  document.querySelectorAll('a[href="#top"]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); history.replaceState(null, '', location.pathname + location.search); });
+  });
+
   var header = document.querySelector('.site-header');
   var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 8); };
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();

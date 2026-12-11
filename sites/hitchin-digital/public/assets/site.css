@@ -18,7 +18,7 @@
   --r-lg:22px;--r-md:14px;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:90px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:100px}
 body{margin:0;background:var(--cream);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--brand-deep);text-decoration-thickness:1px;text-underline-offset:3px}
@@ -161,7 +161,10 @@ html:not(.fx) .hero .btn-outline-ink:hover,html:not(.fx) .page-hero .btn-outline
 .browser img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
 
 /* Sections */
-.section{padding:clamp(64px,9vw,120px) 0}
+.section{--sec-pad:clamp(64px,9vw,120px);padding:var(--sec-pad) 0}
+/* Jumping to a section (e.g. Our work): land with the heading ~28px under the sticky header,
+   not header + the section's full top padding */
+.section[id]{scroll-margin-top:calc(-100px + 78px + 28px - var(--sec-pad))}
 .section-white{background:var(--paper)}
 .section-ink{background:var(--ink);color:var(--cream)}
 .section-ink h2,.section-ink h3{color:var(--cream)}
@@ -361,8 +364,11 @@ fieldset{border:0;padding:0;margin:0 0 18px}
 
 /* Misc */
 .socials{display:flex;gap:10px;margin-top:20px}
-.socials a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(245,244,238,.35);color:var(--cream);transition:background .15s,border-color .15s}
-.socials a:hover{background:var(--brand);border-color:var(--brand);color:var(--cream)}
+.site-footer .socials a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(245,244,238,.35);color:var(--cream);
+  background:linear-gradient(var(--brand),var(--brand)) center bottom/100% 0 no-repeat;transition:background-size .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
+.site-footer .socials a:hover,.site-footer .socials a:focus-visible{color:var(--cream);background-size:100% 100%;border-color:var(--brand)}
+.site-footer .socials svg{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.site-footer .socials a:hover svg{transform:translateY(-2px) scale(1.1)}
 .socials svg{width:18px;height:18px}
 .pill-link{font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--brand);text-decoration-thickness:3px;text-underline-offset:5px}
 .pill-link:hover{color:var(--brand-deep)}
@@ -392,7 +398,7 @@ fieldset{border:0;padding:0;margin:0 0 18px}
 /* Hovers that invert light and dark swap colour instantly: a crossfade passes through
    grey-on-grey halfway and the text appears to flicker. Only movement is animated. */
 .btn,.service-row,.service-row h3,.service-row .go,.next-services a,.mega-card,.award-list li,.award-list .yr,
-.group-grid a,.socials a,.chips span,.faq summary,.step,.ethos li{transition-property:transform,box-shadow,opacity}
+.group-grid a,.chips span,.faq summary,.step,.ethos li{transition-property:transform,box-shadow,opacity}
 
 /* Text links: the underline is drawn as a background so it can slide in from the left on hover */
 p a:not(.btn),.hero-proof a,.contact-list a,.faq a,.pill-link,.footer-links a,.footer-group a,.footer-legal a{
