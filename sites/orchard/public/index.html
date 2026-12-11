@@ -42,8 +42,8 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%}
 <body>
 
 <style>
-.bar{position:sticky;top:0;z-index:20;background:rgba(1,55,32,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.bar .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,18px);max-width:none}
+.bar{position:sticky;top:0;z-index:20;padding:0 max(5vw,18px);background:rgba(1,55,32,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.bar .wrap{display:flex;align-items:center;gap:24px;padding:12px 0}
 .bar .logo{height:54px;width:auto}
 .bar nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 .bar nav a{color:#dfe9dc;text-decoration:none;font-weight:500;font-size:15px;padding:10px 14px;border-radius:99px}
@@ -124,10 +124,13 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%}
 .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
 .head .lede{max-width:46ch}
 .fmts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.fmt{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 22px;transition:transform .25s,box-shadow .25s,border-color .25s}
-.fmt:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(1,55,32,.12);border-color:var(--lime)}
-.fmt .ic{width:52px;height:52px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin-bottom:18px}
-.fmt .ic svg{width:26px;height:26px;stroke:light-dark(var(--g),var(--lime2));fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fmt{--c:#98b702;position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(165deg,color-mix(in srgb,var(--c) 16%,var(--card)) 0%,var(--card) 65%);border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));border-radius:22px;padding:26px 22px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.fmt::after{content:"";position:absolute;z-index:-1;right:-46px;top:-46px;width:130px;height:130px;border-radius:50%;background:var(--c);opacity:.14;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.fmt:hover{transform:translateY(-6px);box-shadow:0 22px 44px color-mix(in srgb,var(--c) 30%,transparent);border-color:var(--c)}
+.fmt:hover::after{transform:scale(2.2);opacity:.2}
+.fmt .ic{width:54px;height:54px;border-radius:50%;background:var(--c);display:grid;place-items:center;margin-bottom:18px;box-shadow:0 8px 18px color-mix(in srgb,var(--c) 40%,transparent);transition:transform .4s}
+.fmt:hover .ic{transform:rotate(-12deg) scale(1.08)}
+.fmt .ic svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .fmt p{color:var(--mut);font-size:15px;margin-top:8px}
 @media(max-width:1000px){.fmts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.fmts{grid-template-columns:minmax(0,1fr)}}
@@ -180,9 +183,17 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%}
 .how .ph img{width:100%;height:100%;object-fit:cover}
 .how .ph span{position:absolute;left:18px;bottom:18px;background:var(--lime);color:#06210f;font-weight:800;border-radius:99px;padding:10px 18px;font-size:15px}
 .steps{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:4px}
-.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
-.steps i{width:44px;height:44px;border-radius:50%;background:var(--g);color:var(--lime2);display:grid;place-items:center;font-style:normal;font-weight:800}
-.steps p{color:var(--mut);font-size:15px;margin-top:4px}
+.steps li{position:relative;isolation:isolate;display:grid;grid-template-columns:44px minmax(0,1fr) 24px;align-items:center;gap:16px;padding:18px 16px;margin:0 -16px;border-top:1px solid var(--line);border-radius:20px;cursor:default;transition:color .35s,border-color .35s}
+.steps li::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:20px;background:linear-gradient(110deg,var(--g),#0d5a35);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.steps li:hover::before{transform:scaleX(1)}
+.steps li:hover,.steps li:hover+li{border-top-color:transparent}
+.steps li:hover{color:#fff}
+.steps li>div{transition:transform .35s cubic-bezier(.2,.8,.2,1)}.steps li:hover>div{transform:translateX(6px)}
+.steps i{width:44px;height:44px;border-radius:50%;background:var(--g);color:var(--lime2);display:grid;place-items:center;font-style:normal;font-weight:800;transition:transform .45s cubic-bezier(.2,.8,.2,1),background .35s,color .35s}
+.steps li:hover i{background:var(--lime);color:var(--g);transform:rotate(360deg) scale(1.1)}
+.steps p{color:var(--mut);font-size:15px;margin-top:4px;transition:color .35s}.steps li:hover p{color:#c9dccd}
+.steps svg{width:22px;height:22px;stroke:var(--lime2);fill:none;stroke-width:2.2;stroke-linecap:round;opacity:0;transform:translateX(-10px);transition:opacity .35s,transform .35s}
+.steps li:hover svg{opacity:1;transform:none}
 @media(max-width:860px){.how{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="how"><div class="wrap how">
@@ -199,7 +210,7 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%}
 .story .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px)}
 .story .lede{color:#c9dccd;margin-top:22px}
 .story blockquote{margin:36px 0 0;padding:24px 0 0 28px;border-left:4px solid var(--lime);font-size:clamp(20px,2.2vw,26px);font-weight:500;line-height:1.35;font-style:italic}
-.team{display:grid;gap:14px;align-content:start}
+.team{display:grid;gap:14px;align-content:start;align-self:center}
 .team h3{font-size:17px;color:#a9c3b0;font-weight:600;margin-bottom:6px}
 .person{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:18px 20px;text-decoration:none;transition:background .2s}
 .person:hover{background:rgba(255,255,255,.12)}
@@ -226,8 +237,14 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%}
 <style>
 .ct{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px)}
 .info{display:grid;gap:14px;margin-top:32px}
-.info a,.info div{display:flex;gap:14px;align-items:flex-start;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
-.info svg{flex:none;width:22px;height:22px;stroke:light-dark(var(--g),var(--lime2));fill:none;stroke-width:1.8;margin-top:2px}
+.info a{position:relative;display:flex;gap:16px;align-items:center;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+.info a:hover{transform:translateY(-3px);border-color:var(--lime);box-shadow:0 16px 32px rgba(1,55,32,.12)}
+.info .ib{flex:none;width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;transition:background .3s,transform .3s}
+.info a:hover .ib{background:var(--g);transform:scale(1.08)}
+.info svg{width:22px;height:22px;stroke:light-dark(var(--g),var(--lime2));fill:none;stroke-width:1.8;transition:stroke .3s}
+.info a:hover svg{stroke:var(--lime2)}
+.info a::after{content:"→";margin-left:auto;font-weight:800;color:var(--lime);opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .3s}
+.info a:hover::after{opacity:1;transform:none}
 .info small{display:block;color:var(--mut);font-size:13px}.info b{font-weight:600;white-space:nowrap}
 form{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;box-shadow:0 30px 60px rgba(1,55,32,.08)}
 form .full{grid-column:1/-1}
@@ -247,9 +264,9 @@ form .btn{justify-self:start}
   <h2>Tell us what you need to source</h2>
   <p class="lede" style="margin-top:16px">Send us your spec, volumes and timescales and we'll come back with options – quickly.</p>
   <div class="info">
-   <div><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><small>Call</small><a href="tel:+441480417070" style="all:unset;cursor:pointer"><b>+44 1480 417070</b></a></span></div>
-   <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><small>Email</small><a href="mailto:info@too.uk.com" style="all:unset;cursor:pointer"><b>info@too.uk.com</b></a></span></div>
-   <a href="https://www.google.com/maps/search/?api=1&query=Green+Farm+Abbots+Ripton+PE28+2PF" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span><small>Visit · open in Google Maps</small>Unit 1 Green Farm, Abbots Ripton,<br>Cambridgeshire PE28 2PF</span></a>
+   <a href="tel:+441480417070"><span class="ib"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small>Call</small><b>+44 1480 417070</b></span></a>
+   <a href="mailto:info@too.uk.com"><span class="ib"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>Email</small><b>info@too.uk.com</b></span></a>
+   <a href="https://www.google.com/maps/search/?api=1&query=Green+Farm+Abbots+Ripton+PE28+2PF" target="_blank" rel="noopener"><span class="ib"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><span><small>Visit · open in Google Maps</small>Unit 1 Green Farm, Abbots Ripton,<br>Cambridgeshire PE28 2PF</span></a>
   </div>
  </div>
  <form id="f" novalidate>
@@ -284,8 +301,9 @@ footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{color:#
 <script>{
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ico={drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',leaf:'<path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19 13 11"/>',snow:'<path d="M12 2v20M4 7l16 10M20 7 4 17"/>',jar:'<rect x="6" y="8" width="12" height="13" rx="2"/><path d="M8 4h8v4H8z"/>',glass:'<path d="M6 3h12l-1.5 17a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1z"/><path d="M6.5 9h11"/>',bowl:'<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/>',wave:'<path d="M3 8c3-3 6 3 9 0s6 3 9 0M3 14c3-3 6 3 9 0s6 3 9 0"/>',cube:'<path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10"/>'};
+const fc=['#8e5bd0','#f2a900','#2fa4d9','#f26a1b','#f08c00','#d6402f','#e0457b','#6aa313'];
 const fm=[['Aromas','wave','Natural fruit aromas recovered during processing – true-to-fruit top notes for flavour and beverage work.'],['Essential Oils','drop','Cold-pressed and distilled oils, chiefly citrus, for flavour systems and fragrance-led products.'],['IQF','snow','Individually quick frozen fruit and vegetables – free-flowing pieces that keep shape, colour and taste.'],['Juice Concentrates','cube','Clarified and cloudy concentrates for cost-efficient storage, shipping and reconstitution.'],['NFC','glass','Not-from-concentrate juices, pasteurised and never reduced – for premium, clean-label drinks.'],['Pastes','jar','Rich, concentrated pastes for sauces, soups, bakery fillings and ready meals.'],['Purees & Puree Concentrates','bowl','Single-strength and concentrated purees for smoothies, baby food, dairy and desserts.'],['Sweeteners','leaf','Natural fruit-based sweetening solutions to cut refined sugar without losing taste.']];
-document.getElementById('fmts').innerHTML=fm.map(([t,i,d])=>`<article class="fmt"><div class="ic"><svg viewBox="0 0 24 24">${ico[i]}</svg></div><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('');
+document.getElementById('fmts').innerHTML=fm.map(([t,i,d],k)=>`<article class="fmt" style="--c:${fc[k]}"><div class="ic"><svg viewBox="0 0 24 24">${ico[i]}</svg></div><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('');
 document.getElementById('fs').innerHTML+=fm.map(([t])=>`<option>${esc(t)}</option>`).join('');
 const P=[['Top fruits','top-fruits','Apple, Apricot, Peach, Pear, Plum, Pomegranate, Prune, Quince, Sour cherry, Sweet cherry'],['Citrus & tropicals','citrus','Acai, Acerola, Banana, Blood orange, Coconut, Date, Dragon fruit, Fig, Grapefruit, Guava, Lemon, Lime, Lychee, Mandarin, Mango (all varieties), Papaya, Passion fruit, Pineapple, Orange, Tangerine'],['Soft fruits','soft-fruits','Aronia, Blackberry, Blackcurrant, Blueberry, Cranberry, Elderberry, Concord grape, Red grape, White grape, Kiwi, Raspberry, Redcurrant, Rosehip, Strawberry, Watermelon'],['Vegetables','vegetables','Asparagus, Avocado, Beetroot, Bell pepper, Broccoli, Black carrot, Orange carrot, Yellow carrot, Cauliflower, Celery, Cucumber, Ginger, Onion, Pumpkin, Rhubarb, Spinach, Squash, Tomato, Courgette']].map(([n,img,l])=>({n,img,items:l.split(', ')}));
 const tabs=document.getElementById('tabs'),chips=document.getElementById('chips'),q=document.getElementById('q'),pimg=document.getElementById('pimg');
@@ -305,7 +323,7 @@ q.addEventListener('input',render);render();
 const msg=document.getElementById('fm');
 document.addEventListener('click',e=>{const a=e.target.closest('[data-ask],#ask');if(!a)return;const v=a.dataset.ask;if(v)msg.value=`We're looking to source ${v}. `;setTimeout(()=>msg.focus({preventScroll:true}),600)});
 const S=[['Find','We search our global network of processors for the ingredient, spec and grade you need.'],['Qualify','Every supplier is vetted on quality, food safety and ethics before we put them forward.'],['Partner','We negotiate, sample and manage the relationship – one point of contact for you.'],['Deliver','Flexible incoterms, including DDP from any global source, straight to your door.']];
-document.getElementById('steps').innerHTML=S.map(([t,d],i)=>`<li><i>${i+1}</i><div><h3>${t}</h3><p>${d}</p></div></li>`).join('');
+document.getElementById('steps').innerHTML=S.map(([t,d],i)=>`<li><i>${i+1}</i><div><h3>${t}</h3><p>${d}</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>`).join('');
 const T=[['Chris Kempton','Managing Director'],['Julie Quickenden','Operations Director'],['Nicolas Gouzee','Associate']];
 document.getElementById('team').innerHTML=T.map(([n,r])=>`<a class="person" href="https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(n)}" target="_blank" rel="noopener"><span class="av">${n.split(' ').map(w=>w[0]).join('')}</span><span><b>${n}</b><span>${r}</span></span><svg viewBox="0 0 24 24" aria-label="LinkedIn"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>`).join('');
 const f=document.getElementById('f'),err=document.getElementById('err');
