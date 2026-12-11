@@ -13,6 +13,7 @@
 import { EmailMessage } from 'cloudflare:email';
 import NEWS from './legacy-news.json';
 import IMAGES from './legacy-images.json';
+import { enquiryHtml } from './email.js';
 
 const FROM = 'website@hitchin.ai';           // fallback sender: a domain with Email Routing enabled in this account
 const PM_FROM = 'J-Clean website <website@j-clean.co.uk>';   // Postmark sender (j-clean.co.uk verified in Postmark)
@@ -86,9 +87,11 @@ function content(f) {
   return { subject, text };
 }
 
-function mime(f, TO) {
+function mime(f, TO, html) {
   const { subject, text } = content(f);
-  const body = text.replace(/\n/g, '\r\n');
+  const boundary = 'jc-' + crypto.randomUUID();
+  const part = (type, s) => [`--${boundary}`, `Content-Type: ${type}; charset=UTF-8`, 'Content-Transfer-Encoding: base64', '',
+    b64(s.replace(/\r?\n/g, '\r\n')).replace(/.{76}/g, '$&\r\n')].join('\r\n');
   return [
     `From: "${SITE} website" <${FROM}>`,
     `To: ${TO}`,
@@ -97,10 +100,12 @@ function mime(f, TO) {
     `Date: ${new Date().toUTCString().replace('GMT', '+0000')}`,
     `Message-ID: <${crypto.randomUUID()}@hitchin.ai>`,
     'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding: base64',
+    `Content-Type: multipart/alternative; boundary="${boundary}"`,
     '',
-    b64(body).replace(/.{76}/g, '$&\r\n'),
+    part('text/plain', text),
+    part('text/html', html),
+    `--${boundary}--`,
+    '',
   ].join('\r\n');
 }
 
@@ -128,6 +133,11 @@ async function enquiry(request, env) {
   if (f.phone.replace(/\D/g, '').length < 10) return json({ error: 'Please check your phone number.' }, 400);
   if (!/^[^@\s<>"]+@[^@\s<>"]+\.[^@\s<>"]+$/.test(f.email)) return json({ error: 'Please check your email address.' }, 400);
 
+  const meta = {
+    origin: new URL(request.url).origin,
+    when: new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date()),
+  };
+  const html = enquiryHtml(f, meta);
   if (env.POSTMARK_TOKEN) {
     try {
       const { subject, text } = content(f);
@@ -135,7 +145,7 @@ async function enquiry(request, env) {
         method: 'POST',
         headers: { accept: 'application/json', 'content-type': 'application/json', 'X-Postmark-Server-Token': env.POSTMARK_TOKEN },
         body: JSON.stringify({ From: PM_FROM, To: TO, ReplyTo: `${f.name.replace(/[",<>]/g, '')} <${f.email}>`, Subject: subject,
-          TextBody: text, MessageStream: 'outbound', Tag: 'enquiry' }),
+          TextBody: text, HtmlBody: html, MessageStream: 'outbound', Tag: 'enquiry', TrackOpens: false, TrackLinks: 'None' }),
       });
       if (r.ok) return json({ ok: true });
       console.log('postmark failed:', r.status, (await r.text()).slice(0, 300));
@@ -145,7 +155,7 @@ async function enquiry(request, env) {
   }
   if (!env.ENQUIRY) return json({ error: FALLBACK }, 503);
   try {
-    await env.ENQUIRY.send(new EmailMessage(FROM, TO, mime(f, TO)));
+    await env.ENQUIRY.send(new EmailMessage(FROM, TO, mime(f, TO, html)));
   } catch (err) {
     console.log('send failed:', err && err.message);
     return json({ error: FALLBACK }, 502);
