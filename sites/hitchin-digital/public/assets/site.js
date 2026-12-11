@@ -27,7 +27,11 @@
     var li = megaBtn.parentNode, timer;
     var setMega = function (open) { megaBtn.setAttribute('aria-expanded', String(open)); mega.classList.toggle('open', open); };
     var desktop = function () { return window.matchMedia('(min-width: 981px) and (hover: hover)').matches; };
-    megaBtn.addEventListener('click', function () { setMega(megaBtn.getAttribute('aria-expanded') !== 'true'); });
+    megaBtn.addEventListener('click', function () {
+      // With a mouse the menu is already open from hovering, so a click keeps it open rather than closing it
+      if (desktop()) { clearTimeout(timer); setMega(true); return; }
+      setMega(megaBtn.getAttribute('aria-expanded') !== 'true');
+    });
     li.addEventListener('mouseenter', function () { if (desktop()) { clearTimeout(timer); setMega(true); } });
     li.addEventListener('mouseleave', function () { if (desktop()) { timer = setTimeout(function () { setMega(false); }, 180); } });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && megaBtn.getAttribute('aria-expanded') === 'true') { setMega(false); megaBtn.focus(); } });

@@ -387,3 +387,8 @@ fieldset{border:0;padding:0;margin:0 0 18px}
 @media (max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}}
 @media (max-width:480px){.footer-grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* Hovers that invert light and dark swap colour instantly: a crossfade passes through
+   grey-on-grey halfway and the text appears to flicker. Only movement is animated. */
+.btn,.service-row,.service-row h3,.service-row .go,.next-services a,.mega-card,.award-list li,.award-list .yr,
+.group-grid a,.socials a,.chips span,.faq summary,.step,.ethos li{transition-property:transform,box-shadow,opacity}
