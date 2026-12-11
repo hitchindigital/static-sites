@@ -17,8 +17,8 @@
     "html_handling": "auto-trailing-slash"
   },
   // Enquiry form. Postmark is used when the POSTMARK_TOKEN secret is set in Cloudflare; otherwise (or on failure)
-  // it falls back to Cloudflare Email Routing below.
-  "vars": { "SENDER": "website@hitchin.digital", "ENQUIRY_TO": "hello@hitchin.group", "POSTMARK_STREAM": "outbound" },
+  // it falls back to Cloudflare Email Routing below (which can only deliver to hello@hitchin.group, its verified address).
+  "vars": { "SENDER": "website@hitchin.digital", "ENQUIRY_TO": "hello@hitchin.digital", "POSTMARK_STREAM": "outbound" },
   // Fallback: sends through Cloudflare Email Routing (hitchin.ai zone) to a verified destination
   "send_email": [{ "name": "CONTACT", "destination_address": "hello@hitchin.group" }],
   "ratelimits": [

@@ -9,11 +9,14 @@
  * Preview hosts (new.hitchin.digital, *.workers.dev) are sent with X-Robots-Tag: noindex.
  */
 import { EmailMessage } from 'cloudflare:email';
+import { enquiryHtml } from './email.js';
 
 const BRAND = 'Hitchin Digital';
 const FALLBACK_FROM = 'website@hitchin.ai';
 const DEFAULT_TO = 'hello@hitchin.group';
 const DEFAULT_SENDER = 'website@hitchin.digital';
+const EMAIL_BRAND = { name: BRAND, brand: '#6EAFE0', deep: '#2B6A9B', tint: '#E3F0FA', onBrand: '#F5F4EE', cream: '#F5F4EE',
+  ink: '#4A4847', inkDeep: '#2A2827', muted: '#6B6866', line: '#E2E0D6' };
 const CANONICAL = 'hitchin.digital';
 const FALLBACK = 'Sorry, your message could not be sent.';
 const ALLOWED_ORIGIN = /^https:\/\/((www\.|new\.)?hitchin\.digital|hitchin-digital\.hitchindigital\.workers\.dev)$/;
@@ -44,9 +47,19 @@ const bodyFor = (f, host) => [
     'Reply to this email to answer them directly.',
   ].join('\n');
 
-function mime(f, host, from, to) {
+function emailMeta(f, host, request) {
+  let page = '';
+  try { const r = new URL(request.headers.get('referer') || ''); if (r.hostname === host) page = r.pathname; } catch {}
+  let when;
+  try { when = new Date().toLocaleString('en-GB', { timeZone: 'Europe/London', weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }); }
+  catch { when = new Date().toUTCString(); }
+  return { subject: subjectFor(f), host, page, when, logo: `https://${host}/assets/img/logo.png` };
+}
+
+function mime(f, host, from, to, html) {
   const subject = subjectFor(f);
   const body = bodyFor(f, host).replace(/\n/g, '\r\n');
+  const boundary = 'hd-' + crypto.randomUUID();
   return [
     `From: "${BRAND} website" <${from}>`,
     `To: ${to}`,
@@ -55,10 +68,20 @@ function mime(f, host, from, to) {
     `Date: ${new Date().toUTCString().replace('GMT', '+0000')}`,
     `Message-ID: <${crypto.randomUUID()}@${from.split('@')[1]}>`,
     'MIME-Version: 1.0',
+    `Content-Type: multipart/alternative; boundary="${boundary}"`,
+    '',
+    `--${boundary}`,
     'Content-Type: text/plain; charset=UTF-8',
     'Content-Transfer-Encoding: base64',
     '',
     b64(body).replace(/.{76}/g, '$&\r\n'),
+    `--${boundary}`,
+    'Content-Type: text/html; charset=UTF-8',
+    'Content-Transfer-Encoding: base64',
+    '',
+    b64(html).replace(/.{76}/g, '$&\r\n'),
+    `--${boundary}--`,
+    '',
   ].join('\r\n');
 }
 
@@ -85,6 +108,8 @@ async function contact(request, env, host) {
   if (!f.name || !f.message) return json({ error: 'Please add your name and a little about your project.' }, 400);
   if (!/^[^@\s<>"]+@[^@\s<>"]+\.[^@\s<>"]+$/.test(f.email)) return json({ error: 'Please check your email address.' }, 400);
   const to = env.ENQUIRY_TO || DEFAULT_TO;
+  const meta = emailMeta(f, host, request);
+  const html = enquiryHtml(f, meta, EMAIL_BRAND);
   if (env.POSTMARK_TOKEN) {
     try {
       const r = await fetch('https://api.postmarkapp.com/email', {
@@ -96,6 +121,9 @@ async function contact(request, env, host) {
           ReplyTo: f.email,
           Subject: subjectFor(f),
           TextBody: bodyFor(f, host),
+          HtmlBody: html,
+          TrackOpens: false,
+          TrackLinks: 'None',
           Tag: 'website-enquiry',
           MessageStream: env.POSTMARK_STREAM || 'outbound',
         }),
@@ -110,7 +138,7 @@ async function contact(request, env, host) {
   // Fallback: Cloudflare Email Routing
   if (!env.CONTACT) return json({ error: FALLBACK }, 503);
   try {
-    await env.CONTACT.send(new EmailMessage(FALLBACK_FROM, DEFAULT_TO, mime(f, host, FALLBACK_FROM, DEFAULT_TO)));
+    await env.CONTACT.send(new EmailMessage(FALLBACK_FROM, DEFAULT_TO, mime(f, host, FALLBACK_FROM, DEFAULT_TO, html)));
   } catch (err) {
     console.log('send failed:', err && err.message);
     return json({ error: FALLBACK }, 502);

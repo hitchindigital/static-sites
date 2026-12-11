@@ -20,11 +20,13 @@ Served by the `hitchin-digital` Cloudflare Worker; preview at https://new.hitchi
 4. New site folder + `wrangler.jsonc` per brand (or build to its own `public/`).
 
 ## Form
-`POST /api/contact` in `src/index.js` emails enquiries to `ENQUIRY_TO` (hello@hitchin.group).
+`POST /api/contact` in `src/index.js` emails enquiries to `ENQUIRY_TO` (hello@hitchin.digital) as a branded HTML email
+(`src/email.js`, brand colours at the top of `src/index.js`) with a plain-text copy.
 - Preferred: Postmark, from `SENDER` (website@hitchin.digital). Needs the `POSTMARK_TOKEN` secret, set in
   Cloudflare under Workers > hitchin-digital > Settings > Variables and Secrets (never committed here), and
   hitchin.digital verified as a domain in Postmark.
-- Fallback (no token, or Postmark refuses): Cloudflare Email Routing from website@hitchin.ai.
+- Fallback (no token, or Postmark refuses): Cloudflare Email Routing from website@hitchin.ai to hello@hitchin.group
+  (the only address verified for that route).
 
 ## Going live on hitchin.digital
 Remove the Carrd DNS records for `hitchin.digital` and `www`, then add both as `custom_domain` routes in `wrangler.jsonc`.
