@@ -3,6 +3,14 @@
   document.documentElement.classList.add('fx');
   var setLabel = function (b) { b.dataset.label = b.textContent.trim(); };
   document.querySelectorAll('.btn').forEach(setLabel);
+  // Rows that fill on hover get a hover-coloured copy of their content laid on top
+  document.querySelectorAll('.service-row, .award-list li').forEach(function (row) {
+    var layer = document.createElement('div');
+    layer.className = 'fill-layer'; layer.setAttribute('aria-hidden', 'true');
+    layer.innerHTML = row.innerHTML;
+    layer.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
+    row.appendChild(layer);
+  });
   // Old one-page site links (hitchin.digital/#seo etc.) go to the new pages
   var old = {
     '#websites': '/websites/', '#google-ads': '/google-ads/', '#seo': '/seo/',

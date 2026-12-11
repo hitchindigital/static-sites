@@ -199,11 +199,11 @@ html:not(.fx) .hero .btn-outline-ink:hover,html:not(.fx) .page-hero .btn-outline
 .service-row .go{width:56px;height:56px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;transition:background .2s,transform .2s}
 .service-row .go svg{width:22px;height:22px}
 .service-row h3{transition:color .2s}
-.service-row:hover,.service-row:focus-visible{background:var(--brand);border-radius:10px}
-.service-row>div{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.service-row:hover>div,.service-row:focus-visible>div{transform:translateX(16px)}
-.service-row:hover h3,.service-row:hover p,.service-row:hover .price,.service-row:focus-visible h3,.service-row:focus-visible p,.service-row:focus-visible .price{color:var(--on-brand)}
-.service-row:hover .go,.service-row:focus-visible .go{background:var(--cream);color:var(--brand-deep);border-color:var(--cream);transform:rotate(-45deg)}
+html:not(.fx) .service-row:hover,html:not(.fx) .service-row:focus-visible{background:var(--brand);border-radius:10px}
+
+
+html:not(.fx) .service-row:hover h3,html:not(.fx) .service-row:hover p,html:not(.fx) .service-row:hover .price,html:not(.fx) .service-row:focus-visible h3,html:not(.fx) .service-row:focus-visible p,html:not(.fx) .service-row:focus-visible .price{color:var(--on-brand)}
+html:not(.fx) .service-row:hover .go,html:not(.fx) .service-row:focus-visible .go{background:var(--cream);color:var(--brand-deep);border-color:var(--cream);transform:rotate(-45deg)}
 @media (max-width:760px){.service-row{grid-template-columns:1fr auto}.service-row>div:nth-child(2){grid-column:1/-1;grid-row:2}.service-row .go{grid-row:1;grid-column:2;width:46px;height:46px}}
 
 /* Work grid */
@@ -248,10 +248,10 @@ html:not(.fx) .hero .btn-outline-ink:hover,html:not(.fx) .page-hero .btn-outline
 .awards .photo{width:min(420px,100%);aspect-ratio:4/3}
 .award-list{display:grid;gap:4px;margin-top:24px}
 .award-list li{display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:baseline;border-top:1px solid var(--line);padding:16px 14px;margin:0 -14px;border-radius:10px;transition:background .25s,color .25s}
-.award-list li:hover{background:var(--brand);color:var(--on-brand);border-top-color:transparent}
-.award-list li>*{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.award-list li:hover>*{transform:translateX(8px)}
-.award-list li:hover .yr{color:var(--on-brand)}
+html:not(.fx) .award-list li:hover{background:var(--brand);color:var(--on-brand);border-top-color:transparent}
+
+
+html:not(.fx) .award-list li:hover .yr{color:var(--on-brand)}
 .award-list li:hover+li{border-top-color:transparent}
 .award-list .yr{transition:color .25s}
 .award-list .yr{font:700 1.4rem/1 var(--display);font-variation-settings:"SOFT" 100;color:var(--brand-deep)}
@@ -421,3 +421,17 @@ p a.pill-link,.pill-link{--ul:3px}
 .hero .btn-outline-ink,.page-hero .btn-outline-ink,.cta-band .btn-outline-ink{--fill:var(--cream);--fill-ink:var(--ink)}
 @media (max-width:980px){.site-nav .nav-cta{--fill:var(--ink);--fill-ink:var(--cream)}}
 @media (prefers-reduced-motion:reduce){.btn[data-label]::before{transition:none}}
+
+/* Rows fill on hover the same way as buttons: site.js lays a hover-coloured copy of the row
+   on top (.fill-layer) and it wipes in from the left, so text is readable at every moment. */
+.service-row,.award-list li{position:relative;isolation:isolate}
+.fill-layer{position:absolute;inset:0;z-index:1;pointer-events:none;display:inherit;grid-template-columns:inherit;gap:inherit;align-items:inherit;padding:inherit;
+  background:var(--brand);color:var(--on-brand);border-radius:10px;clip-path:inset(0 100% 0 0 round 10px);transition:clip-path .45s cubic-bezier(.2,.8,.2,1)}
+.service-row:hover .fill-layer,.service-row:focus-visible .fill-layer,.award-list li:hover .fill-layer{clip-path:inset(0 0 0 0 round 10px)}
+.fill-layer h3,.fill-layer p,.fill-layer .price,.fill-layer .yr{color:var(--on-brand)}
+.fill-layer .go{background:var(--cream);color:var(--brand-deep);border-color:var(--cream)}
+.service-row .go{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.service-row:hover .go,.service-row:focus-visible .go{transform:rotate(-45deg)}
+.award-list li:hover,.award-list li:hover+li{border-top-color:transparent}
+@media (max-width:760px){.fill-layer>div:nth-child(2){grid-column:1/-1;grid-row:2}.fill-layer .go{grid-row:1;grid-column:2;width:46px;height:46px}}
+@media (prefers-reduced-motion:reduce){.fill-layer{transition:none}}
