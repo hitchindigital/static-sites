@@ -2,16 +2,18 @@
  * Hitchin Digital Worker: serves the static site from ./public and handles the enquiry form.
  *
  * POST /api/contact  JSON {name, company, email, phone, services, existing_website, message, website(honeypot)}
- *   -> emails the enquiry to TO via Cloudflare Email Routing (send_email binding CONTACT).
- *      FROM must be on a zone with Email Routing enabled; hitchin.ai already is, and hitchin.digital's
- *      own mail (MX) is left untouched. The TO address must be a verified Email Routing destination.
+ *   1. Postmark (preferred): sends from SENDER (a hitchin.digital address) using the POSTMARK_TOKEN secret.
+ *      The secret is set in Cloudflare (Workers > hitchin-digital > Settings > Variables and Secrets), never in this repo.
+ *   2. Fallback: if the secret isn't set, or Postmark rejects the message, it goes via Cloudflare Email Routing
+ *      from website@hitchin.ai, so an enquiry is never lost.
  * Preview hosts (new.hitchin.digital, *.workers.dev) are sent with X-Robots-Tag: noindex.
  */
 import { EmailMessage } from 'cloudflare:email';
 
 const BRAND = 'Hitchin Digital';
-const FROM = 'website@hitchin.ai';
-const TO = 'hello@hitchin.group';
+const FALLBACK_FROM = 'website@hitchin.ai';
+const DEFAULT_TO = 'hello@hitchin.group';
+const DEFAULT_SENDER = 'website@hitchin.digital';
 const CANONICAL = 'hitchin.digital';
 const FALLBACK = 'Sorry, your message could not be sent.';
 const ALLOWED_ORIGIN = /^https:\/\/((www\.|new\.)?hitchin\.digital|hitchin-digital\.hitchindigital\.workers\.dev)$/;
@@ -23,9 +25,8 @@ const oneLine = (v, max) => String(v || '').replace(/[\r\n\t]+/g, ' ').replace(/
 const multiLine = (v, max) => String(v || '').replace(/\r\n?/g, '\n').trim().slice(0, max);
 const b64 = (s) => btoa(String.fromCharCode(...new TextEncoder().encode(s)));
 
-function mime(f, host) {
-  const subject = `${BRAND} enquiry from ${f.name}${f.company ? ` (${f.company})` : ''}`;
-  const body = [
+const subjectFor = (f) => `${BRAND} enquiry from ${f.name}${f.company ? ` (${f.company})` : ''}`;
+const bodyFor = (f, host) => [
     `New enquiry from the ${BRAND} website (${host}).`,
     '',
     `Name:      ${f.name}`,
@@ -41,14 +42,18 @@ function mime(f, host) {
     '',
     '-- ',
     'Reply to this email to answer them directly.',
-  ].join('\n').replace(/\n/g, '\r\n');
+  ].join('\n');
+
+function mime(f, host, from, to) {
+  const subject = subjectFor(f);
+  const body = bodyFor(f, host).replace(/\n/g, '\r\n');
   return [
-    `From: "${BRAND} website" <${FROM}>`,
-    `To: ${TO}`,
+    `From: "${BRAND} website" <${from}>`,
+    `To: ${to}`,
     `Reply-To: ${f.email}`,
     `Subject: =?UTF-8?B?${b64(subject)}?=`,
     `Date: ${new Date().toUTCString().replace('GMT', '+0000')}`,
-    `Message-ID: <${crypto.randomUUID()}@hitchin.ai>`,
+    `Message-ID: <${crypto.randomUUID()}@${from.split('@')[1]}>`,
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
     'Content-Transfer-Encoding: base64',
@@ -79,9 +84,33 @@ async function contact(request, env, host) {
   };
   if (!f.name || !f.message) return json({ error: 'Please add your name and a little about your project.' }, 400);
   if (!/^[^@\s<>"]+@[^@\s<>"]+\.[^@\s<>"]+$/.test(f.email)) return json({ error: 'Please check your email address.' }, 400);
+  const to = env.ENQUIRY_TO || DEFAULT_TO;
+  if (env.POSTMARK_TOKEN) {
+    try {
+      const r = await fetch('https://api.postmarkapp.com/email', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-Postmark-Server-Token': env.POSTMARK_TOKEN },
+        body: JSON.stringify({
+          From: `${BRAND} website <${env.SENDER || DEFAULT_SENDER}>`,
+          To: to,
+          ReplyTo: f.email,
+          Subject: subjectFor(f),
+          TextBody: bodyFor(f, host),
+          Tag: 'website-enquiry',
+          MessageStream: env.POSTMARK_STREAM || 'outbound',
+        }),
+      });
+      const res = await r.json().catch(() => ({}));
+      if (r.ok && res.ErrorCode === 0) return json({ ok: true });
+      console.log('postmark failed:', r.status, res.ErrorCode, res.Message);
+    } catch (err) {
+      console.log('postmark error:', err && err.message);
+    }
+  }
+  // Fallback: Cloudflare Email Routing
   if (!env.CONTACT) return json({ error: FALLBACK }, 503);
   try {
-    await env.CONTACT.send(new EmailMessage(FROM, TO, mime(f, host)));
+    await env.CONTACT.send(new EmailMessage(FALLBACK_FROM, DEFAULT_TO, mime(f, host, FALLBACK_FROM, DEFAULT_TO)));
   } catch (err) {
     console.log('send failed:', err && err.message);
     return json({ error: FALLBACK }, 502);
