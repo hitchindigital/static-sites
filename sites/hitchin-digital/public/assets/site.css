@@ -532,3 +532,30 @@ fieldset{margin-bottom:22px}
 .row-2{align-items:start}
 /* Phone numbers and emails never break across lines */
 a[href^="tel:"]{white-space:nowrap}
+.photo-left img{object-position:30% 50%}
+
+/* ===== Touchscreens =====
+   A tap fires :hover and then the page changes before a slide could finish, which feels broken.
+   So on devices without a mouse the slide-ins are off and a tap shows an instant "pressed" state. */
+@media (hover:none){
+  .btn[data-label]::before,.fill-layer,.site-footer .socials a,.footer-links a,.footer-group a,.footer-legal a,
+  .service-row .go,.nav-link::after,.work-item .browser,.group-grid a,.step,.step>*,.ethos li,.ethos li>*,.mega-img img{transition:none!important}
+  /* Buttons and filled rows: nothing on (sticky) hover, full fill while pressed */
+  .btn[data-label]:hover::before{clip-path:inset(0 100% 0 0)}
+  .btn[data-label]:active::before{clip-path:inset(0 0 0 0)}
+  .service-row:hover .fill-layer,.award-list li:hover .fill-layer,.mega-card:hover .fill-layer{clip-path:inset(0 100% 0 0 round 10px)}
+  .service-row:active .fill-layer,.award-list li:active .fill-layer{clip-path:inset(0 0 0 0 round 10px)}
+  .service-row:hover .go{transform:none}
+  .service-row:active .go{transform:rotate(-45deg)}
+  /* Underlines: already fully drawn, no replayed slide */
+  p a:not(.btn):hover,.hero-proof a:hover,.contact-list a:hover,.faq a:hover,.pill-link:hover,.nav-link .nav-label{animation:none!important}
+  .nav-link:active .nav-label{background-size:100% 2px}
+  .nav-link:hover:not([aria-current=page])::after{opacity:0;transform:scale(0)}
+  /* Social icons: fill while pressed only */
+  .site-footer .socials a:hover{background-size:100% 0}
+  .site-footer .socials a:active{background-size:100% 100%}
+  .site-footer .socials a:hover svg{transform:none}
+  /* No lifting or zooming left half-done by a tap */
+  .work-item:hover .browser,.group-grid li:hover a,.step:hover>*,.ethos li:hover>*,.ethos li:hover .emoji,.mega-card:hover img{transform:none}
+  .step:hover::before{transform:none}
+}

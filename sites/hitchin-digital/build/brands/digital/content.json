@@ -29,7 +29,8 @@
   "charity": {"year": 2026, "name": "Guide Dogs", "full": "The Guide Dogs for the Blind Association", "url": "https://www.guidedogs.org.uk/"},
   "ecologi": "https://ecologi.com/hitchin-group",
   "photo_credits": [
-    {"what": "St Mary’s Church, Hitchin", "by": "John Mosquera", "url": "https://unsplash.com/"},
+    {"what": "St Mary’s Church from Market Place, Hitchin", "by": "Richard Kelly (CC BY 4.0)", "url": "https://commons.wikimedia.org/wiki/File:St_Mary%27s_Church_from_Market_Place,_Hitchin.jpg"},
+    {"what": "Sun Street, Hitchin", "by": "Jim Osley (CC BY-SA 2.0)", "url": "https://commons.wikimedia.org/wiki/File:Sun_Street,_Hitchin,_Hertfordshire_-_geograph.org.uk_-_2374177.jpg"},
     {"what": "Other stock photography", "by": "Unsplash contributors", "url": "https://unsplash.com/"}
   ],
   "faqs": {
