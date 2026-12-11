@@ -4,7 +4,7 @@
   var setLabel = function (b) { b.dataset.label = b.textContent.trim(); };
   document.querySelectorAll('.btn').forEach(setLabel);
   // Rows that fill on hover get a hover-coloured copy of their content laid on top
-  document.querySelectorAll('.service-row, .award-list li').forEach(function (row) {
+  document.querySelectorAll('.service-row, .award-list li, .mega-card').forEach(function (row) {
     var layer = document.createElement('div');
     layer.className = 'fill-layer'; layer.setAttribute('aria-hidden', 'true');
     layer.innerHTML = row.innerHTML;
