@@ -129,7 +129,7 @@ async function contact(request, env, host) {
         }),
       });
       const res = await r.json().catch(() => ({}));
-      if (r.ok && res.ErrorCode === 0) return json({ ok: true });
+      if (r.ok && res.ErrorCode === 0) return json({ ok: true, via: 'postmark' });
       console.log('postmark failed:', r.status, res.ErrorCode, res.Message);
     } catch (err) {
       console.log('postmark error:', err && err.message);
@@ -143,7 +143,7 @@ async function contact(request, env, host) {
     console.log('send failed:', err && err.message);
     return json({ error: FALLBACK }, 502);
   }
-  return json({ ok: true });
+  return json({ ok: true, via: env.POSTMARK_TOKEN ? 'backup (postmark refused)' : 'backup (no postmark key)' });
 }
 
 export default {

@@ -3,6 +3,8 @@
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
+  // Keep variables added in the Cloudflare dashboard when deploying from GitHub (secrets are always kept)
+  "keep_vars": true,
   // Preview address while the new site is checked. To go live, add hitchin.digital and www.hitchin.digital
   // (custom_domain: true) once the Carrd site's DNS records for them have been removed.
   "routes": [
