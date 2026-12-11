@@ -10,10 +10,10 @@
   "colour": "#6EAFE0",
   "colour_deep": "#2B6A9B",
   "colour_tint": "#E3F0FA",
-  "logo": "logo.png",
-  "logo_light": "logo-light.png",
-  "logo_width": 1087,
-  "logo_height": 156,
+  "logo": "logo.svg",
+  "logo_light": "logo-light.svg",
+  "logo_width": 1254,
+  "logo_height": 180,
   "email": "hello@hitchin.digital",
   "phone": "01462 888 444",
   "phone_tel": "+441462888444",
@@ -144,5 +144,6 @@
     "vat": "898 4752 49",
     "privacy": "https://hitchin.group/#privacy",
     "group_url": "https://hitchin.group"
-  }
+  },
+  "logo_raster": "logo.png"
 }

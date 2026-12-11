@@ -45,7 +45,7 @@ def schema(page):
     org = {
         "@context": "https://schema.org", "@type": "ProfessionalService",
         "@id": b["url"] + "/#business", "name": b["name"], "url": b["url"],
-        "logo": b["url"] + "/assets/img/" + b["logo"], "image": b["url"] + "/assets/img/share.jpg",
+        "logo": b["url"] + "/assets/img/" + b.get("logo_raster", b["logo"]), "image": b["url"] + "/assets/img/share.jpg",
         "description": b["description"], "email": b["email"], "telephone": b["phone_tel"],
         "foundingDate": str(b.get("founded", "")),
         "address": {"@type": "PostalAddress", "streetAddress": b["street"], "addressLocality": b["town"],
