@@ -75,15 +75,56 @@
     });
   });
 
-  // Enquiry form: posts JSON to the Worker, which emails it on
+  // Enquiry form: friendly inline checks, progress bar, then posts JSON to the Worker
   var form = document.getElementById('enquiry');
   if (form) {
+    var card = document.getElementById('form-card');
     var status = form.querySelector('.form-status');
     var btn = form.querySelector('button[type=submit]');
     var label = btn.textContent;
+    var bar = card.querySelector('.form-progress span');
+    var required = [].slice.call(form.querySelectorAll('[required]'));
+    var emailOk = function (v) { return /^[^@\s<>"]+@[^@\s<>"]+\.[^@\s<>"]{2,}$/.test(v); };
+    var messages = {
+      name: 'Please tell us your name.',
+      email: 'Please add an email address so we can reply.',
+      emailBad: 'That email address doesn’t look quite right. Please check it.',
+      message: 'Please tell us a little about your project.'
+    };
+    var check = function (el, show) {
+      var f = el.closest('.field'), v = el.value.trim(), msg = '';
+      if (el.required && !v) msg = messages[el.name];
+      else if (el.type === 'email' && v && !emailOk(v)) msg = messages.emailBad;
+      var ok = !msg && !!v;
+      f.classList.toggle('is-valid', ok);
+      if (show || f.classList.contains('has-error')) {
+        f.classList.toggle('has-error', !!msg);
+        f.querySelector('.field-msg').textContent = msg;
+        el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      }
+      return !msg;
+    };
+    var progress = function () {
+      var done = required.filter(function (el) { return check(el, false); }).length;
+      bar.style.width = (done / required.length * 100) + '%';
+      card.classList.toggle('is-complete', done === required.length);
+    };
+    form.querySelectorAll('.control input, .control textarea').forEach(function (el) {
+      el.addEventListener('input', function () { check(el, false); progress(); });
+      el.addEventListener('blur', function () { if (el.value.trim() || el.dataset.touched) check(el, true); el.dataset.touched = '1'; progress(); });
+    });
+    // Message box grows with what's typed
+    var ta = form.querySelector('textarea');
+    var grow = function () { ta.style.height = 'auto'; ta.style.height = Math.max(150, ta.scrollHeight + 3) + 'px'; };
+    ta.addEventListener('input', grow);
+    progress();
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!form.reportValidity()) return;
+      var firstBad = null;
+      required.forEach(function (el) { if (!check(el, true) && !firstBad) firstBad = el; });
+      progress();
+      if (firstBad) { firstBad.focus(); return; }
       var fd = new FormData(form), data = {};
       fd.forEach(function (v, k) { data[k] = data[k] ? data[k] + ', ' + v : v; });
       btn.disabled = true; btn.textContent = 'Sending…'; setLabel(btn);
@@ -93,8 +134,9 @@
         .then(function (res) {
           if (!res.ok || !res.j.ok) throw new Error(res.j.error || 'Your message could not be sent.');
           var done = document.getElementById('enquiry-done');
-          done.querySelector('[data-name]').textContent = (data.name || '').split(' ')[0] || 'you';
-          form.hidden = true; done.hidden = false; done.focus();
+          done.querySelector('[data-name]').textContent = (data.name || '').trim().split(/\s+/)[0] || 'you';
+          form.hidden = true; done.hidden = false; card.classList.add('is-done'); done.focus();
+          card.scrollIntoView({ behavior: 'smooth', block: 'start' });
         })
         .catch(function (err) {
           status.className = 'form-status error';

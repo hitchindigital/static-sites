@@ -10,35 +10,50 @@
 </section>
 <section class="section">
   <div class="wrap contact-grid">
-    <div class="form-card">
+    {% macro field(id, name, label, type="text", req=false, opt=false, auto="", extra="", tag="input") -%}
+    <div class="field{% if req %} is-required{% endif %}">
+      <label for="{{ id }}">{{ label }}{% if opt %} <span class="opt">(optional)</span>{% endif %}</label>
+      <span class="control">
+        {% if tag == "textarea" %}<textarea id="{{ id }}" name="{{ name }}" maxlength="4000" rows="5"{% if req %} required aria-required="true"{% endif %} aria-describedby="{{ id }}-msg" {{ extra | safe }}></textarea>
+        {% else %}<input id="{{ id }}" name="{{ name }}" type="{{ type }}"{% if auto %} autocomplete="{{ auto }}"{% endif %}{% if req %} required aria-required="true"{% endif %} aria-describedby="{{ id }}-msg" {{ extra | safe }}>{% endif %}
+        <svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <p class="field-msg" id="{{ id }}-msg"></p>
+    </div>
+    {%- endmacro %}
+    <div class="form-card" id="form-card">
+      <div class="form-progress" aria-hidden="true"><span></span></div>
       <form id="enquiry" novalidate data-email="{{ b.email }}" data-phone="{{ b.phone }}">
         <h2>Get a free quote</h2>
-        <p style="color:var(--muted)">Tell us a little about your project. It takes about a minute.</p>
+        <p class="form-intro">Tell us a little about your project. It takes about a minute.</p>
         <div class="row-2">
-          <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" maxlength="120" required></div>
-          <div class="field"><label for="f-company">Company name <span class="opt">(optional)</span></label><input id="f-company" name="company" autocomplete="organization" maxlength="160"></div>
+          {{ field("f-name", "name", "Your name", req=true, auto="name", extra='maxlength="120"') }}
+          {{ field("f-company", "company", "Company name", opt=true, auto="organization", extra='maxlength="160"') }}
         </div>
         <div class="row-2">
-          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="160" required></div>
-          <div class="field"><label for="f-phone">Phone number <span class="opt">(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+          {{ field("f-email", "email", "Email", type="email", req=true, auto="email", extra='maxlength="160" inputmode="email"') }}
+          {{ field("f-phone", "phone", "Phone number", type="tel", opt=true, auto="tel", extra='maxlength="40"') }}
         </div>
         <fieldset>
-          <legend class="legend">Which services are you interested in?</legend>
+          <legend class="legend">What can we help with? <span class="opt">Pick as many as you like</span></legend>
           <div class="chips">
-            {% for s in b.enquiry_services %}<label><input type="checkbox" name="services" value="{{ s }}" data-slug="{{ s | lower | replace(' ', '-') }}"><span>{{ s }}</span></label>{% endfor %}
+            {% for s in b.enquiry_services %}<label><input type="checkbox" name="services" value="{{ s }}" data-slug="{{ s | lower | replace(' ', '-') }}"><span data-label="{{ s }}">{{ s }}</span></label>{% endfor %}
           </div>
         </fieldset>
-        <div class="field"><label for="f-site">Existing website address <span class="opt">(optional)</span></label><input id="f-site" name="existing_website" type="text" inputmode="url" maxlength="200" placeholder="e.g. yourbusiness.co.uk"></div>
-        <div class="field"><label for="f-msg">Tell us a little bit about your project</label><textarea id="f-msg" name="message" maxlength="4000" required></textarea></div>
+        {{ field("f-site", "existing_website", "Your current website", opt=true, auto="url", extra='maxlength="200" inputmode="url" placeholder="yourbusiness.co.uk"') }}
+        {{ field("f-msg", "message", "Tell us about your project", req=true, tag="textarea", extra='placeholder="What are you looking for, and is there a date you’re working towards?"') }}
         <div class="hp" aria-hidden="true"><label for="f-web">Leave this empty</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
-        <button type="submit" class="btn btn-ink">Send my enquiry</button>
+        <div class="form-submit">
+          <button type="submit" class="btn btn-ink">Send my enquiry</button>
+          <p class="form-note">We’ll only use your details to reply to your enquiry. See our <a href="{{ b.company.privacy }}" target="_blank" rel="noopener">privacy policy<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+        </div>
         <p class="form-status" role="status" aria-live="polite"></p>
-        <p class="form-note">We’ll only use your details to reply to your enquiry. See our <a href="{{ b.company.privacy }}">privacy policy</a>.</p>
       </form>
       <div id="enquiry-done" class="form-done" hidden tabindex="-1">
-        <h2>Amazing, thank you <span data-name></span>!</h2>
-        <p class="lede">We’ve got your message and we’ll get back to you as soon as we can.</p>
-        <p><a class="pill-link" href="/">Back to the home page</a></p>
+        <svg class="done-tick" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M19 33.5l9 9L45.5 24" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h2>Amazing, thank you <span data-name></span>.</h2>
+        <p class="lede">Your message is on its way to us, and we’ll get back to you as soon as we can.</p>
+        <p>Fancy a chat sooner? <a href="#book">Book a free Zoom call</a> or ring <a href="tel:{{ b.phone_tel }}">{{ b.phone }}</a>.</p>
       </div>
     </div>
     <div class="contact-side">

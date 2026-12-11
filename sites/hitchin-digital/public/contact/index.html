@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=a28279cb">
+<link rel="stylesheet" href="/assets/site.css?v=6d26f16a">
 <style>:root{--brand:#6EAFE0;--brand-deep:#2B6A9B;--brand-tint:#E3F0FA}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://hitchin.digital/#business", "name": "Hitchin Digital", "url": "https://hitchin.digital", "logo": "https://hitchin.digital/assets/img/logo.png", "image": "https://hitchin.digital/assets/img/share.jpg", "description": "Award-winning web design, Google Ads, SEO and email marketing for small and medium-sized businesses in Hitchin, Letchworth, Baldock and across Hertfordshire.", "email": "hello@hitchin.digital", "telephone": "+441462888444", "foundingDate": "2007", "address": {"@type": "PostalAddress", "streetAddress": "16b Brand Street", "addressLocality": "Hitchin", "postalCode": "SG5 1JE", "addressCountry": "GB"}, "geo": {"@type": "GeoCoordinates", "latitude": 51.9492385, "longitude": -0.2794903}, "areaServed": ["Hitchin", "Letchworth", "Baldock", "Hertfordshire"], "parentOrganization": {"@type": "Organization", "name": "The Hitchin Group Ltd", "url": "https://hitchin.group"}, "sameAs": ["https://instagram.com/hitchindigital", "https://x.com/hitchindigital", "https://facebook.com/wearehitchindigital"]}</script>
 </head>
@@ -83,34 +83,75 @@
 </section>
 <section class="section">
   <div class="wrap contact-grid">
-    <div class="form-card">
+    <div class="form-card" id="form-card">
+      <div class="form-progress" aria-hidden="true"><span></span></div>
       <form id="enquiry" novalidate data-email="hello@hitchin.digital" data-phone="01462 888 444">
         <h2>Get a free quote</h2>
-        <p style="color:var(--muted)">Tell us a little about your project. It takes about a minute.</p>
+        <p class="form-intro">Tell us a little about your project. It takes about a minute.</p>
         <div class="row-2">
-          <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" maxlength="120" required></div>
-          <div class="field"><label for="f-company">Company name <span class="opt">(optional)</span></label><input id="f-company" name="company" autocomplete="organization" maxlength="160"></div>
+          <div class="field is-required">
+      <label for="f-name">Your name</label>
+      <span class="control">
+<input id="f-name" name="name" type="text" autocomplete="name" required aria-required="true" aria-describedby="f-name-msg" maxlength="120">        <svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <p class="field-msg" id="f-name-msg"></p>
+    </div>
+          <div class="field">
+      <label for="f-company">Company name <span class="opt">(optional)</span></label>
+      <span class="control">
+<input id="f-company" name="company" type="text" autocomplete="organization" aria-describedby="f-company-msg" maxlength="160">        <svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <p class="field-msg" id="f-company-msg"></p>
+    </div>
         </div>
         <div class="row-2">
-          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="160" required></div>
-          <div class="field"><label for="f-phone">Phone number <span class="opt">(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+          <div class="field is-required">
+      <label for="f-email">Email</label>
+      <span class="control">
+<input id="f-email" name="email" type="email" autocomplete="email" required aria-required="true" aria-describedby="f-email-msg" maxlength="160" inputmode="email">        <svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <p class="field-msg" id="f-email-msg"></p>
+    </div>
+          <div class="field">
+      <label for="f-phone">Phone number <span class="opt">(optional)</span></label>
+      <span class="control">
+<input id="f-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="f-phone-msg" maxlength="40">        <svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <p class="field-msg" id="f-phone-msg"></p>
+    </div>
         </div>
         <fieldset>
-          <legend class="legend">Which services are you interested in?</legend>
+          <legend class="legend">What can we help with? <span class="opt">Pick as many as you like</span></legend>
           <div class="chips">
-<label><input type="checkbox" name="services" value="Websites" data-slug="websites"><span>Websites</span></label><label><input type="checkbox" name="services" value="Google Ads" data-slug="google-ads"><span>Google Ads</span></label><label><input type="checkbox" name="services" value="Search engine optimisation" data-slug="search-engine-optimisation"><span>Search engine optimisation</span></label><label><input type="checkbox" name="services" value="Email marketing" data-slug="email-marketing"><span>Email marketing</span></label><label><input type="checkbox" name="services" value="Something else" data-slug="something-else"><span>Something else</span></label>          </div>
+<label><input type="checkbox" name="services" value="Websites" data-slug="websites"><span data-label="Websites">Websites</span></label><label><input type="checkbox" name="services" value="Google Ads" data-slug="google-ads"><span data-label="Google Ads">Google Ads</span></label><label><input type="checkbox" name="services" value="Search engine optimisation" data-slug="search-engine-optimisation"><span data-label="Search engine optimisation">Search engine optimisation</span></label><label><input type="checkbox" name="services" value="Email marketing" data-slug="email-marketing"><span data-label="Email marketing">Email marketing</span></label><label><input type="checkbox" name="services" value="Something else" data-slug="something-else"><span data-label="Something else">Something else</span></label>          </div>
         </fieldset>
-        <div class="field"><label for="f-site">Existing website address <span class="opt">(optional)</span></label><input id="f-site" name="existing_website" type="text" inputmode="url" maxlength="200" placeholder="e.g. yourbusiness.co.uk"></div>
-        <div class="field"><label for="f-msg">Tell us a little bit about your project</label><textarea id="f-msg" name="message" maxlength="4000" required></textarea></div>
+        <div class="field">
+      <label for="f-site">Your current website <span class="opt">(optional)</span></label>
+      <span class="control">
+<input id="f-site" name="existing_website" type="text" autocomplete="url" aria-describedby="f-site-msg" maxlength="200" inputmode="url" placeholder="yourbusiness.co.uk">        <svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <p class="field-msg" id="f-site-msg"></p>
+    </div>
+        <div class="field is-required">
+      <label for="f-msg">Tell us about your project</label>
+      <span class="control">
+<textarea id="f-msg" name="message" maxlength="4000" rows="5" required aria-required="true" aria-describedby="f-msg-msg" placeholder="What are you looking for, and is there a date you’re working towards?"></textarea>
+        <svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <p class="field-msg" id="f-msg-msg"></p>
+    </div>
         <div class="hp" aria-hidden="true"><label for="f-web">Leave this empty</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
-        <button type="submit" class="btn btn-ink">Send my enquiry</button>
+        <div class="form-submit">
+          <button type="submit" class="btn btn-ink">Send my enquiry</button>
+          <p class="form-note">We’ll only use your details to reply to your enquiry. See our <a href="https://hitchin.group/#privacy" target="_blank" rel="noopener">privacy policy<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+        </div>
         <p class="form-status" role="status" aria-live="polite"></p>
-        <p class="form-note">We’ll only use your details to reply to your enquiry. See our <a href="https://hitchin.group/#privacy">privacy policy</a>.</p>
       </form>
       <div id="enquiry-done" class="form-done" hidden tabindex="-1">
-        <h2>Amazing, thank you <span data-name></span>!</h2>
-        <p class="lede">We’ve got your message and we’ll get back to you as soon as we can.</p>
-        <p><a class="pill-link" href="/">Back to the home page</a></p>
+        <svg class="done-tick" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M19 33.5l9 9L45.5 24" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h2>Amazing, thank you <span data-name></span>.</h2>
+        <p class="lede">Your message is on its way to us, and we’ll get back to you as soon as we can.</p>
+        <p>Fancy a chat sooner? <a href="#book">Book a free Zoom call</a> or ring <a href="tel:+441462888444">01462 888 444</a>.</p>
       </div>
     </div>
     <div class="contact-side">
@@ -177,10 +218,10 @@
   </div>
   <div class="wrap footer-legal">
     <p>Hitchin Digital is part of The Hitchin Group Ltd. Registered in England No. 06065709. VAT No. 898 4752 49.</p>
-    <p><a href="https://hitchin.group/#privacy">Privacy policy</a> <a href="#top" class="to-top">Back to top</a></p>
+    <p><a href="https://hitchin.group/#privacy" target="_blank" rel="noopener">Privacy policy<span class="visually-hidden"> (opens in a new tab)</span></a> <a href="#top" class="to-top">Back to top</a></p>
   </div>
 </footer>
-<script src="/assets/site.js?v=a28279cb" defer></script>
+<script src="/assets/site.js?v=6d26f16a" defer></script>
 <script>
 (function(){
   // Pre-tick a service when arriving from a service page (?service=seo)
