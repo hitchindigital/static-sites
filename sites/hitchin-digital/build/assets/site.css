@@ -11,6 +11,12 @@
   --muted:#6B6866;
   --teal:#36D1B5;
   --on-brand:var(--cream); /* text on the brand colour */
+  /* Slide-in speeds: change these to tune every wipe on the site */
+  --speed-link:.85s;     /* underline on text links */
+  --speed-button:.45s;   /* button fill */
+  --speed-row:.5s;       /* What we do + award row fill */
+  --speed-icon:.4s;      /* footer social icon fill */
+  --ease-slide:cubic-bezier(.45,0,.2,1);
   --wrap:1200px;
   --gut:clamp(20px,4vw,40px);
   --display:"Fraunces",Georgia,serif;
@@ -365,7 +371,7 @@ fieldset{border:0;padding:0;margin:0 0 18px}
 /* Misc */
 .socials{display:flex;gap:10px;margin-top:20px}
 .site-footer .socials a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(245,244,238,.35);color:var(--cream);
-  background:linear-gradient(var(--brand),var(--brand)) center bottom/100% 0 no-repeat;transition:background-size .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
+  background:linear-gradient(var(--brand),var(--brand)) center bottom/100% 0 no-repeat;transition:background-size var(--speed-icon) var(--ease-slide),border-color var(--speed-icon)}
 .site-footer .socials a:hover,.site-footer .socials a:focus-visible{color:var(--cream);background-size:100% 100%;border-color:var(--brand)}
 .site-footer .socials svg{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .site-footer .socials a:hover svg{transform:translateY(-2px) scale(1.1)}
@@ -404,12 +410,12 @@ fieldset{border:0;padding:0;margin:0 0 18px}
 p a:not(.btn),.hero-proof a,.contact-list a,.faq a,.pill-link,.footer-links a,.footer-group a,.footer-legal a{
   text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;
   background-position:0 100%;background-size:100% 1.5px;padding-bottom:2px}
-p a:not(.btn):hover,.hero-proof a:hover,.contact-list a:hover,.faq a:hover,.pill-link:hover{animation:underline-in .45s cubic-bezier(.2,.8,.2,1) both}
+p a:not(.btn):hover,.hero-proof a:hover,.contact-list a:hover,.faq a:hover,.pill-link:hover{animation:underline-in var(--speed-link) var(--ease-slide) both}
 p a.pill-link,.pill-link{background-image:linear-gradient(var(--brand),var(--brand));background-size:100% 3px;padding-bottom:3px}
 @keyframes underline-in{from{background-size:0 var(--ul,1.5px)}to{background-size:100% var(--ul,1.5px)}}
 p a.pill-link,.pill-link{--ul:3px}
 /* Footer links have no underline until hover, then it slides in */
-.footer-links a,.footer-group a,.footer-legal a{background-size:0 1.5px;transition:background-size .4s cubic-bezier(.2,.8,.2,1)}
+.footer-links a,.footer-group a,.footer-legal a{background-size:0 1.5px;transition:background-size var(--speed-link) var(--ease-slide)}
 .site-footer a:hover{text-decoration:none;background-size:100% 1.5px}
 @media (prefers-reduced-motion:reduce){p a:not(.btn):hover,.hero-proof a:hover,.contact-list a:hover,.faq a:hover,.pill-link:hover{animation:none}}
 
@@ -418,7 +424,7 @@ p a.pill-link,.pill-link{--ul:3px}
 .btn{position:relative;isolation:isolate;--fill:var(--brand);--fill-ink:var(--cream)}
 .btn[data-label]::before{content:attr(data-label);content:attr(data-label) / "";position:absolute;inset:-2px;display:flex;align-items:center;justify-content:center;
   background:var(--fill);color:var(--fill-ink);border-radius:inherit;white-space:nowrap;pointer-events:none;
-  clip-path:inset(0 100% 0 0);transition:clip-path .42s cubic-bezier(.2,.8,.2,1)}
+  clip-path:inset(0 100% 0 0);transition:clip-path var(--speed-button) var(--ease-slide)}
 .btn[data-label]:hover::before,.btn[data-label]:focus-visible::before{clip-path:inset(0 0 0 0)}
 .btn-ink{--fill:var(--brand);--fill-ink:var(--cream)}
 .btn-outline-ink{--fill:var(--ink);--fill-ink:var(--cream)}
@@ -432,7 +438,7 @@ p a.pill-link,.pill-link{--ul:3px}
    on top (.fill-layer) and it wipes in from the left, so text is readable at every moment. */
 .service-row,.award-list li{position:relative;isolation:isolate}
 .fill-layer{position:absolute;inset:0;z-index:1;pointer-events:none;display:inherit;grid-template-columns:inherit;gap:inherit;align-items:inherit;padding:inherit;
-  background:var(--brand);color:var(--on-brand);border-radius:10px;clip-path:inset(0 100% 0 0 round 10px);transition:clip-path .45s cubic-bezier(.2,.8,.2,1)}
+  background:var(--brand);color:var(--on-brand);border-radius:10px;clip-path:inset(0 100% 0 0 round 10px);transition:clip-path var(--speed-row) var(--ease-slide)}
 .service-row:hover .fill-layer,.service-row:focus-visible .fill-layer,.award-list li:hover .fill-layer{clip-path:inset(0 0 0 0 round 10px)}
 .fill-layer h3,.fill-layer p,.fill-layer .price,.fill-layer .yr{color:var(--on-brand)}
 .fill-layer .go{background:var(--cream);color:var(--brand-deep);border-color:var(--cream)}
