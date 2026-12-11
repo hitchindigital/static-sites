@@ -186,7 +186,7 @@ def header(path):
 <header class="header" id="top"><div class="wrap">
 <a class="brand" href="/" aria-label="J-Clean home"><img src="/img/logo.svg" alt="J-Clean" width="300" height="95"></a>
 <nav class="nav" aria-label="Main"><ul>{''.join(items)}</ul></nav>
-<div class="hdr-cta"><a class="hdr-phone" href="tel:{BIZ['phone_tel']}"><small>Call Jill</small><strong>{BIZ['phone']}</strong></a>
+<div class="hdr-cta"><a class="hdr-phone" href="tel:{BIZ['phone_tel']}" aria-label="Call J-Clean on {BIZ['phone']}"><strong>{BIZ['phone']}</strong></a>
 <a class="btn btn-sm" href="/contact/">Free quote</a>
 <button class="burger" type="button" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">{ic('menu')}</button></div>
 </div></header>
