@@ -169,7 +169,9 @@ export default {
     const LIVE = 'j-clean.co.uk';
     // One canonical address: https://j-clean.co.uk (www, the preview address and http all 301 there)
     if (!url.pathname.startsWith('/api/') && (url.hostname !== LIVE || url.protocol === 'http:')) {
-      return Response.redirect(`https://${LIVE}${url.pathname}${url.search}`, 301);
+      // Old .php/image URLs on www or http go straight to their new page in one hop
+      const legacy = legacyRedirect(new URL(url.pathname + url.search, `https://${LIVE}`));
+      return legacy || Response.redirect(`https://${LIVE}${url.pathname}${url.search}`, 301);
     }
     if (url.pathname === '/api/enquiry') {
       if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
