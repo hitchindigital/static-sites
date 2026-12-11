@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block main %}
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <h1>Websites that work<span class="dot">.</span></h1>
+      <p class="hero-lede">We’re Hitchin Digital. We build websites for businesses in and around Hitchin, then help the right people find them with SEO, Google Ads and email marketing.</p>
+      <div class="hero-actions">
+        <a class="btn btn-ink" href="/contact/">Get a free quote</a>
+        <a class="btn btn-outline-ink" href="/contact/#book">Book a Zoom call</a>
+      </div>
+      <ul class="hero-proof">
+        <li>{{ icons.award | safe }}<a href="/about/#awards">Web Development Agency of the Year 2024</a></li>
+        <li>{{ icons.star | safe }}<a href="{{ b.reviews }}" rel="noopener">5-star Google reviews</a></li>
+        <li>{{ icons.google | safe }}Official Google Partner</li>
+      </ul>
+    </div>
+    <div class="fan" aria-label="Some of our recent websites">
+      {% for k in c.fan %}{{ m.browser(work_by[k], eager=true) }}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap intro">
+    <div>
+      <h2>A friendly little agency with big results.</h2>
+      <p class="lede">We make websites, and help you market them through search engine optimisation, Google Ads and email campaigns. We’ve been doing it since {{ b.founded }}, and we’re part of <a href="{{ b.company.group_url }}">The Hitchin Group</a>.</p>
+      <p>You’ll deal with the people actually doing the work, not an account manager. We keep things simple, explain everything in plain English, and we’re always on the end of the phone.</p>
+    </div>
+    <div class="where">
+      <h3>Where are we?</h3>
+      <p>On Brand Street in Hitchin town centre, ideally placed to support businesses in Hitchin, Letchworth, Baldock and across Hertfordshire.</p>
+      <p>Further afield? No problem. We work with plenty of clients over Zoom.</p>
+      <p><a class="pill-link" href="{{ b.maps }}" rel="noopener">{{ b.address_line }}</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What we do</h2>
+      <p>Four services that work best together: a great website, and the marketing to bring people to it.</p>
+    </div>
+    <div class="service-list">
+      {% for s in b.services %}
+      <a class="service-row" href="/{{ s.slug }}/">
+        <div><h3>{{ s.title }}</h3></div>
+        <div><p>{{ s.blurb }}</p><span class="price">{{ s.price }}</span></div>
+        <span class="go">{{ m.arrow() }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Some of our recent projects</h2>
+      <p>Local builders, football clubs, finance brokers and garages. Have a click around.</p>
+    </div>
+    {{ m.work_grid(c.work) }}
+  </div>
+</section>
+
+<section class="section section-ink">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How it works</h2>
+      <p>Need to get moving quickly? That’s fine by us. Here’s what happens next.</p>
+    </div>
+    <ol class="steps">
+      {% for s in c.steps %}<li class="step"><h3>{{ s.title }}</h3><p>{{ s.text }}</p></li>{% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>We do business a little differently</h2>
+      <p>Wherever we can, this is how we like to work. <a href="/about/#ethos">Read more about our ethos</a>.</p>
+    </div>
+    <ul class="ethos">
+      {% for e in c.ethos %}<li><h3><span class="emoji" aria-hidden="true">{{ e.emoji }}</span>{{ e.title }}</h3><p>{{ e.text }}</p></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="wrap awards">
+    <div class="photo"><img src="/assets/img/awards-420.webp" width="420" height="315" alt="Hitchin Digital collecting the Web Development Agency of the Year award at the Prestige Awards" loading="lazy"></div>
+    <div>
+      <h2 class="h2">Multi-award winners</h2>
+      <p class="lede" style="margin-top:.6em">And they even gave us a gold one. Ooooooh, shiny.</p>
+      <ul class="award-list">
+        {% for a in c.awards %}<li><span class="yr">{{ a.year }}</span><span><strong>{{ a.title }}</strong></span></li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Part of The Hitchin Group</h2>
+      <p>The Hitchin Group looks after small and medium-sized businesses in and around Hitchin. Say hello to the family.</p>
+    </div>
+    <ul class="group-grid">
+      {% for g in b.group %}<li><a href="{{ g.url }}"><img src="/assets/img/brand-{{ g.key }}.png" alt="{{ g.name }}" height="30" loading="lazy"><span>{{ g.does }}</span></a></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

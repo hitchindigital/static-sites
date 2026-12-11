@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block main %}
+<section class="page-hero">
+  <div class="wrap">
+    <h1>Looking for thedcc?</h1>
+    <p class="lede">You’re in the right place. We’ve had a freshen up and a rebrand: we are now Hitchin Digital, part of <a href="{{ b.company.group_url }}" style="color:var(--ink-deep)">The Hitchin Group</a>. Same people, same great service.</p>
+    <div class="hero-actions"><a class="btn btn-ink" href="/">Continue to Hitchin Digital</a></div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>Take a closer look at our services</h2></div>
+    <div class="service-list">
+      {% for s in b.services %}
+      <a class="service-row" href="/{{ s.slug }}/"><div><h3>{{ s.title }}</h3></div><div><p>{{ s.blurb }}</p><span class="price">{{ s.price }}</span></div><span class="go">{{ m.arrow() }}</span></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

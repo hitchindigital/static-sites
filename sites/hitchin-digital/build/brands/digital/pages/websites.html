@@ -1,0 +1,32 @@
+{% extends "service.html" %}
+{% import "macros.html" as m %}
+{% block lede %}Web design and development for businesses of all sizes. From one-pagers to big ecommerce systems, we can build it all.{% endblock %}
+{% block body %}
+<h2>A website that earns its keep</h2>
+<p>Your website is often the first thing people see of your business. We make sure it looks the part, loads quickly, and makes it easy for visitors to get in touch, book or buy.</p>
+<p>We’ll get to know your business, design something that feels like you, and build it properly so it’s easy to find on Google and easy to keep up to date.</p>
+<ul class="ticks">
+  <li>Responsive websites that work on all devices</li>
+  <li>Modern, fresh site designs and makeovers</li>
+  <li>WordPress setup and management</li>
+  <li>Carbon neutral website hosting</li>
+  <li>Built by the Web Development Agency of the Year 2024</li>
+</ul>
+<div class="note-box"><p><strong>Prices start at just £40 a month, with nothing up front.</strong> Spread the cost, and get a site that keeps working for you.</p></div>
+{% endblock %}
+{% block aside %}
+<div class="facts">
+  <div class="fact"><strong>Nothing up front</strong><p>Monthly pricing from £40, so you can get started straight away.</p></div>
+  <div class="fact"><strong>Carbon neutral</strong><p>We plant trees for every site we build and offset our hosting.</p></div>
+  <div class="fact"><strong>Award winning</strong><p>Web Development Agency of the Year 2024.</p></div>
+  <div class="fact"><strong>Found on Google</strong><p>Built with SEO in mind from day one.</p></div>
+</div>
+{% endblock %}
+{% block extra %}
+<section class="section section-white">
+  <div class="wrap">
+    <div class="section-head"><h2>Here are a few of our recent projects</h2></div>
+    {{ m.work_grid(c.work) }}
+  </div>
+</section>
+{% endblock %}

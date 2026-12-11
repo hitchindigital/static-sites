@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+<link rel="canonical" href="{{ b.url }}{{ page.path }}">
+<meta name="theme-color" content="{{ b.colour }}">
+<meta property="og:site_name" content="{{ b.name }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="{{ page.og_title or page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ b.url }}{{ page.path }}">
+<meta property="og:image" content="{{ b.url }}/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v={{ version }}">
+<style>:root{--brand:{{ b.colour }};--brand-deep:{{ b.colour_deep }};--brand-tint:{{ b.colour_tint }}}</style>
+<script type="application/ld+json">{{ schema | safe }}</script>
+{% block head %}{% endblock %}
+</head>
+<body class="page-{{ page.key }}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="logo" href="/" aria-label="{{ b.name }} home"><img src="/assets/img/{{ b.logo }}" alt="{{ b.name }}" width="{{ b.logo_width }}" height="{{ b.logo_height }}"></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav"><span class="menu-bars" aria-hidden="true"></span><span class="menu-label">Menu</span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        {% for n in b.nav %}<li><a href="{{ n.href }}"{% if page.path == n.href %} aria-current="page"{% endif %}>{{ n.label }}</a></li>
+        {% endfor %}
+      </ul>
+      <a class="btn btn-ink btn-sm" href="/contact/">Get a free quote</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+{% if not page.no_cta %}
+<section class="cta-band">
+  <div class="wrap cta-inner">
+    <div>
+      <h2 class="cta-title">{{ page.cta_title or "Let’s talk." }}</h2>
+      <p class="cta-text">{{ page.cta_text or "Tell us what you need and we’ll come back with a clear, honest price. No small print, no hard sell." }}</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-ink" href="/contact/">Get a free quote</a>
+      <a class="btn btn-outline-ink" href="/contact/#book">Book a Zoom call</a>
+      <p class="cta-phone">Or call <a href="tel:{{ b.phone_tel }}">{{ b.phone }}</a></p>
+    </div>
+  </div>
+</section>
+{% endif %}
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a href="/" class="footer-logo"><img src="/assets/img/{{ b.logo_light }}" alt="{{ b.name }}" width="{{ b.logo_width }}" height="{{ b.logo_height }}" loading="lazy"></a>
+      <p>{{ b.footer_line }}</p>
+      <ul class="socials">
+        {% for s in b.socials %}<li><a href="{{ s.url }}" rel="noopener" aria-label="{{ b.name }} on {{ s.name }}">{{ icons[s.name] | safe }}</a></li>{% endfor %}
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Services</h2>
+      <ul class="footer-links">
+        {% for s in b.services %}<li><a href="/{{ s.slug }}/">{{ s.title }}</a></li>{% endfor %}
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">About us</h2>
+      <ul class="footer-links">
+        <li><a href="/about/">Who we are</a></li>
+        <li><a href="/about/#ethos">Our ethos</a></li>
+        <li><a href="/about/#carbon">Carbon neutral websites</a></li>
+        <li><a href="/about/#charity">Our charity</a></li>
+        <li><a href="/about/#awards">Awards</a></li>
+        <li><a href="/thedcc/">Looking for thedcc?</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Say hello</h2>
+      <ul class="footer-links footer-contact">
+        <li><a href="mailto:{{ b.email }}">{{ b.email }}</a></li>
+        <li><a href="tel:{{ b.phone_tel }}">{{ b.phone }}</a></li>
+        <li><a href="{{ b.maps }}" rel="noopener">{{ b.street }},<br>{{ b.town }} {{ b.postcode }}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-group">
+    <p>{{ b.name }} is part of <a href="{{ b.company.group_url }}">The Hitchin Group</a>:</p>
+    <ul>
+      {% for g in b.group if g.key != b.key %}<li><a href="{{ g.url }}">{{ g.name }}</a></li>{% endfor %}
+    </ul>
+  </div>
+  <div class="wrap footer-legal">
+    <p>{{ b.name }} is part of {{ b.company.legal }}. Registered in England No. {{ b.company.number }}. VAT No. {{ b.company.vat }}.</p>
+    <p><a href="{{ b.company.privacy }}">Privacy policy</a> <a href="#top" class="to-top">Back to top</a></p>
+  </div>
+</footer>
+<script src="/assets/site.js?v={{ version }}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

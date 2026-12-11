@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block main %}
+<section class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="/">Home</a> / About</p>
+    <h1>Hello, we’re Hitchin Digital<span style="color:var(--cream)">.</span></h1>
+    <p class="lede">A small, award-winning web and marketing agency on Brand Street, helping local businesses since {{ b.founded }}. We used to be called thedcc.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div class="prose">
+      <h2>Who are we?</h2>
+      <p>We are Hitchin Digital, part of <a href="{{ b.company.group_url }}">The Hitchin Group</a>. We make websites and help you market them, through search engine optimisation, Google Ads and email campaigns.</p>
+      <p>We started out in {{ b.founded }} as thedcc. After a freshen up and a rebrand we became Hitchin Digital, but we’re the same friendly faces doing the same good work.</p>
+      <h3>Where are we?</h3>
+      <p>We’re on Brand Street in Hitchin town centre, ideally placed to support businesses in Hitchin, Letchworth, Baldock and across Hertfordshire.</p>
+    </div>
+    <div>
+      {{ m.photo("hitchin", "Aerial view of St Mary’s Church and Hitchin town centre", cls="photo-tall") }}
+      <p class="caption">Hitchin town centre, our home. Photo: John Mosquera on Unsplash.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white" id="ethos">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Our ethos</h2>
+      <p>We try to do business a little differently. Wherever possible, we aim to:</p>
+    </div>
+    <ul class="ethos">
+      {% for e in c.ethos %}<li><h3><span class="emoji" aria-hidden="true">{{ e.emoji }}</span>{{ e.title }}</h3><p>{{ e.text }}</p></li>{% endfor %}
+    </ul>
+    <p style="margin-top:32px">Let’s be friends 🤝</p>
+  </div>
+</section>
+
+<section class="section" id="carbon">
+  <div class="wrap split">
+    {{ m.photo("trees", "Hands holding a young tree seedling in soil", cls="photo-wide") }}
+    <div class="prose">
+      <h2>Carbon neutral websites</h2>
+      <p class="lede">Saving the planet, one website at a time.</p>
+      <p>We are super proud that all of our websites are carbon neutral. Hooray. We plant trees for every website we build, and we plant even more at the end of the year to offset the emissions from the energy used by the servers hosting those sites.</p>
+      <p>We also contribute to lots of carbon-reducing, energy-saving and eco-friendly initiatives in the UK and around the world, all through our sustainability partner, Ecologi.</p>
+      <p><a class="pill-link" href="{{ c.ecologi }}" rel="noopener">See the trees we’ve planted 🌳</a></p>
+      <p style="color:var(--muted);font-size:.95rem">We know this isn’t perfect, and doing this alone won’t save the planet. But we want to help in any way we can, and be a responsible business 🌿</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white" id="charity">
+  <div class="wrap split">
+    <div class="prose">
+      <h2>Our chosen charity for {{ c.charity.year }}</h2>
+      <p class="lede">We donate 5% of our profits to charity every year, because we’re nice like that.</p>
+      <p>Last year we partnered with {{ c.charity.full }}. We had so much fun keeping up to date with all the puppies that we decided to do the same again this year.</p>
+      <p>So, our chosen charity for {{ c.charity.year }} is… <a href="{{ c.charity.url }}" rel="noopener">{{ c.charity.name }}</a> (again!). Huge respect to everyone there for all the great work they do, especially the dogs. Keep it up 🐶</p>
+      <p>Thanks, Team Hitchin</p>
+    </div>
+    {{ m.photo("dog", "A golden retriever in a harness, looking up", cls="photo-wide") }}
+  </div>
+</section>
+
+<section class="section" id="awards">
+  <div class="wrap awards">
+    <div class="photo"><img src="/assets/img/awards-420.webp" width="420" height="315" alt="Hitchin Digital collecting the Web Development Agency of the Year award at the Prestige Awards" loading="lazy"></div>
+    <div class="prose">
+      <h2>Awards</h2>
+      <p class="lede">We are multi-award winners! And they even gave us a gold one. Ooooooh, shiny.</p>
+      <p>Our first awards came in 2021 and 2022, when we were named Design &amp; Technology Company of the Year, twice in a row. We were then absolutely blown away to be named Web Development Agency of the Year in 2024 🤯</p>
+      <p>The Prestige Awards celebrate small and medium-sized businesses that have thrived and proven their success, with nominations made by industry experts and happy customers. Thank you to everyone who nominated and voted. It means the world to us.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white" id="group">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>The Hitchin Group</h2>
+      <p>We are part of The Hitchin Group, which provides a range of services to small and medium-sized businesses in and around Hitchin. Say hello to our brands:</p>
+    </div>
+    <ul class="group-grid">
+      {% for g in b.group %}<li><a href="{{ g.url }}"><img src="/assets/img/brand-{{ g.key }}.png" alt="{{ g.name }}" height="30" loading="lazy"><span>{{ g.does }}</span></a></li>{% endfor %}
+    </ul>
+    <p style="margin-top:28px"><a class="pill-link" href="{{ b.company.group_url }}">Find out more about The Hitchin Group</a></p>
+  </div>
+</section>
+{% endblock %}

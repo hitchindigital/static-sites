@@ -1,0 +1,58 @@
+{
+  "fan": ["claratus", "hitchin-belles", "wedge-homes"],
+  "work": [
+    {"key": "claratus", "name": "Claratus Commercial Finance", "what": "Website for a UK commercial finance broker", "url": "https://claratus.com/", "domain": "claratus.com"},
+    {"key": "wedge-homes", "name": "Wedge Homes", "what": "Website for a family-owned housebuilder", "url": "https://wedgehomes.co.uk/", "domain": "wedgehomes.co.uk"},
+    {"key": "hs-building", "name": "H&S Building Services", "what": "Website for building contractors: extensions, refurbs and new builds", "url": "https://hsbuilders.co.uk/", "domain": "hsbuilders.co.uk"},
+    {"key": "hitchin-belles", "name": "Hitchin Belles FC", "what": "Website for a women’s and girls’ football club", "url": "https://hitchinbelles.com/", "domain": "hitchinbelles.com"},
+    {"key": "marks-autos", "name": "Mark’s Autos", "what": "Website and bookings for a Mini and BMW specialist", "url": "https://minispecialist.uk/", "domain": "minispecialist.uk"},
+    {"key": "herts-beds-ot", "name": "Herts Beds Occupational Therapy", "what": "Website for an adult occupational therapy practice", "url": "https://hertsbedsot.co.uk/", "domain": "hertsbedsot.co.uk"}
+  ],
+  "steps": [
+    {"title": "Have a chat", "text": "Book a free Zoom call, give us a ring, or pop into the office on Brand Street. Tell us what you’re after."},
+    {"title": "Get a clear quote", "text": "We’ll come back with an honest price and exactly what’s included. Nothing hidden in the small print."},
+    {"title": "We build it", "text": "We design, write and build it with you, and you see it all before anything goes live."},
+    {"title": "We keep it working", "text": "Hosting, updates, SEO, ads and emails: we stick around and help it bring in business."}
+  ],
+  "ethos": [
+    {"emoji": "🤝", "title": "Friendly and honest", "text": "Business doesn’t have to be hard-nosed and cut-throat. We work with you in the most helpful, honest way we can."},
+    {"emoji": "💷", "title": "Upfront about costs", "text": "We’re clear about every cost and charge. We never hide anything away in the small print."},
+    {"emoji": "🌿", "title": "As green as we can be", "text": "We recycle everything we can, offset the emissions from our day-to-day work, and our company cars are 100% electric."},
+    {"emoji": "🌳", "title": "Carbon neutral websites", "text": "We plant trees for every site we build and for the energy used by the servers that host them."},
+    {"emoji": "🐶", "title": "5% to charity", "text": "At least 5% of our profits go to our chosen charity each year. It’s usually one with four legs."}
+  ],
+  "awards": [
+    {"year": "2024", "title": "Web Development Agency of the Year"},
+    {"year": "2022", "title": "Design & Technology Company of the Year"},
+    {"year": "2021", "title": "Design & Technology Company of the Year"}
+  ],
+  "charity": {"year": 2026, "name": "Guide Dogs", "full": "The Guide Dogs for the Blind Association", "url": "https://www.guidedogs.org.uk/"},
+  "ecologi": "https://ecologi.com/hitchin-group",
+  "photo_credits": [
+    {"what": "St Mary’s Church, Hitchin", "by": "John Mosquera", "url": "https://unsplash.com/"},
+    {"what": "Other stock photography", "by": "Unsplash contributors", "url": "https://unsplash.com/"}
+  ],
+  "faqs": {
+    "websites": [
+      {"q": "How much does a website cost?", "a": "Prices start at £40 a month, with nothing to pay up front. Bigger sites and online shops are quoted individually: tell us what you need and we’ll give you a clear price, with nothing hidden."},
+      {"q": "Can you improve the website I already have?", "a": "Yes. As well as brand-new builds, we do makeovers of existing sites, and we can set up and manage WordPress for you."},
+      {"q": "Will it work on phones and tablets?", "a": "Every site we build is responsive, so it looks right and works properly on phones, tablets and desktops."},
+      {"q": "Where will my website be hosted?", "a": "On our carbon neutral hosting. We plant trees for every website we build, and more at the end of each year to offset the energy our servers use."}
+    ],
+    "google-ads": [
+      {"q": "How does Google charge for ads?", "a": "Pay-per-click means Google only charges when someone shows interest and actually clicks your ad. Our management starts from £100 a month, and we’ll be clear about budgets before anything goes live."},
+      {"q": "Are you really Google Partners?", "a": "Yes, we’re an official Google Partner, so your campaigns are set up and run by people who know the platform inside out."},
+      {"q": "How quickly will I see results?", "a": "Ads can start bringing in leads and sales from the day they go live, which makes them a good partner to SEO while it builds."}
+    ],
+    "seo": [
+      {"q": "How long does SEO take to work?", "a": "SEO builds over months rather than days. The work compounds, so the results last, and we report on what we’ve done and what it’s achieved."},
+      {"q": "Do you use shortcuts or tricks?", "a": "Never. We only use ethical, Google-compliant methods that are proven to work time and time again."},
+      {"q": "Can you do SEO for a site you didn’t build?", "a": "Yes. We can optimise most websites, wherever they were built."}
+    ],
+    "email-marketing": [
+      {"q": "What does an email campaign cost?", "a": "Prices start at £80 per campaign. Tell us how often you’d like to send and we’ll put together a clear price."},
+      {"q": "Which email platforms do you use?", "a": "We work with Mailchimp and Campaign Monitor, and we can design templates that match your website and brand."},
+      {"q": "Is email still worth doing?", "a": "Yes. It’s old technology, but it’s still one of the best ways to reach the right people with the right message at the right time."}
+    ]
+  }
+}

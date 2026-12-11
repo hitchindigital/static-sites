@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block main %}
+<section class="page-hero">
+  <div class="wrap page-hero-media">
+    <div>
+      <p class="crumbs"><a href="/">Home</a> / <a href="/#services">Services</a></p>
+      <h1>{% block h1 %}{{ svc.title }}{% endblock %}</h1>
+      <p class="lede">{% block lede %}{{ svc.blurb }}{% endblock %}</p>
+      <p class="price-tag">{{ svc.price }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-ink" href="/contact/?service={{ svc.slug }}">Get a free quote</a>
+        <a class="btn btn-outline-ink" href="/contact/#book">Book a Zoom call</a>
+      </div>
+    </div>
+    {{ m.photo(svc.photo, photo_alt, cls="", eager=true) }}
+  </div>
+</section>
+<section class="section">
+  <div class="wrap split split-top">
+    <div class="prose">{% block body %}{% endblock %}</div>
+    <aside>{% block aside %}{% endblock %}</aside>
+  </div>
+</section>
+{% block extra %}{% endblock %}
+{% if c.faqs[svc.slug] %}
+<section class="section section-white">
+  <div class="wrap">
+    <div class="section-head"><h2>Questions we often get asked</h2></div>
+    {{ m.faq(c.faqs[svc.slug]) }}
+  </div>
+</section>
+{% endif %}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>Better together</h2><p>Our services are designed to work side by side.</p></div>
+    {{ m.next_services(b, svc.slug) }}
+  </div>
+</section>
+{% endblock %}

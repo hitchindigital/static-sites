@@ -1,0 +1,64 @@
+{
+  "key": "digital",
+  "name": "Hitchin Digital",
+  "short": "Digital",
+  "domain": "hitchin.digital",
+  "url": "https://hitchin.digital",
+  "tagline": "Websites that work",
+  "footer_line": "Websites that work, and the marketing to go with them. Helping businesses in Hitchin and across Hertfordshire since 2007.",
+  "description": "Award-winning web design, Google Ads, SEO and email marketing for small and medium-sized businesses in Hitchin, Letchworth, Baldock and across Hertfordshire.",
+  "colour": "#6EAFE0",
+  "colour_deep": "#2B6A9B",
+  "colour_tint": "#E3F0FA",
+  "logo": "logo.png",
+  "logo_light": "logo-light.png",
+  "logo_width": 1087,
+  "logo_height": 156,
+  "email": "hello@hitchin.digital",
+  "phone": "01462 888 444",
+  "phone_tel": "+441462888444",
+  "address_line": "16b Brand Street, Hitchin SG5 1JE",
+  "street": "16b Brand Street",
+  "town": "Hitchin",
+  "postcode": "SG5 1JE",
+  "geo": [51.9492385, -0.2794903],
+  "maps": "https://www.google.com/maps/place/Hitchin+Digital/@51.9492385,-0.2794903,15z/data=!4m6!3m5!1s0x48762dd2d6965341:0x61ba64e4c247002!8m2!3d51.9492385!4d-0.2794903",
+  "reviews": "https://www.google.com/search?q=theDCC#lrd=0x48762dd2d6965341:0x61ba64e4c247002,1,,,,",
+  "cal_link": "hitchin.digital/30min",
+  "founded": 2007,
+  "socials": [
+    {"name": "Instagram", "url": "https://instagram.com/hitchindigital"},
+    {"name": "X", "url": "https://x.com/hitchindigital"},
+    {"name": "Facebook", "url": "https://facebook.com/wearehitchindigital"}
+  ],
+  "nav": [
+    {"label": "Websites", "href": "/websites/"},
+    {"label": "Google Ads", "href": "/google-ads/"},
+    {"label": "SEO", "href": "/seo/"},
+    {"label": "Email marketing", "href": "/email-marketing/"},
+    {"label": "About", "href": "/about/"}
+  ],
+  "services": [
+    {"slug": "websites", "title": "Websites", "price": "From £40 a month, nothing up front", "blurb": "Fresh, fast websites for businesses of all sizes, from one-pagers to big ecommerce systems.", "photo": "websites"},
+    {"slug": "google-ads", "title": "Google Ads", "price": "From £100 a month", "blurb": "Pay-per-click campaigns run by official Google Partners, bringing in leads from day one.", "photo": "google-ads"},
+    {"slug": "seo", "title": "SEO", "price": "From £150 a month", "blurb": "Ethical, proven search engine optimisation that gets the right people to your site.", "photo": "seo"},
+    {"slug": "email-marketing", "title": "Email marketing", "price": "From £80 a campaign", "blurb": "Targeted, personal email campaigns that keep customers coming back and win new ones.", "photo": "email"}
+  ],
+  "enquiry_services": ["Websites", "Google Ads", "Search engine optimisation", "Email marketing", "Something else"],
+  "group": [
+    {"key": "digital", "name": "Hitchin Digital", "url": "https://hitchin.digital", "does": "Websites and online marketing"},
+    {"key": "it", "name": "Hitchin IT", "url": "https://hitchin.it", "does": "IT support and Microsoft 365"},
+    {"key": "cloud", "name": "Hitchin Cloud", "url": "https://hitchin.cloud", "does": "Cloud services"},
+    {"key": "host", "name": "Hitchin Host", "url": "https://hitchin.host", "does": "Website hosting"},
+    {"key": "domains", "name": "Hitchin Domains", "url": "https://hitchin.domains", "does": "Domain names"},
+    {"key": "online", "name": "Hitchin Online", "url": "https://hitchin.online", "does": "Business broadband"},
+    {"key": "ai", "name": "Hitchin AI", "url": "https://hitchin.ai", "does": "Practical AI for business"}
+  ],
+  "company": {
+    "legal": "The Hitchin Group Ltd",
+    "number": "06065709",
+    "vat": "898 4752 49",
+    "privacy": "https://hitchin.group/#privacy",
+    "group_url": "https://hitchin.group"
+  }
+}

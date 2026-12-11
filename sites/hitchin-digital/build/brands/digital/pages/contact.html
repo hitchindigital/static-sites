@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block main %}
+<section class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="/">Home</a> / Contact</p>
+    <h1>Ok, let’s talk<span style="color:var(--cream)">.</span></h1>
+    <p class="lede">Give us a few quick details and we’ll be in touch, or pick a time for a free Zoom call. Prefer the phone? Call <a href="tel:{{ b.phone_tel }}" style="color:var(--ink-deep);font-weight:700">{{ b.phone }}</a>.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap contact-grid">
+    <div class="form-card">
+      <form id="enquiry" novalidate data-email="{{ b.email }}" data-phone="{{ b.phone }}">
+        <h2>Get a free quote</h2>
+        <p style="color:var(--muted)">Tell us a little about your project. It takes about a minute.</p>
+        <div class="row-2">
+          <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" maxlength="120" required></div>
+          <div class="field"><label for="f-company">Company name <span class="opt">(optional)</span></label><input id="f-company" name="company" autocomplete="organization" maxlength="160"></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="160" required></div>
+          <div class="field"><label for="f-phone">Phone number <span class="opt">(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+        </div>
+        <fieldset>
+          <legend class="legend">Which services are you interested in?</legend>
+          <div class="chips">
+            {% for s in b.enquiry_services %}<label><input type="checkbox" name="services" value="{{ s }}" data-slug="{{ s | lower | replace(' ', '-') }}"><span>{{ s }}</span></label>{% endfor %}
+          </div>
+        </fieldset>
+        <div class="field"><label for="f-site">Existing website address <span class="opt">(optional)</span></label><input id="f-site" name="existing_website" type="text" inputmode="url" maxlength="200" placeholder="e.g. yourbusiness.co.uk"></div>
+        <div class="field"><label for="f-msg">Tell us a little bit about your project</label><textarea id="f-msg" name="message" maxlength="4000" required></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="f-web">Leave this empty</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+        <button type="submit" class="btn btn-ink">Send my enquiry</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+        <p class="form-note">We’ll only use your details to reply to your enquiry. See our <a href="{{ b.company.privacy }}">privacy policy</a>.</p>
+      </form>
+      <div id="enquiry-done" class="form-done" hidden tabindex="-1">
+        <h2>Amazing, thank you <span data-name></span>!</h2>
+        <p class="lede">We’ve got your message and we’ll get back to you as soon as we can.</p>
+        <p><a class="pill-link" href="/">Back to the home page</a></p>
+      </div>
+    </div>
+    <div class="contact-side">
+      <h2>Say hello</h2>
+      <ul class="contact-list">
+        <li>{{ icons.mail | safe }}<a href="mailto:{{ b.email }}">{{ b.email }}</a></li>
+        <li>{{ icons.phone | safe }}<a href="tel:{{ b.phone_tel }}">{{ b.phone }}</a></li>
+        <li>{{ icons.pin | safe }}<a href="{{ b.maps }}" rel="noopener">{{ b.street }}<br>{{ b.town }} {{ b.postcode }}</a></li>
+      </ul>
+      <p>We’re in Hitchin town centre, supporting businesses in Hitchin, Letchworth, Baldock and across Hertfordshire.</p>
+      {{ m.photo("hitchin", "Aerial view of St Mary’s Church and Hitchin town centre", cls="photo-tall", sizes="(max-width: 900px) 100vw, 40vw") }}
+      <p class="caption">Hitchin town centre. Photo: John Mosquera on Unsplash.</p>
+    </div>
+  </div>
+</section>
+<section class="section section-white" id="book">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>We’d love to chat!</h2>
+      <p>Book a free Zoom meeting to talk about your project with one of our specialists. Simply pick a date and time below.</p>
+    </div>
+    <div class="cal-wrap"><div id="cal-inline" style="width:100%;height:100%;overflow:auto"></div>
+      <noscript>Our booking calendar needs JavaScript. You can <a href="https://cal.com/{{ b.cal_link }}">book on Cal.com</a> instead.</noscript></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){
+  // Pre-tick a service when arriving from a service page (?service=seo)
+  var s=new URLSearchParams(location.search).get('service');
+  var map={'websites':'websites','google-ads':'google-ads','seo':'search-engine-optimisation','email-marketing':'email-marketing'};
+  if(s&&map[s]){var el=document.querySelector('[data-slug="'+map[s]+'"]');if(el)el.checked=true;}
+})();
+(function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+Cal("init", "30min", {origin:"https://app.cal.com"});
+Cal.ns["30min"]("inline", { elementOrSelector:"#cal-inline", config:{"layout":"month_view","theme":"light"}, calLink:"{{ b.cal_link }}" });
+Cal.ns["30min"]("ui", {"theme":"light","cssVarsPerTheme":{"light":{"cal-brand":"#4A4847"}},"hideEventTypeDetails":true,"layout":"month_view"});
+</script>
+{% endblock %}

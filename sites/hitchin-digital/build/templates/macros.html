@@ -1,0 +1,40 @@
+{% macro browser(w, eager=false, sizes="(max-width: 880px) 80vw, 40vw") -%}
+<div class="browser">
+  <div class="browser-bar"><span>{{ w.domain }}</span></div>
+  <img src="/assets/img/work-{{ w.key }}-640.webp" srcset="/assets/img/work-{{ w.key }}-640.webp 640w, /assets/img/work-{{ w.key }}-1200.webp 1200w" sizes="{{ sizes }}" width="1200" height="750" alt="The {{ w.name }} website, built by Hitchin Digital"{% if not eager %} loading="lazy"{% endif %} decoding="async">
+</div>
+{%- endmacro %}
+
+{% macro photo(name, alt, cls="photo-wide", eager=false, sizes="(max-width: 860px) 100vw, 50vw") -%}
+<div class="photo {{ cls }}"><img src="/assets/img/photo-{{ name }}-800.webp" srcset="/assets/img/photo-{{ name }}-800.webp 800w, /assets/img/photo-{{ name }}-1600.webp 1600w" sizes="{{ sizes }}" width="1600" height="1067" alt="{{ alt }}"{% if not eager %} loading="lazy"{% endif %} decoding="async"></div>
+{%- endmacro %}
+
+{% macro work_grid(items) -%}
+<ul class="work-grid">
+  {% for w in items %}
+  <li class="work-item"><a href="{{ w.url }}" rel="noopener">
+    {{ browser(w, sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw") }}
+    <h3>{{ w.name }}</h3>
+    <p>{{ w.what }}</p>
+  </a></li>
+  {% endfor %}
+</ul>
+{%- endmacro %}
+
+{% macro faq(items) -%}
+<div class="faq">
+  {% for f in items %}
+  <details><summary>{{ f.q }}</summary><div><p>{{ f.a }}</p></div></details>
+  {% endfor %}
+</div>
+{%- endmacro %}
+
+{% macro next_services(b, current) -%}
+<div class="next-services">
+  {% for s in b.services if s.slug != current %}
+  <a href="/{{ s.slug }}/"><strong>{{ s.title }}</strong><span>{{ s.price }}</span></a>
+  {% endfor %}
+</div>
+{%- endmacro %}
+
+{% macro arrow() -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>{%- endmacro %}
