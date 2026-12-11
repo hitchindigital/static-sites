@@ -156,26 +156,46 @@
     map.forEach(([, s]) => nio.observe(s));
   }
 
-  // application form → composes an email to the Trust
+  // application form → POST /api/apply (sent by the Worker through Postmark)
   const form = d.querySelector('form.apply');
   if (form) {
-    const fields = [...form.querySelectorAll('input, textarea')], bar = form.querySelector('.progress i');
-    const req = fields.filter(f => f.required);
+    const t0 = Date.now();
+    const fields = [...form.querySelectorAll('.field input, .field textarea')], bar = form.querySelector('.progress i');
+    const req = fields.filter(f => f.required), errBox = form.querySelector('.form-error'), btn = form.querySelector('.submit');
     const prog = () => bar.style.width = (req.filter(f => f.value.trim()).length / req.length * 100) + '%';
-    fields.forEach(f => f.addEventListener('input', () => { f.closest('.field').classList.remove('bad'); prog(); }));
-    form.addEventListener('submit', e => {
+    const valid = f => f.value.trim() ? f.checkValidity() : !f.required;
+    fields.forEach(f => {
+      f.addEventListener('input', () => { f.closest('.field').classList.remove('bad'); prog(); });
+      f.addEventListener('blur', () => { if (f.value.trim()) f.closest('.field').classList.toggle('bad', !valid(f)); });
+      const c = f.parentElement.querySelector('.count');
+      if (c) { const upd = () => c.textContent = f.value.length > 200 ? f.value.length.toLocaleString('en-GB') + ' characters' : ''; f.addEventListener('input', upd); }
+    });
+    form.querySelectorAll('.money input').forEach(i => i.addEventListener('blur', () => {
+      const n = parseInt(i.value.replace(/[^\d]/g, ''), 10); i.value = n ? n.toLocaleString('en-GB') : '';
+    }));
+    form.addEventListener('submit', async e => {
       e.preventDefault();
+      errBox.hidden = true;
       let bad = null;
-      req.forEach(f => { const ok = f.checkValidity() && f.value.trim(); f.closest('.field').classList.toggle('bad', !ok); if (!ok && !bad) bad = f; });
+      fields.forEach(f => { const ok = valid(f); f.closest('.field').classList.toggle('bad', !ok); if (!ok && !bad) bad = f; });
       if (bad) { bad.focus(); return; }
-      const org = form.org.value.trim() || form.name.value.trim();
-      const body = fields.map(f => `${f.dataset.label}:\n${f.value.trim() || '—'}`).join('\n\n');
-      location.href = `mailto:info@debritotrust.org?subject=${encodeURIComponent('Grant application – ' + org)}&body=${encodeURIComponent(body)}`;
-      form.querySelector('.form-body').hidden = true;
-      form.querySelector('.form-done').classList.add('on');
-      form.querySelectorAll('.form-done .shell .outline').forEach(p => { try { p.style.setProperty('--len', Math.ceil(p.getTotalLength())); } catch (e) {} });
-      requestAnimationFrame(() => form.querySelector('.form-done').classList.add('in'));
-      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const data = Object.fromEntries(new FormData(form)); data.elapsed = Date.now() - t0;
+      btn.disabled = true; form.classList.add('sending');
+      try {
+        const r = await fetch('/api/apply', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok) throw new Error(j.error || 'Sorry, your application could not be sent. Please try again, or email info@debritotrust.org.');
+        form.querySelector('.form-body').hidden = true;
+        const done = form.querySelector('.form-done');
+        done.classList.add('on');
+        done.querySelectorAll('.shell .outline').forEach(p => { try { p.style.setProperty('--len', Math.ceil(p.getTotalLength())); } catch (e) {} });
+        requestAnimationFrame(() => requestAnimationFrame(() => done.classList.add('in')));
+        form.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      } catch (err) {
+        errBox.textContent = err.message; errBox.hidden = false;
+      } finally {
+        btn.disabled = false; form.classList.remove('sending');
+      }
     });
   }
 

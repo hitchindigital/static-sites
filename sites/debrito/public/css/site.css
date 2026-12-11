@@ -338,3 +338,24 @@ form.apply{background:#fff;border-radius:28px;padding:clamp(26px,4vw,48px);box-s
   .cause.logo-cause .lc-logo img{max-height:110px}
   .hero-ctas .btn{white-space:nowrap}
 }
+
+/* application form v2 */
+form.apply fieldset{border:0;padding:0;margin:0 0 14px}
+form.apply legend{font-family:var(--serif);font-size:1.45rem;color:var(--forest);padding:0;margin:0 0 18px}
+form.apply fieldset+fieldset{margin-top:30px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.field .opt{font-weight:500;font-size:.78rem;color:var(--muted);margin-left:4px}
+.field .count{position:absolute;right:12px;bottom:10px;font-size:.75rem;color:var(--muted);pointer-events:none}
+.field:has(.count) .err{margin-top:6px}
+.money{position:relative}
+.money span{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--muted)}
+.money input{padding-left:32px}
+.hp{position:absolute!important;left:-10000px;width:1px;height:1px;overflow:hidden}
+.form-error{background:#fbeae6;color:#8f2f20;border-radius:12px;padding:12px 16px;font-size:.92rem;margin:0 0 18px}
+.small-print{font-size:.82rem;color:var(--muted);margin:16px 0 0}
+.btn .spin{display:none;width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .8s linear infinite}
+.sending .btn .spin{display:inline-block}
+.sending .btn svg{display:none}
+.sending .btn{opacity:.85;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:560px){.row2{grid-template-columns:1fr}}
