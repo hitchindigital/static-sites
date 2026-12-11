@@ -13,6 +13,7 @@
 import { EmailMessage } from 'cloudflare:email';
 import NEWS from './legacy-news.json';
 import IMAGES from './legacy-images.json';
+import PATHS from './legacy-paths.json';
 import { enquiryHtml } from './email.js';
 
 const FROM = 'website@hitchin.ai';           // fallback sender: a domain with Email Routing enabled in this account
@@ -44,7 +45,7 @@ const LEGACY_GALLERY = { 1: 'before-after', 2: 'at-work', 3: 'general', 4: 'hist
 function legacyRedirect(url) {
   const p = url.pathname.toLowerCase();
   const id = url.searchParams.get('id') || '';
-  let to = LEGACY[p];
+  let to = LEGACY[p] || PATHS[url.pathname];
   if (p === '/services-detail.php') to = LEGACY_SERVICES[id] ? `/services/${LEGACY_SERVICES[id]}/` : '/services/';
   if (p === '/gallery-view.php') to = '/gallery/' + (LEGACY_GALLERY[id] ? '#' + LEGACY_GALLERY[id] : '');
   if (p === '/news-story.php') to = NEWS[id] || '/news/';
@@ -177,6 +178,13 @@ export default {
       if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
       return enquiry(request, env);
     }
-    return legacyRedirect(url) || env.ASSETS.fetch(request);
+    const legacy = legacyRedirect(url);
+    if (legacy) return legacy;
+    // Permanent (301) redirect to the trailing-slash version of page addresses (assets would otherwise use a 307)
+    if (!url.pathname.endsWith('/') && !/\.[a-z0-9]+$/i.test(url.pathname)) {
+      const probe = await env.ASSETS.fetch(new Request(new URL(url.pathname + '/', url.origin), { method: 'HEAD' }));
+      if (probe.status === 200) return Response.redirect(`https://${LIVE}${url.pathname}/${url.search}`, 301);
+    }
+    return env.ASSETS.fetch(request);
   },
 };

@@ -512,3 +512,9 @@ h1.eyebrow::before{flex:none;margin-top:.62em}
 .nav a.nl,.nav button.nl{line-height:1}
 .hdr-cta{align-items:baseline}
 @media (max-width:1120px){.hdr-cta{align-items:center}}
+
+/* h3 styled as the former h4 sub-headings (keeps heading order sequential) */
+h3.h4{font-family:var(--sans);font-size:1.1rem;font-weight:700;letter-spacing:0;font-variation-settings:normal;line-height:1.3}
+.f-grid h3.h4{color:#fff;margin:0 0 16px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
+.dodont h3.h4{display:flex;gap:8px;align-items:center;margin:0 0 .6em}
+.info h3.h4{margin:0 0 2px;font-size:1rem}

@@ -48,4 +48,4 @@ def ic(name, cls=''):
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{_P[name]}</svg>')
 
 def stars(n=5):
-    return '<span class="stars" aria-label="5 out of 5 stars">' + ic('star') * n + '</span>'
+    return '<span class="stars" role="img" aria-label="5 out of 5 stars">' + ic('star') * n + '</span>'

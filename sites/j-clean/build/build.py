@@ -20,7 +20,8 @@ BIZ = dict(
     name='J-Clean', phone='01462 420639', phone_tel='+441462420639', email='info@j-clean.co.uk',
     addr='Suite 9, 30 Bancroft, Hitchin SG5 1LE', vat='828288981', reg='4926082',
     facebook='https://www.facebook.com/pages/J-Clean/269302426442659', x='https://x.com/jclean_herts',
-    google='https://www.google.com/search?q=J-Clean+carpet+cleaning+Hitchin+reviews',
+    google='https://search.google.com/local/reviews?placeid=ChIJq6reGekzdkgRBV1bR27t7k4',
+    gbp='https://www.google.com/maps/place/?q=place_id:ChIJq6reGekzdkgRBV1bR27t7k4', legal='J-Clean Services Limited',
 )
 PEOPLE = [('Jill Lucas', 'Office', '07790 581508'), ('Richard Lucas', '', '07866 428151'), ('Jerry Lucas', '', '07866 471327')]
 N_TESTIMONIALS = len(D['testimonials'])
@@ -137,7 +138,16 @@ def testimonial_for(keywords, exclude=()):
     return D['testimonials'][0]
 
 # ---------------------------------------------------------------- news
-SKIP_NEWS = {'94', '57'}   # old notices that the previous contact form was broken – not true of the new site
+# News posts not carried over, and where their old/new addresses should send people (301):
+#  94, 57: old 'contact form not working' notices; 82, 56: expired 'one room free' spring offers;
+#  52: dated Christmas availability; 99, 98, 96: Covid-era notices; 51, 85: duplicates of 97 'Why use us?'
+REMOVED_NEWS = {'94': '/news/', '57': '/news/', '82': '/news/', '56': '/news/', '52': '/news/',
+                '99': '/news/', '98': '/news/', '96': '/news/', '51': '/news/why-use-us/', '85': '/news/why-use-us/'}
+REMOVED_SLUGS = {'/news/spring-offer/': '/news/', '/news/one-room-free-of-charge-for-spring/': '/news/',
+                 '/news/a-few-spaces-left-for-christmas/': '/news/', '/news/spring-is-here/': '/news/',
+                 '/news/we-are-open/': '/news/', '/news/were-back-from-1st-june/': '/news/',
+                 '/news/why-use-us-2/': '/news/why-use-us/', '/news/why-use-us-3/': '/news/why-use-us/'}
+SKIP_NEWS = set(REMOVED_NEWS)
 NEWS = []
 seen = {}
 for s in D['news']:
@@ -204,15 +214,15 @@ def footer(path=''):
 <div class="f-brand"><img src="/img/logo-white.svg" alt="J-Clean" width="300" height="95" loading="lazy">
 <p>Hertfordshire and Bedfordshire’s premier carpet and upholstery cleaning specialists. Family-run from Hitchin since 1984.</p>
 <div class="social"><a href="{BIZ['facebook']}" rel="noopener" target="_blank" aria-label="J-Clean on Facebook">{ic('facebook')}</a><a href="{BIZ['x']}" rel="noopener" target="_blank" aria-label="J-Clean on X (Twitter)">{ic('xlogo')}</a></div></div>
-<div><h4>Services</h4><ul>{svc}</ul></div>
-<div><h4>J-Clean</h4><ul><li><a href="/about/">About us</a></li><li><a href="/gallery/">Gallery</a></li><li><a href="/testimonials/">Testimonials</a></li><li><a href="/carpet-cleaning-herts/">Areas we cover</a></li><li><a href="/news/">News</a></li><li><a href="/contact/">Contact &amp; quotes</a></li></ul></div>
-<div><h4>Get in touch</h4><ul class="f-contact">
+<div><h3 class="h4">Services</h3><ul>{svc}</ul></div>
+<div><h3 class="h4">J-Clean</h3><ul><li><a href="/about/">About us</a></li><li><a href="/gallery/">Gallery</a></li><li><a href="/testimonials/">Testimonials</a></li><li><a href="/carpet-cleaning-herts/">Areas we cover</a></li><li><a href="/news/">News</a></li><li><a href="/contact/">Contact &amp; quotes</a></li></ul></div>
+<div><h3 class="h4">Get in touch</h3><ul class="f-contact">
 <li>{ic('phone')}<span><a href="tel:{BIZ['phone_tel']}">{BIZ['phone']}</a><br><small>Office – ask for Jill</small></span></li>
 <li>{ic('mail')}<a href="mailto:{BIZ['email']}">{BIZ['email']}</a></li>
 <li>{ic('pin')}<span>{E(BIZ['addr'])}</span></li></ul>
 <div class="cards-ok">{ic('card')}We accept all major UK cards</div></div>
 </div>
-<div class="f-bottom"><div>© {YEAR} J-Clean. VAT No. {BIZ['vat']} · Registered in England No. {BIZ['reg']} · Registered Office: {E(BIZ['addr'])}</div>
+<div class="f-bottom"><div>© {YEAR} {BIZ['legal']}. VAT No. {BIZ['vat']} · Registered in England No. {BIZ['reg']} · Registered Office: {E(BIZ['addr'])}</div>
 <div class="legal"><a href="/terms/">Terms of use</a><a href="/privacy/">Privacy policy</a><span>Website by <a href="https://hitchin.digital" target="_blank" rel="noopener">Hitchin Digital</a></span></div></div>
 </div></footer>
 <div class="mbar"><a class="btn btn-ghost" href="tel:{BIZ['phone_tel']}">{ic('phone')}Call</a><a class="btn" href="/contact/">{ic('send')}Free quote</a></div>'''
@@ -226,15 +236,23 @@ def jsonld():
     data = {
         '@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': SITE_URL + '/#business',
         'name': 'J-Clean', 'description': 'Family-run carpet and upholstery cleaning specialists serving Hertfordshire and Bedfordshire since 1984.',
-        'url': SITE_URL + '/', 'telephone': '+44 1462 420639', 'email': BIZ['email'], 'image': SITE_URL + '/img/og.jpg', 'logo': SITE_URL + '/img/logo.svg',
+        'legalName': BIZ['legal'], 'url': SITE_URL + '/', 'telephone': '+44 1462 420639', 'hasMap': BIZ['gbp'],
+        'geo': {'@type': 'GeoCoordinates', 'latitude': 51.9507592, 'longitude': -0.2765758},
+        'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], 'opens': '09:00', 'closes': '17:00'}], 'email': BIZ['email'], 'image': SITE_URL + '/img/og.jpg', 'logo': SITE_URL + '/img/logo.svg',
         'foundingDate': '1984', 'founder': {'@type': 'Person', 'name': 'Jerry Lucas'}, 'vatID': 'GB' + BIZ['vat'],
         'address': {'@type': 'PostalAddress', 'streetAddress': 'Suite 9, 30 Bancroft', 'addressLocality': 'Hitchin', 'addressRegion': 'Hertfordshire', 'postalCode': 'SG5 1LE', 'addressCountry': 'GB'},
         'areaServed': [{'@type': 'AdministrativeArea', 'name': 'Hertfordshire'}, {'@type': 'AdministrativeArea', 'name': 'Bedfordshire'}],
-        'sameAs': [BIZ['facebook'], BIZ['x']], 'paymentAccepted': 'Cash, Credit Card, Debit Card',
+        'sameAs': [BIZ['gbp'], BIZ['facebook'], BIZ['x']], 'paymentAccepted': 'Cash, Credit Card, Debit Card',
         'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': 'Cleaning services', 'itemListElement': [
             {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': s['name'], 'url': f"{SITE_URL}/services/{s['slug']}/"}} for s in SERVICES]},
     }
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>'
+
+def article_ld(n):
+    d = {'@context': 'https://schema.org', '@type': 'Article', 'headline': n['title'][:110], 'url': f"{SITE_URL}/news/{n['slug']}/",
+         'author': {'@id': SITE_URL + '/#business'}, 'publisher': {'@id': SITE_URL + '/#business'},
+         'image': SITE_URL + ('/img/' + n['imgs'][0]['full'] if n['imgs'] else '/img/og.jpg')}
+    return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>'
 
 def page(path, title, desc, main, head_extra='', og_img='/img/og.jpg', schema=False):
     full_title = title if 'J-Clean' in title else f'{title} | J-Clean'
@@ -317,7 +335,7 @@ def home():
 <ul class="chips"><li>{ic('check-circle')}Trained, insured &amp; uniformed</li><li>{ic('check-circle')}Fixed quotes, no hidden costs</li><li>{ic('check-circle')}Quick drying</li></ul>
 </div>
 <div class="hero-art">
-<div class="hero-img">{img('hero', 'J-Clean technician cleaning a cream fabric sofa', 2000, 1494, eager=True, sizes='(max-width: 960px) 100vw, 46vw')}</div>
+<div class="hero-img"><img src="/img/hero.webp" srcset="/img/hero-sm.webp 720w, /img/hero-md.webp 1200w, /img/hero.webp 2000w" sizes="(max-width: 960px) 100vw, 46vw" width="2000" height="1494" alt="J-Clean technician cleaning a cream fabric sofa" fetchpriority="high"></div>
 <div class="float f1"><span class="f-ico">{ic('users')}</span><span><strong>Family-run since 1984</strong><small>Started by Jerry Lucas, joined by his brother Richard in 1991</small></span></div>
 <div class="float f2"><span><span class="big">5★</span></span><span><strong>Google reviews</strong><small>{T_COUNT} testimonials</small></span></div>
 </div>
@@ -389,8 +407,8 @@ def home():
 <a class="link-arrow" href="/news/{NEWS[0]['slug']}/">Read the full story {ic('arrow')}</a></div>
 </div></section>
 '''
-    write('/', page('/', 'J-Clean | Carpet Cleaning Herts | Hertfordshire Carpet & Upholstery Cleaners',
-                    f'Family-run carpet, rug, upholstery and leather cleaning specialists based in Hitchin since 1984. Covering Hertfordshire and Bedfordshire. {T_COUNT} testimonials. Free quotes.',
+    write('/', page('/', 'Carpet Cleaning Herts | J-Clean Carpet & Upholstery Cleaners',
+                    f'Family-run carpet, rug, upholstery and leather cleaners in Hitchin since 1984, covering Hertfordshire and Bedfordshire. {T_COUNT} testimonials. Free quotes.',
                     m, schema=True))
 
 # ---------------------------------------------------------------- SERVICES
@@ -399,8 +417,8 @@ def services_index():
               'As Hertfordshire and Bedfordshire’s premier carpet and upholstery cleaning specialists we offer the very latest in cleaning equipment and materials, giving you cleaner, fresher and healthier carpets at home or at work.', 'Our services')
     m += f'''<section class="section-sm"><div class="wrap">
 <div class="callout rv">{ic('info')}<p>With most of our customers coming through recommendation, our service levels and standards speak for themselves. If you ask anyone in Hertfordshire or Bedfordshire for a carpet cleaning or upholstery cleaning recommendation – the chances are they’ll tell you the name of J-Clean. <a href="/testimonials/">Read our testimonials</a> to see why.</p></div>
-{svc_cards()}</div></section>'''
-    write('/services/', page('/services/', 'Carpet Cleaners Herts | J-Clean’s Carpet & Upholstery Cleaning Services',
+<h2 class="sr">Our services</h2>{svc_cards()}</div></section>'''
+    write('/services/', page('/services/', 'Carpet Cleaners Herts | Carpet & Upholstery Services | J-Clean',
                              'Hot water extraction carpet cleaning, rug cleaning, upholstery and leather cleaning, spot and stain removal and Scotchgard protection from J-Clean of Hitchin.', m))
 
 def service_page(s):
@@ -413,8 +431,8 @@ def service_page(s):
     extra = ''
     if s['slug'] == 'spot-stain-removal':
         extra = f'''<h2>Help and advice</h2>
-<div class="dodont"><div class="do"><h4>{ic('check-circle')}Do</h4><ul>{''.join(f"<li>{E(x)}</li>" for x in STAIN_ADVICE['do'])}</ul></div>
-<div class="dont"><h4>{ic('x-circle')}Don’t</h4><ul>{''.join(f"<li>{E(x)}</li>" for x in STAIN_ADVICE['dont'])}</ul></div></div>
+<div class="dodont"><div class="do"><h3 class="h4">{ic('check-circle')}Do</h3><ul>{''.join(f"<li>{E(x)}</li>" for x in STAIN_ADVICE['do'])}</ul></div>
+<div class="dont"><h3 class="h4">{ic('x-circle')}Don’t</h3><ul>{''.join(f"<li>{E(x)}</li>" for x in STAIN_ADVICE['dont'])}</ul></div></div>
 '''
     if s['slug'] in ('carpet-cleaning', 'upholstery-cleaning', 'leather-cleaning'):
         extra += '<div class="callout">' + ic('sparkle') + '<p>Ask about <a href="/services/scotchgard-protection/">Scotchgard protection</a> – it can be applied to freshly cleaned carpets and upholstery to help them resist soiling and spills.</p></div>'
@@ -429,8 +447,12 @@ def service_page(s):
 {tcard(t)}
 <div class="card"><h3>All services</h3><ul class="side-links">{others}</ul></div>
 </aside></div></section>'''
+    svc_ld = {'@context': 'https://schema.org', '@type': 'Service', 'name': s['name'], 'serviceType': s['short'].capitalize(),
+              'description': s['blurb'], 'url': f"{SITE_URL}/services/{s['slug']}/", 'image': f"{SITE_URL}/img/{s['img']}.webp",
+              'provider': {'@id': SITE_URL + '/#business'},
+              'areaServed': [{'@type': 'AdministrativeArea', 'name': 'Hertfordshire'}, {'@type': 'AdministrativeArea', 'name': 'Bedfordshire'}]}
     write(f"/services/{s['slug']}/", page(f"/services/{s['slug']}/", s['seo'],
-                                          f"{s['blurb']} {s['short'].capitalize()} from J-Clean, family-run in Hitchin since 1984. Free quotes across Herts and Beds.", m))
+                                          f"{s['blurb']} From J-Clean, family-run in Hitchin since 1984. Free quotes across Herts and Beds.", m, head_extra='<script type="application/ld+json">' + json.dumps(svc_ld, ensure_ascii=False) + '</script>'))
 
 # ---------------------------------------------------------------- ABOUT
 def about():
@@ -494,7 +516,7 @@ def gallery():
               'As a testament to our work, and to support our clients’ testimonials, here are galleries of our work and staff – from before-and-after results to our very first van in 1984.', 'Gallery')
     m += f'''<section class="section-sm"><div class="wrap"><div class="tabs" role="tablist" aria-label="Gallery albums">{''.join(tabs)}</div>{''.join(albums)}</div></section>
 <div class="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><button class="x" type="button" aria-label="Close">{ic('x')}</button><button class="prev" type="button" aria-label="Previous image">{ic('arrow-l')}</button><button class="next" type="button" aria-label="Next image">{ic('arrow')}</button><img alt=""><p></p><span class="count"></span></div>'''
-    write('/gallery/', page('/gallery/', 'Gallery | J-Clean Carpet & Upholstery Cleaning Herts – Before & After',
+    write('/gallery/', page('/gallery/', 'Before & After Gallery | Carpet Cleaning Herts | J-Clean',
                             'Before and after photos of J-Clean’s carpet, upholstery and leather cleaning, our team at work, and our history since 1984.', m))
 
 # ---------------------------------------------------------------- TESTIMONIALS
@@ -519,8 +541,8 @@ def areas():
               'J-Clean offer our expert carpet and upholstery cleaning services throughout Hertfordshire and Bedfordshire – in your home or offices in Hitchin, Baldock, Bedford, Letchworth, Stevenage, Luton, Dunstable, Biggleswade, Royston and all the surrounding towns and villages.', 'Areas we cover')
     m += f'''<section class="section-sm"><div class="wrap" style="display:grid;gap:24px">{county('Hertfordshire', HERTS)}{county('Bedfordshire', BEDS)}
 <div class="callout">{ic('info')}<p>Don’t see your town or village? We cover all the surrounding towns and villages in Herts and Beds – <a href="/contact/">get in touch</a> or call Jill on <a href="tel:{BIZ['phone_tel']}">{BIZ['phone']}</a>.</p></div></div></section>'''
-    write('/carpet-cleaning-herts/', page('/carpet-cleaning-herts/', 'Carpet Cleaning Herts | J-Clean Professional Carpet Cleaning in Herts & Beds',
-                          'J-Clean cover Hitchin, Stevenage, Letchworth, Baldock, Royston, Luton, Bedford, Dunstable, Biggleswade and the surrounding towns and villages of Hertfordshire and Bedfordshire.', m))
+    write('/carpet-cleaning-herts/', page('/carpet-cleaning-herts/', 'Carpet Cleaning Herts & Beds | Areas We Cover | J-Clean',
+                          'Carpet and upholstery cleaning across Herts and Beds: Hitchin, Stevenage, Letchworth, Baldock, Royston, Luton, Bedford, Dunstable and Biggleswade.', m))
 
 # ---------------------------------------------------------------- NEWS
 def news():
@@ -536,7 +558,7 @@ def news():
             pic = f'<div class="img">{img("first-van", "J-Clean’s first van", 1182, 786, sizes="(max-width: 760px) 100vw, 50vw")}</div>'
         cards.append(f'<a class="n-card rv{cls}" href="/news/{n["slug"]}/">{pic}<div class="body"><h3>{E(n["title"])}</h3><p>{E(n["excerpt"])}</p><span class="link-arrow">Read story {ic("arrow")}</span></div></a>')
     m = phero(crumbs(('/news/', 'News')), 'News &amp; <em>advice</em>', 'Stories, tips and the latest testimonials from the J-Clean team.', 'News')
-    m += f'<section class="section-sm"><div class="wrap"><div class="news-grid">{"".join(cards)}</div></div></section>'
+    m += f'<section class="section-sm"><div class="wrap"><h2 class="sr">Latest stories</h2><div class="news-grid">{"".join(cards)}</div></div></section>'
     write('/news/', page('/news/', 'J-Clean News | Herts Carpet Cleaning News & Advice', 'News, carpet care advice and customer stories from J-Clean, carpet and upholstery cleaners in Hitchin.', m))
     for i, n in enumerate(NEWS):
         fig = ''
@@ -550,9 +572,10 @@ def news():
         body = body.replace(BIZ['phone'], f'<a href="tel:{BIZ["phone_tel"]}">{BIZ["phone"]}</a>')
         m = phero(crumbs(('/news/', 'News'), (f"/news/{n['slug']}/", n['title'])), E(n['title']), '', 'News')
         m += f'''<section class="section-sm"><div class="wrap layout"><article class="prose">{body}{fig}{nxt}</article>
-<aside class="aside"><div class="card deep"><h3>Need a carpet cleaner?</h3><p>Call Jill for a free, no-obligation quote.</p><a class="btn btn-light" href="tel:{BIZ['phone_tel']}">{ic('phone')}{BIZ['phone']}</a></div>
+<aside class="aside"><h2 class="sr">More from J-Clean</h2><div class="card deep"><h3>Need a carpet cleaner?</h3><p>Call Jill for a free, no-obligation quote.</p><a class="btn btn-light" href="tel:{BIZ['phone_tel']}">{ic('phone')}{BIZ['phone']}</a></div>
 <div class="card"><h3>More news</h3><ul class="side-links">{''.join(f'<li><a href="/news/{o["slug"]}/">{E(o["title"])}{ic("chev-r")}</a></li>' for o in NEWS[:6] if o is not n)}</ul></div></aside></div></section>'''
-        write(f"/news/{n['slug']}/", page(f"/news/{n['slug']}/", n['title'], n['excerpt'][:155], m))
+        t_title = n['title'] if len(n['title']) <= 50 else n['title'][:50].rsplit(' ', 1)[0].rstrip(' ,–-') + '…'
+        write(f"/news/{n['slug']}/", page(f"/news/{n['slug']}/", t_title + ' | J-Clean News', n['excerpt'][:155], m, head_extra=article_ld(n)))
 
 # ---------------------------------------------------------------- CONTACT
 def contact():
@@ -591,9 +614,9 @@ def contact():
 </div>
 <aside class="info-card">
 <div class="card"><div style="display:grid;gap:22px">
-<div class="info"><span class="ic">{ic('phone')}</span><div><h4>Office – Jill</h4><a href="tel:{BIZ['phone_tel']}">{BIZ['phone']}</a><p>Bookings, quotations and advice during office hours</p></div></div>
-<div class="info"><span class="ic">{ic('mail')}</span><div><h4>Email</h4><a href="mailto:{BIZ['email']}">{BIZ['email']}</a></div></div>
-<div class="info"><span class="ic">{ic('pin')}</span><div><h4>Registered office</h4><p>J-Clean, {E(BIZ['addr'])}</p></div></div>
+<div class="info"><span class="ic">{ic('phone')}</span><div><h3 class="h4">Office – Jill</h3><a href="tel:{BIZ['phone_tel']}">{BIZ['phone']}</a><p>Bookings, quotations and advice during office hours</p></div></div>
+<div class="info"><span class="ic">{ic('mail')}</span><div><h3 class="h4">Email</h3><a href="mailto:{BIZ['email']}">{BIZ['email']}</a></div></div>
+<div class="info"><span class="ic">{ic('pin')}</span><div><h3 class="h4">Registered office</h3><p>J-Clean, {E(BIZ['addr'])}</p></div></div>
 </div></div>
 <div class="card"><h3>Direct numbers</h3><ul class="people">{people}</ul></div>
 <div class="card deep"><h3>Fixed quotes</h3><p style="margin:0">No hidden costs – the price we quote is the price you pay. We accept all major UK cards.</p></div>
@@ -611,7 +634,7 @@ def legal(slug, title, html_body, desc):
 def legal_pages():
     terms = open(os.path.join(HERE, 'terms.html'), encoding='utf-8').read()
     privacy = open(os.path.join(HERE, 'privacy.html'), encoding='utf-8').read()
-    legal('terms', 'Terms of Use', terms, 'Terms of use for the J-Clean website.')
+    legal('terms', 'Terms of Use', terms, 'Terms of use for the J-Clean website: disclaimer, copyright and how you may use the content of this site.')
     legal('privacy', 'Privacy Policy', privacy, 'How J-Clean uses and protects any information that you give us when you use this website.')
 
 def not_found():
@@ -621,13 +644,30 @@ def not_found():
     write('/404', page('/404', 'Page not found', 'Page not found.', m))
 
 def sitemap():
+    import hashlib
     urls = [p for p in PAGES if p != '/404']
-    xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE_URL}{p}</loc></url>\n' for p in urls) + '</urlset>\n'
+    lm_file = os.path.join(HERE, 'lastmod.json')
+    lm = json.load(open(lm_file)) if os.path.exists(lm_file) else {}
+    today = datetime.date.today().isoformat()
+    out = {}
+    for p in urls:
+        fp = os.path.join(PUB, 'index.html') if p == '/' else os.path.join(PUB, p.strip('/'), 'index.html')
+        body = re.sub(r'\?v=\d+', '', open(fp, encoding='utf-8').read())          # ignore cache-busting stamps
+        h = hashlib.sha1(body.encode()).hexdigest()[:16]
+        prev = lm.get(p, {})
+        out[p] = {'h': h, 'd': prev.get('d', today) if prev.get('h') == h else today}
+    json.dump(out, open(lm_file, 'w'), indent=0, sort_keys=True)
+    xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
+        f'  <url><loc>{SITE_URL}{p}</loc><lastmod>{out[p]["d"]}</lastmod></url>\n' for p in urls) + '</urlset>\n'
     open(os.path.join(PUB, 'sitemap.xml'), 'w').write(xml)
     open(os.path.join(PUB, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n')
-    # Legacy URL map for the Worker (old .php pages → new pages)
-    legacy = {'news': {n['id']: f"/news/{n['slug']}/" for n in NEWS}}
-    open(os.path.join(HERE, '..', 'src', 'legacy-news.json'), 'w').write(json.dumps(legacy['news'], indent=0))
+    legacy = {n['id']: f"/news/{n['slug']}/" for n in NEWS}
+    legacy.update(REMOVED_NEWS)
+    open(os.path.join(HERE, '..', 'src', 'legacy-news.json'), 'w').write(json.dumps(legacy, indent=0))
+    paths = {'/areas/': '/carpet-cleaning-herts/', '/areas': '/carpet-cleaning-herts/', '/care-kit/': '/services/',
+             '/services/carpet-dry-cleaning/': '/services/carpet-cleaning/'}
+    paths.update(REMOVED_SLUGS)
+    open(os.path.join(HERE, '..', 'src', 'legacy-paths.json'), 'w').write(json.dumps(paths, indent=0))
 
 if __name__ == '__main__':
     home(); services_index(); [service_page(s) for s in SERVICES]; about(); gallery(); testimonials(); areas(); news(); contact(); legal_pages(); not_found(); sitemap()
