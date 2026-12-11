@@ -70,6 +70,26 @@ for sub in ("img", "fonts"):
     shutil.copytree(HERE / "assets" / sub, OUT / "assets" / sub)
 for f in ("site.css", "site.js"):
     shutil.copy(HERE / "assets" / f, OUT / "assets" / f)
+# Photo treatment: every photo-*.webp (and the awards photo) gets a duotone copy in the brand colours,
+# shadows -> charcoal, mid-tones -> brand colour, highlights -> cream. Originals stay for the hover-to-colour effect.
+def _duotone():
+    import numpy as np
+    from PIL import Image, ImageOps
+    rgb = lambda h: np.array([int(h.lstrip('#')[i:i + 2], 16) for i in (0, 2, 4)], np.float32)
+    stops = [(0.0, rgb(b.get('duo_dark', '#2A2827'))), (0.55, rgb(b['colour'])), (1.0, rgb(b.get('duo_light', '#F5F4EE')))]
+    img = OUT / 'assets' / 'img'
+    srcs = [f for f in img.glob('photo-*.webp') if '-duo-' not in f.name] + list(img.glob('awards-*.webp'))
+    for f in srcs:
+        g = np.asarray(ImageOps.autocontrast(ImageOps.grayscale(Image.open(f)), cutoff=1)).astype(np.float32) / 255
+        out = np.zeros(g.shape + (3,), np.float32)
+        for c in range(3):
+            out[..., c] = np.interp(g, [s_[0] for s_ in stops], [s_[1][c] for s_ in stops])
+        name = f.name.replace('photo-', 'photo-', 1)
+        stem, size = f.stem.rsplit('-', 1)
+        Image.fromarray(out.clip(0, 255).astype('uint8')).save(img / f'{stem}-duo-{size}.webp', 'WEBP', quality=80, method=4)
+    print('duotones:', len(srcs))
+_duotone()
+
 version = hashlib.sha1((HERE / "assets/site.css").read_bytes() + (HERE / "assets/site.js").read_bytes()).hexdigest()[:8]
 
 env = Environment(loader=FileSystemLoader([str(BR / "pages"), str(HERE / "templates")]),

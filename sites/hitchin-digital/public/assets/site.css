@@ -559,3 +559,16 @@ a[href^="tel:"]{white-space:nowrap}
   .work-item:hover .browser,.group-grid li:hover a,.step:hover>*,.ethos li:hover>*,.ethos li:hover .emoji,.mega-card:hover img{transform:none}
   .step:hover::before{transform:none}
 }
+
+/* ===== Photo treatment =====
+   Photos show as a brand duotone (built by build.py). On devices with a mouse, the full-colour
+   original sits behind as a background and the duotone fades away on hover. Phones never load it. */
+.duo{position:relative;background-color:var(--line)}
+.photo-left{--pos:30% 50%}
+.photo-left img{object-position:var(--pos)}
+@media (hover:hover) and (pointer:fine){
+  .duo{background-image:var(--colour);background-size:cover;background-position:var(--pos,50% 50%)}
+  .duo img{transition:opacity .7s var(--ease-slide)}
+  .duo:hover img,.mega-card:hover .duo img{opacity:0}
+}
+@media (hover:hover) and (pointer:fine){.mega-card:hover .mega-img img{transform:none}}

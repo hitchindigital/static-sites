@@ -40,7 +40,7 @@
             <ul class="mega-grid">
               {% for s in b.services %}
               <li><a href="/{{ s.slug }}/" class="mega-card"{% if page.service == s.slug %} aria-current="page"{% endif %}>
-                <span class="mega-img"><img src="/assets/img/photo-{{ s.photo }}-800.webp" alt="" width="800" height="533" loading="lazy" decoding="async"></span>
+                <span class="mega-img duo" style="--colour:url(/assets/img/photo-{{ s.photo }}-800.webp)"><img src="/assets/img/photo-{{ s.photo }}-duo-800.webp" alt="" width="800" height="533" loading="lazy" decoding="async"></span>
                 <strong>{{ s.title }}</strong>
                 <span class="mega-blurb">{{ s.blurb }}</span>
                 <span class="mega-price">{{ s.price }}</span>
